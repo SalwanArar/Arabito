@@ -5,8 +5,14 @@
     { "id": "a1-u01", "file": "unit-01.json", "title": "Saluti", "ar": "مرحبا", "tr": "marḥaba" },
     { "id": "a1-u02", "file": "unit-02.json", "title": "Presentarsi", "ar": "أنا اسمي", "tr": "ana ismi…" },
     { "id": "a1-u03", "file": "unit-03.json", "title": "I numeri da 1 a 10", "ar": "الأرقام", "tr": "wāḥad, tnēn, tlēte" },
-    { "id": "a1-u04", "title": "La famiglia", "ar": "العيلة", "tr": "el-ʿēle" },
-    { "id": "a1-u05", "title": "Al caffè", "ar": "بالقهوة", "tr": "bi-l-ʾahwe" },
-    { "id": "a1-u06", "title": "In città", "ar": "بالشام", "tr": "bi-š-šām" }
+    { "id": "a1-u04", "file": "unit-04.json", "title": "La famiglia", "ar": "العيلة", "tr": "el-ʿēle" },
+    { "id": "a1-u05", "file": "unit-05.json", "title": "Al caffè", "ar": "بالقهوة", "tr": "bi-l-ʾahwe" },
+    { "id": "a1-u06", "file": "unit-06.json", "title": "Numeri 11–100 e prezzi", "ar": "قدّيش؟", "tr": "ʾaddēš?" },
+    { "id": "a1-u07", "title": "In città", "ar": "وين؟", "tr": "wēn?" },
+    { "id": "a1-u08", "title": "Il tempo", "ar": "قدّيش الساعة؟", "tr": "ʾaddēš es-sāʿa?" },
+    { "id": "a1-u09", "title": "A casa", "ar": "بالبيت", "tr": "bi-l-bēt" },
+    { "id": "a1-u10", "title": "Tutti i giorni", "ar": "كل يوم", "tr": "kill yōm" },
+    { "id": "a1-u11", "title": "Com'è?", "ar": "كيف هو؟", "tr": "kīf huwwe?" },
+    { "id": "a1-u12", "title": "Domande", "ar": "شو؟ مين؟ ليش؟", "tr": "šū? mīn? lēš?" }
   ]
 }
