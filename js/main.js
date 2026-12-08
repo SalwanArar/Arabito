@@ -1,0 +1,48 @@
+// Hash router: #/ home, #/lezione/<unit>/<lesson>, #/carte, #/ascolto, #/profilo
+import * as home from './views/home.js';
+import * as lesson from './views/lesson.js';
+import * as cards from './views/cards.js';
+import * as listen from './views/listen.js';
+import * as profile from './views/profile.js';
+import * as sync from './sync.js';
+
+const view = document.getElementById('main');
+const tabbar = document.querySelector('.tabbar');
+
+const routes = [
+  [/^#\/lezione\/([\w-]+)\/(\d+)$/, (m) => lesson.render(view, m[1], m[2]), null],
+  [/^#\/carte$/, () => cards.render(view), 'cards'],
+  [/^#\/ascolto$/, () => listen.render(view), 'listen'],
+  [/^#\/profilo$/, () => profile.render(view), 'profile'],
+  [/^(#\/?)?$/, () => home.render(view), 'home'],
+];
+
+let rendering = 0;
+async function route() {
+  const hash = location.hash;
+  const match = routes.find(([re]) => re.test(hash)) || routes[routes.length - 1];
+  const [re, run, tab] = match;
+  const id = ++rendering;
+  view.className = 'view';
+  tabbar.hidden = tab === null;
+  tabbar.querySelectorAll('a').forEach((a) => {
+    if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  try {
+    await run(hash.match(re) || []);
+  } catch (e) {
+    console.error(e);
+    if (id === rendering) view.innerHTML = '<div class="empty"><p>Qualcosa è andato storto nel caricamento. Controlla la connessione e riprova.</p><a class="btn" href="#/">Torna al percorso</a></div>';
+  }
+  if (id === rendering) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
+}
+
+window.addEventListener('hashchange', route);
+route();
+
+sync.onUser(() => { if (location.hash === '#/profilo') profile.render(view); });
+sync.init();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

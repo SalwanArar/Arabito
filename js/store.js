@@ -1,0 +1,130 @@
+// Learner progress. Saved on the device first (localStorage), then synced
+// by sync.js when the learner is signed in. Every record carries a timestamp
+// so two devices can be merged without losing work.
+import { today, daysBetween } from './util.js';
+
+const KEY = 'arabito.progress.v1';
+const listeners = new Set();
+
+const blank = () => ({
+  v: 1,
+  units: {},     // unitId -> { done: number of lessons finished, t }
+  cards: {},     // "unitId/itemId" -> { box: 0..5, due: 'YYYY-MM-DD', t }
+  streak: { count: 0, last: null, t: 0 },
+  settings: { showTr: true, t: 0 },
+  updatedAt: 0,
+});
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return { ...blank(), ...JSON.parse(raw) };
+  } catch { /* private mode or corrupt data: start fresh */ }
+  return blank();
+}
+
+let state = load();
+
+function save({ silent = false } = {}) {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked */ }
+  if (!silent) listeners.forEach((fn) => fn(state));
+}
+
+export const get = () => state;
+export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+
+// ---- Lessons and units ----
+export const lessonsDone = (unitId) => state.units[unitId]?.done ?? 0;
+
+export function completeLesson(unitId, lessonIndex) {
+  const cur = lessonsDone(unitId);
+  if (lessonIndex + 1 > cur) state.units[unitId] = { done: lessonIndex + 1, t: Date.now() };
+  bumpStreak();
+  save();
+}
+
+// ---- Streak ----
+function bumpStreak() {
+  const d = today();
+  const s = state.streak;
+  if (s.last === d) return;
+  s.count = s.last && daysBetween(s.last, d) === 1 ? s.count + 1 : 1;
+  s.last = d;
+  s.t = Date.now();
+}
+
+export function streak() {
+  const s = state.streak;
+  if (!s.last) return 0;
+  return daysBetween(s.last, today()) <= 1 ? s.count : 0;
+}
+
+// ---- Flashcards: a small Leitner system ----
+const INTERVALS = [0, 1, 2, 4, 8, 16]; // days until the next review, by box
+
+export function addCards(keys) {
+  const d = today();
+  let changed = false;
+  for (const k of keys) {
+    if (!state.cards[k]) { state.cards[k] = { box: 0, due: d, t: Date.now() }; changed = true; }
+  }
+  if (changed) save();
+}
+
+export function rateCard(key, grade) { // grade: 0 again, 1 hard, 2 good
+  const c = state.cards[key] || { box: 0 };
+  const box = grade === 0 ? 0 : grade === 1 ? Math.max(1, c.box) : Math.min(5, c.box + 1);
+  const due = new Date();
+  due.setDate(due.getDate() + (grade === 0 ? 0 : INTERVALS[box]));
+  state.cards[key] = { box, due: today(due), t: Date.now() };
+  save();
+}
+
+export const dueCards = () => {
+  const d = today();
+  return Object.entries(state.cards).filter(([, c]) => c.due <= d).map(([k]) => k);
+};
+
+// ---- Settings ----
+export const settings = () => state.settings;
+export function setSetting(name, value) {
+  state.settings = { ...state.settings, [name]: value, t: Date.now() };
+  save();
+}
+
+// ---- Merge (used by sync and by "load code") ----
+// Compares two progress objects, ignoring when they were last saved.
+export const same = (a, b) => JSON.stringify({ ...a, updatedAt: 0 }) === JSON.stringify({ ...b, updatedAt: 0 });
+
+const newer = (a, b) => ((b?.t ?? 0) > (a?.t ?? 0) ? b : a);
+
+export function merge(remote) {
+  if (!remote || remote.v !== 1) return false;
+  const out = blank();
+  for (const k of new Set([...Object.keys(state.units), ...Object.keys(remote.units || {})])) {
+    const a = state.units[k], b = remote.units?.[k];
+    // Lessons finished never go backwards.
+    out.units[k] = (a?.done ?? 0) >= (b?.done ?? 0) ? a : b;
+  }
+  for (const k of new Set([...Object.keys(state.cards), ...Object.keys(remote.cards || {})])) {
+    out.cards[k] = newer(state.cards[k], remote.cards?.[k]);
+  }
+  out.streak = newer(state.streak, remote.streak);
+  out.settings = newer(state.settings, remote.settings);
+  const changed = same(out, state) === false;
+  if (changed) { state = out; save(); }
+  return changed;
+}
+
+// ---- Backup code (works without an account) ----
+export const exportCode = () => btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+export function importCode(code) {
+  const data = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+  return merge(data);
+}
+
+export function reset() {
+  state = blank();
+  save();
+}

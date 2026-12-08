@@ -1,0 +1,33 @@
+{
+  "id": "a1-u01",
+  "title": "Saluti",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "In Siria ci si saluta spesso, e a ogni saluto corrisponde una risposta fissa. Molte forme cambiano se parli a un uomo o a una donna.",
+  "items": [
+    { "id": "marhaba", "ar": "مرحبا", "tr": "marḥaba", "it": "Ciao, salve" },
+    { "id": "ahlan", "ar": "أهلا", "tr": "ahlan", "it": "Ciao (benvenuto)" },
+    { "id": "ahlen", "ar": "أهلين", "tr": "ahlēn", "it": "Ciao (risposta)" },
+    { "id": "sabah-elkher", "ar": "صباح الخير", "tr": "ṣabāḥ el-khēr", "it": "Buongiorno" },
+    { "id": "sabah-ennur", "ar": "صباح النور", "tr": "ṣabāḥ en-nūr", "it": "Buongiorno (risposta)" },
+    { "id": "masa-elkher", "ar": "مسا الخير", "tr": "masa el-khēr", "it": "Buonasera" },
+    { "id": "kifak", "ar": "كيفَك؟", "tr": "kīfak?", "it": "Come stai? (a un uomo)" },
+    { "id": "kifik", "ar": "كيفِك؟", "tr": "kīfik?", "it": "Come stai? (a una donna)", "note": "A un uomo si dice kīfak?, a una donna kīfik?. È il modo più comune per dire «come stai» a Damasco." },
+    { "id": "mnih", "ar": "منيح", "tr": "mnīḥ", "it": "Bene (detto da un uomo)" },
+    { "id": "mniha", "ar": "منيحة", "tr": "mnīḥa", "it": "Bene (detto da una donna)" },
+    { "id": "hamdilla", "ar": "الحمد لله", "tr": "el-ḥamdilla", "it": "Grazie a Dio (cioè: bene)" },
+    { "id": "shukran", "ar": "شكراً", "tr": "šukran", "it": "Grazie" },
+    { "id": "yislamu", "ar": "يسلمو", "tr": "yislamu", "it": "Grazie (molto usato in Siria)" },
+    { "id": "maa-salame", "ar": "مع السلامة", "tr": "maʿ es-salāme", "it": "Arrivederci" }
+  ],
+  "sentences": [
+    { "id": "s1", "ar": ["صباح", "الخير،", "كيفَك؟"], "tr": "ṣabāḥ el-khēr, kīfak?", "it": "Buongiorno, come stai? (a un uomo)" },
+    { "id": "s2", "ar": ["منيح،", "الحمد", "لله"], "tr": "mnīḥ, el-ḥamdilla", "it": "Bene, grazie a Dio" },
+    { "id": "s3", "ar": ["مسا", "الخير،", "كيفِك؟"], "tr": "masa el-khēr, kīfik?", "it": "Buonasera, come stai? (a una donna)" }
+  ],
+  "lessons": [
+    { "title": "Ciao!", "items": ["marhaba", "ahlan", "ahlen", "maa-salame"] },
+    { "title": "Mattina e sera", "items": ["sabah-elkher", "sabah-ennur", "masa-elkher"], "sentences": ["s1"] },
+    { "title": "Come stai?", "items": ["kifak", "kifik", "mnih", "mniha", "hamdilla"], "sentences": ["s2", "s3"] },
+    { "title": "Grazie", "items": ["shukran", "yislamu", "hamdilla", "maa-salame"] }
+  ]
+}

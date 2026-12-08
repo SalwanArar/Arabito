@@ -1,0 +1,12 @@
+{
+  "level": "A1",
+  "title": "Principiante",
+  "units": [
+    { "id": "a1-u01", "file": "unit-01.json", "title": "Saluti", "ar": "مرحبا", "tr": "marḥaba" },
+    { "id": "a1-u02", "file": "unit-02.json", "title": "Presentarsi", "ar": "أنا اسمي", "tr": "ana ismi…" },
+    { "id": "a1-u03", "file": "unit-03.json", "title": "I numeri da 1 a 10", "ar": "الأرقام", "tr": "wāḥad, tnēn, tlēte" },
+    { "id": "a1-u04", "title": "La famiglia", "ar": "العيلة", "tr": "el-ʿēle" },
+    { "id": "a1-u05", "title": "Al caffè", "ar": "بالقهوة", "tr": "bi-l-ʾahwe" },
+    { "id": "a1-u06", "title": "In città", "ar": "بالشام", "tr": "bi-š-šām" }
+  ]
+}

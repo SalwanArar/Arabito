@@ -1,0 +1,17 @@
+{
+  "name": "Arabito: arabo siriano per italiani",
+  "short_name": "Arabito",
+  "description": "Impara l'arabo siriano dall'italiano, dal livello A1 al C1.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7E9EA",
+  "theme_color": "#2E2A5C",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

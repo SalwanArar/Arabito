@@ -1,0 +1,60 @@
+// Listening drill: hear a word you have already met and pick its meaning.
+import { getUnit } from '../data.js';
+import * as store from '../store.js';
+import * as audio from '../audio.js';
+import { esc, icon, arHtml, trHtml, shuffle, distractors } from '../util.js';
+
+export async function render(el) {
+  const keys = Object.keys(store.get().cards);
+  const all = (await Promise.all(keys.map(async (k) => {
+    const [u, id] = k.split('/');
+    const unit = await getUnit(u);
+    return unit?.byId[id] ? { unitId: u, item: unit.byId[id] } : null;
+  }))).filter(Boolean);
+
+  if (all.length < 4) {
+    el.innerHTML = `
+      <div class="page-head"><h1>Ascolto</h1></div>
+      <div class="empty"><p>Qui ti alleni ad ascoltare le parole già imparate. Completa almeno una lezione per iniziare.</p>
+      <a class="btn" href="#/">Vai al percorso</a></div>`;
+    return;
+  }
+
+  const rounds = shuffle(all).slice(0, 10);
+  let r = 0, score = 0;
+
+  const draw = () => {
+    if (r >= rounds.length) {
+      el.innerHTML = `<div class="page-head"><h1>Ascolto</h1></div>
+        <div class="empty"><p class="display" style="font-size:var(--text-xl);color:var(--ink)">${score} su ${rounds.length}</p>
+        <button class="btn" type="button" data-again>Ancora</button></div>`;
+      el.querySelector('[data-again]').addEventListener('click', () => render(el));
+      return;
+    }
+    const { unitId, item } = rounds[r];
+    const options = shuffle([item, ...distractors(all.map((x) => x.item), item, 3)]);
+    el.innerHTML = `
+      <div class="page-head"><h1>Ascolto</h1><p>${r + 1} di ${rounds.length} · ascolta senza leggere</p></div>
+      <div class="page-body">
+        <div class="card">
+          <button class="btn" type="button" data-play style="min-height:64px;padding:0 28px">${icon('speaker')}Ascolta</button>
+          <div class="reveal" hidden>${arHtml(item.ar, 'big')}${trHtml(item.tr)}</div>
+        </div>
+        <div class="options" role="radiogroup" aria-label="Che cosa hai sentito?">
+          ${options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o.id)}">${esc(o.it)}</button>`).join('')}
+        </div>
+      </div>`;
+    const play = () => audio.play(unitId, item);
+    el.querySelector('[data-play]').addEventListener('click', play);
+    play().catch(() => {});
+    el.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
+      const ok = b.dataset.v === item.id;
+      if (ok) score += 1;
+      el.querySelectorAll('.option').forEach((x) => { x.disabled = true; if (x.dataset.v === item.id) x.classList.add('is-right'); });
+      if (!ok) b.classList.add('is-wrong');
+      el.querySelector('.reveal').hidden = false;
+      setTimeout(() => { r += 1; draw(); }, ok ? 900 : 1800);
+    }));
+  };
+  draw();
+}

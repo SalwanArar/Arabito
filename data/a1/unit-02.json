@@ -1,0 +1,31 @@
+{
+  "id": "a1-u02",
+  "title": "Presentarsi",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Come dire il tuo nome, chiedere quello degli altri e dire da dove vieni. Anche qui la forma cambia tra maschile e femminile.",
+  "items": [
+    { "id": "ana", "ar": "أنا", "tr": "ana", "it": "io" },
+    { "id": "inta", "ar": "إنتَ", "tr": "inta", "it": "tu (a un uomo)" },
+    { "id": "inti", "ar": "إنتِ", "tr": "inti", "it": "tu (a una donna)" },
+    { "id": "shu-ismak", "ar": "شو اسمَك؟", "tr": "šū ismak?", "it": "Come ti chiami? (a un uomo)" },
+    { "id": "shu-ismik", "ar": "شو اسمِك؟", "tr": "šū ismik?", "it": "Come ti chiami? (a una donna)" },
+    { "id": "ismi", "ar": "اسمي", "tr": "ismi", "it": "Mi chiamo…", "note": "Letteralmente «il mio nome». In dialetto non serve il verbo «essere»: ismi Sāra = mi chiamo Sara." },
+    { "id": "min-wen", "ar": "من وين إنتَ؟", "tr": "min wēn inta?", "it": "Di dove sei? (a un uomo)" },
+    { "id": "min-italya", "ar": "أنا من إيطاليا", "tr": "ana min īṭālya", "it": "Sono italiano / italiana" },
+    { "id": "tsharrafna", "ar": "تشرّفنا", "tr": "tšarrafna", "it": "Piacere (di conoscerti)" },
+    { "id": "ahla-w-sahla", "ar": "أهلا وسهلا", "tr": "ahla w sahla", "it": "Benvenuto / benvenuta" },
+    { "id": "e", "ar": "إي", "tr": "ē", "it": "sì" },
+    { "id": "la", "ar": "لا", "tr": "la", "it": "no" }
+  ],
+  "sentences": [
+    { "id": "s1", "ar": ["اسمي", "سارة،", "وإنتِ؟"], "tr": "ismi Sāra, w-inti?", "it": "Mi chiamo Sara, e tu? (a una donna)" },
+    { "id": "s2", "ar": ["أنا", "من", "إيطاليا"], "tr": "ana min īṭālya", "it": "Sono dall'Italia" },
+    { "id": "s3", "ar": ["أهلا", "وسهلا،", "تشرّفنا"], "tr": "ahla w sahla, tšarrafna", "it": "Benvenuto, piacere" }
+  ],
+  "lessons": [
+    { "title": "Io e tu", "items": ["ana", "inta", "inti", "e", "la"] },
+    { "title": "Come ti chiami?", "items": ["shu-ismak", "shu-ismik", "ismi"], "sentences": ["s1"] },
+    { "title": "Di dove sei?", "items": ["min-wen", "min-italya"], "sentences": ["s2"] },
+    { "title": "Piacere!", "items": ["tsharrafna", "ahla-w-sahla"], "sentences": ["s3"] }
+  ]
+}

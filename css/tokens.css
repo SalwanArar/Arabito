@@ -1,0 +1,53 @@
+/* Arabito design tokens: "Carta marmorizzata" (marbled paper).
+   Blush paper ground, indigo ink, rose and saffron veins.
+   See DESIGN.md for the reasoning behind each choice. */
+:root {
+  /* Paper and ink */
+  --paper: #F7E9EA;
+  --paper-deep: #EBD3D8;
+  --paper-lift: #FFFFFF;
+  --paper-sunk: #FBF3F4;
+  --ink: #2B1E3F;
+  --ink-soft: #6A5480;   /* 5.6:1 on --paper */
+  --ink-faint: #705C82;  /* 4.9:1 on --paper, for locked or secondary labels */
+  --line: #E2CBD2;
+
+  /* Marbling colours */
+  --indigo: #2E2A5C;
+  --indigo-2: #463C82;
+  --rose: #D9467A;
+  --rose-ink: #B12F60;   /* rose for text, 5.1:1 on --paper */
+  --blush: #F2C6CF;
+  --saffron: #E0A43A;
+
+  /* States (only where they carry meaning) */
+  --ok: #1F7A5C;
+  --ok-ink: #14513D;
+  --ok-tint: #E1F3EA;
+  --bad: #B3364A;
+  --bad-ink: #7E1F31;
+  --bad-tint: #FBE3E6;
+
+  /* Type */
+  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
+
+  --text-xs: 0.8125rem;  /* 13 */
+  --text-sm: 0.9375rem;  /* 15 */
+  --text-md: 1rem;       /* 16 */
+  --text-lg: 1.375rem;   /* 22 */
+  --text-xl: 1.625rem;   /* 26 */
+  --ar-md: 1.5rem;       /* Arabic sits larger than Latin at the same role */
+  --ar-xl: clamp(3rem, 14vw, 4rem);
+
+  /* Space, radius, depth */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --r-sm: 3px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  --shadow-card: 0 6px 18px rgba(46, 42, 92, 0.08);
+  --shadow-label: 0 10px 24px rgba(30, 20, 60, 0.35);
+  --shadow-swatch: 0 2px 6px rgba(30, 20, 60, 0.25);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --tabbar-h: 68px;
+}
