@@ -197,6 +197,39 @@
       "sentences": [
         "s4"
       ]
+    },
+    {
+      "title": "Le lettere ق ه ش",
+      "items": [],
+      "letters": [
+        "ق",
+        "ه",
+        "ش"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ق",
+      "name": "qaf",
+      "sound": "2: a Damasco quasi sempre un colpo di glottide",
+      "example": "ahwe",
+      "joins": true,
+      "note": "Nell'arabo standard è una q profonda; a Damasco diventa 2: قهوة = 2ahwe."
+    },
+    {
+      "ch": "ه",
+      "name": "ha",
+      "sound": "h leggera, aspirata",
+      "example": "ahwe",
+      "joins": true
+    },
+    {
+      "ch": "ش",
+      "name": "shin",
+      "sound": "sh: come «sc» in «scena»",
+      "example": "shay",
+      "joins": true
     }
   ]
 }

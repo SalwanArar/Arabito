@@ -1,0 +1,248 @@
+{
+  "id": "a1-u09",
+  "title": "A casa",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Per dire «ho» si usa 3andi (letteralmente «presso di me»). «Hai» è 3andak a un uomo e 3andik a una donna; «non ho» è ma 3andi.",
+  "items": [
+    {
+      "id": "bet",
+      "ar": "بيت",
+      "tr": "bet",
+      "it": "casa"
+    },
+    {
+      "id": "oda",
+      "ar": "أوضة",
+      "tr": "oda",
+      "it": "stanza"
+    },
+    {
+      "id": "matbakh",
+      "ar": "مطبخ",
+      "tr": "matbakh",
+      "it": "cucina"
+    },
+    {
+      "id": "7ammam",
+      "ar": "حمّام",
+      "tr": "7ammam",
+      "it": "bagno"
+    },
+    {
+      "id": "bab",
+      "ar": "باب",
+      "tr": "bab",
+      "it": "porta"
+    },
+    {
+      "id": "shubbak",
+      "ar": "شبّاك",
+      "tr": "shubbak",
+      "it": "finestra"
+    },
+    {
+      "id": "tawle",
+      "ar": "طاولة",
+      "tr": "tawle",
+      "it": "tavolo"
+    },
+    {
+      "id": "kirsi",
+      "ar": "كرسي",
+      "tr": "kirsi",
+      "it": "sedia"
+    },
+    {
+      "id": "takht",
+      "ar": "تخت",
+      "tr": "takht",
+      "it": "letto"
+    },
+    {
+      "id": "barrad",
+      "ar": "برّاد",
+      "tr": "barrad",
+      "it": "frigorifero"
+    },
+    {
+      "id": "mufta7",
+      "ar": "مفتاح",
+      "tr": "mufta7",
+      "it": "chiave"
+    },
+    {
+      "id": "sayyara",
+      "ar": "سيّارة",
+      "tr": "sayyara",
+      "it": "macchina"
+    },
+    {
+      "id": "3andi",
+      "ar": "عندي",
+      "tr": "3andi",
+      "it": "ho"
+    },
+    {
+      "id": "3andak",
+      "ar": "عندَك",
+      "tr": "3andak",
+      "it": "hai (a un uomo)"
+    },
+    {
+      "id": "3andik",
+      "ar": "عندِك",
+      "tr": "3andik",
+      "it": "hai (a una donna)"
+    },
+    {
+      "id": "ma-3andi",
+      "ar": "ما عندي",
+      "tr": "ma 3andi",
+      "it": "non ho"
+    },
+    {
+      "id": "zghir",
+      "ar": "زغير",
+      "tr": "zghir",
+      "it": "piccolo"
+    },
+    {
+      "id": "kbir",
+      "ar": "كبير",
+      "tr": "kbir",
+      "it": "grande"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "ar": [
+        "عندي",
+        "بيت",
+        "زغير"
+      ],
+      "tr": "3andi bet zghir",
+      "it": "Ho una casa piccola"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "وين",
+        "المفتاح؟"
+      ],
+      "tr": "wen el mufta7?",
+      "it": "Dov'è la chiave?"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "البرّاد",
+        "بالمطبخ"
+      ],
+      "tr": "el barrad bel matbakh",
+      "it": "Il frigorifero è in cucina"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "ما",
+        "عندي",
+        "سيّارة"
+      ],
+      "tr": "ma 3andi sayyara",
+      "it": "Non ho la macchina"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "La casa",
+      "items": [
+        "bet",
+        "oda",
+        "matbakh",
+        "7ammam",
+        "zghir",
+        "kbir"
+      ],
+      "sentences": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Porte e finestre",
+      "items": [
+        "bab",
+        "shubbak",
+        "mufta7"
+      ],
+      "sentences": [
+        "s2"
+      ]
+    },
+    {
+      "title": "I mobili",
+      "items": [
+        "tawle",
+        "kirsi",
+        "takht",
+        "barrad"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Ho, non ho",
+      "items": [
+        "3andi",
+        "3andak",
+        "3andik",
+        "ma-3andi",
+        "sayyara"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    },
+    {
+      "title": "Le lettere ط ز ذ ث",
+      "items": [],
+      "letters": [
+        "ط",
+        "ز",
+        "ذ",
+        "ث"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ط",
+      "name": "ta enfatica",
+      "sound": "t enfatica, più profonda",
+      "example": "tawle",
+      "joins": true
+    },
+    {
+      "ch": "ز",
+      "name": "zay",
+      "sound": "z: come la s di «rosa»",
+      "example": "zghir",
+      "joins": false
+    },
+    {
+      "ch": "ذ",
+      "name": "dhal",
+      "sound": "a Damasco di solito z o d",
+      "example": "",
+      "joins": false
+    },
+    {
+      "ch": "ث",
+      "name": "tha",
+      "sound": "a Damasco di solito t o s",
+      "example": "",
+      "joins": true
+    }
+  ]
+}

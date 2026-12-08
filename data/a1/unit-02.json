@@ -151,6 +151,38 @@
       "sentences": [
         "s3"
       ]
+    },
+    {
+      "title": "Le lettere ا ن س",
+      "items": [],
+      "letters": [
+        "ا",
+        "ن",
+        "س"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ا",
+      "name": "alif",
+      "sound": "a lunga",
+      "example": "ana",
+      "joins": false
+    },
+    {
+      "ch": "ن",
+      "name": "nun",
+      "sound": "n",
+      "example": "ana",
+      "joins": true
+    },
+    {
+      "ch": "س",
+      "name": "sin",
+      "sound": "s",
+      "example": "tsharrafna",
+      "joins": true
     }
   ]
 }

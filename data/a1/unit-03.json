@@ -116,6 +116,38 @@
         "n9",
         "n10"
       ]
+    },
+    {
+      "title": "Le lettere و ت ي",
+      "items": [],
+      "letters": [
+        "و",
+        "ت",
+        "ي"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "و",
+      "name": "waw",
+      "sound": "w oppure u lunga",
+      "example": "n1",
+      "joins": false
+    },
+    {
+      "ch": "ت",
+      "name": "ta",
+      "sound": "t",
+      "example": "n2",
+      "joins": true
+    },
+    {
+      "ch": "ي",
+      "name": "ya",
+      "sound": "y oppure i lunga",
+      "example": "n2",
+      "joins": true
     }
   ]
 }

@@ -200,6 +200,38 @@
       "sentences": [
         "s3"
       ]
+    },
+    {
+      "title": "Le lettere ب خ ج",
+      "items": [],
+      "letters": [
+        "ب",
+        "خ",
+        "ج"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ب",
+      "name": "ba",
+      "sound": "b",
+      "example": "bayyi",
+      "joins": true
+    },
+    {
+      "ch": "خ",
+      "name": "kha",
+      "sound": "kh: come la j spagnola",
+      "example": "akhi",
+      "joins": true
+    },
+    {
+      "ch": "ج",
+      "name": "jim",
+      "sound": "j: come la g di «garage»",
+      "example": "jozi",
+      "joins": true
     }
   ]
 }

@@ -8,6 +8,7 @@ export function buildLesson(unit, lessonIndex) {
   const pool = unit.items;
 
   const steps = [];
+  if (lesson.letters) return buildLetterLesson(unit, lesson);
   // 1. Meet each new word, each followed right away by a quick check.
   for (const it of items) {
     steps.push({ type: 'intro', item: it });
@@ -37,4 +38,41 @@ function buildSentence(sentence, unit) {
   const extra = sample([...new Set(others)], 2);
   const tiles = shuffle([...sentence.ar, ...extra]).map((w, i) => ({ i, w }));
   return { type: 'build', sentence, tiles };
+}
+
+// ---- Alphabet lessons: each unit teaches 2 to 4 letters ----
+const short = (sound) => sound.split(':')[0].trim();
+
+function buildLetterLesson(unit, lesson) {
+  const all = unit.letters || [];
+  const letters = lesson.letters.map((ch) => all.find((l) => l.ch === ch)).filter(Boolean);
+  const steps = [];
+  for (const l of letters) {
+    const example = l.example ? unit.byId[l.example] : null;
+    steps.push({ type: 'letter', letter: l, example });
+  }
+  const practice = [];
+  for (const l of letters) {
+    const others = shuffle(LETTER_SOUNDS.filter((x) => x !== short(l.sound))).slice(0, 3);
+    practice.push({ type: 'letter-sound', letter: l, options: shuffle([short(l.sound), ...others]), answer: short(l.sound) });
+    const withIt = unit.items.filter((it) => it.ar.includes(l.ch));
+    const without = unit.items.filter((it) => !it.ar.includes(l.ch));
+    if (withIt.length && without.length >= 3) {
+      const right = withIt[Math.floor(Math.random() * withIt.length)];
+      practice.push({ type: 'letter-spot', letter: l, options: shuffle([right, ...sample(without, 3)]), answer: right.id });
+    }
+  }
+  steps.push(...shuffle(practice));
+  return steps;
+}
+
+const LETTER_SOUNDS = ['m', 'r (arrotata, come in italiano)', '7', 'a lunga', 'n', 's', 'w oppure u lunga', 't', 'y oppure i lunga', 'b', 'kh', 'j', '2', 'h leggera, aspirata', 'sh', 'l', '3', 'gh', 'd', 'k', 'f', 's enfatica, più profonda', 'z']
+  .map((x) => x.split(':')[0].trim());
+
+// The four written forms of a letter, using the joining stroke (tatweel).
+export function letterForms(l) {
+  const T = '\u0640';
+  return l.joins
+    ? [l.ch, l.ch + T, T + l.ch + T, T + l.ch]
+    : [l.ch, T + l.ch];
 }

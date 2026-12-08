@@ -1,0 +1,241 @@
+{
+  "id": "a1-u07",
+  "title": "In città",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Per chiedere dove si trova qualcosa: wen + il posto. fi vuol dire «c'è», ma fi «non c'è».",
+  "items": [
+    {
+      "id": "wen",
+      "ar": "وين؟",
+      "tr": "wen?",
+      "it": "dove?"
+    },
+    {
+      "id": "hon",
+      "ar": "هون",
+      "tr": "hon",
+      "it": "qui"
+    },
+    {
+      "id": "hnik",
+      "ar": "هنيك",
+      "tr": "hnik",
+      "it": "lì"
+    },
+    {
+      "id": "fi",
+      "ar": "في",
+      "tr": "fi",
+      "it": "c'è, ci sono"
+    },
+    {
+      "id": "ma-fi",
+      "ar": "ما في",
+      "tr": "ma fi",
+      "it": "non c'è"
+    },
+    {
+      "id": "share3",
+      "ar": "شارع",
+      "tr": "share3",
+      "it": "strada"
+    },
+    {
+      "id": "su2",
+      "ar": "سوق",
+      "tr": "su2",
+      "it": "mercato"
+    },
+    {
+      "id": "mat3am",
+      "ar": "مطعم",
+      "tr": "mat3am",
+      "it": "ristorante"
+    },
+    {
+      "id": "saydaliyye",
+      "ar": "صيدلية",
+      "tr": "saydaliyye",
+      "it": "farmacia"
+    },
+    {
+      "id": "mashfa",
+      "ar": "مشفى",
+      "tr": "mashfa",
+      "it": "ospedale"
+    },
+    {
+      "id": "ma7atta",
+      "ar": "محطّة",
+      "tr": "ma7atta",
+      "it": "stazione, fermata"
+    },
+    {
+      "id": "doghri",
+      "ar": "دغري",
+      "tr": "doghri",
+      "it": "dritto"
+    },
+    {
+      "id": "yamin",
+      "ar": "يمين",
+      "tr": "yamin",
+      "it": "a destra"
+    },
+    {
+      "id": "shmal",
+      "ar": "شمال",
+      "tr": "shmal",
+      "it": "a sinistra"
+    },
+    {
+      "id": "ba3den",
+      "ar": "بعدين",
+      "tr": "ba3den",
+      "it": "poi, dopo"
+    },
+    {
+      "id": "2arib",
+      "ar": "قريب",
+      "tr": "2arib",
+      "it": "vicino"
+    },
+    {
+      "id": "b3id",
+      "ar": "بعيد",
+      "tr": "b3id",
+      "it": "lontano"
+    },
+    {
+      "id": "kif",
+      "ar": "كيف؟",
+      "tr": "kif?",
+      "it": "come?"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "ar": [
+        "وين",
+        "السوق؟"
+      ],
+      "tr": "wen es su2?",
+      "it": "Dov'è il mercato?"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "دغري",
+        "وبعدين",
+        "يمين"
+      ],
+      "tr": "doghri w ba3den yamin",
+      "it": "Dritto e poi a destra"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "في",
+        "صيدلية",
+        "هون؟"
+      ],
+      "tr": "fi saydaliyye hon?",
+      "it": "C'è una farmacia qui?"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "المطعم",
+        "قريب"
+      ],
+      "tr": "el mat3am 2arib",
+      "it": "Il ristorante è vicino"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Dove?",
+      "items": [
+        "wen",
+        "hon",
+        "hnik",
+        "fi",
+        "ma-fi"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Posti in città",
+      "items": [
+        "share3",
+        "su2",
+        "mat3am",
+        "saydaliyye",
+        "mashfa",
+        "ma7atta"
+      ],
+      "sentences": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Destra o sinistra?",
+      "items": [
+        "doghri",
+        "yamin",
+        "shmal",
+        "ba3den",
+        "kif"
+      ],
+      "sentences": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Vicino o lontano?",
+      "items": [
+        "2arib",
+        "b3id",
+        "mat3am"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    },
+    {
+      "title": "Le lettere د ك ف",
+      "items": [],
+      "letters": [
+        "د",
+        "ك",
+        "ف"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "د",
+      "name": "dal",
+      "sound": "d",
+      "example": "doghri",
+      "joins": false
+    },
+    {
+      "ch": "ك",
+      "name": "kaf",
+      "sound": "k",
+      "example": "kif",
+      "joins": true
+    },
+    {
+      "ch": "ف",
+      "name": "fa",
+      "sound": "f",
+      "example": "fi",
+      "joins": true
+    }
+  ]
+}

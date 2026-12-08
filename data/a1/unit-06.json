@@ -178,6 +178,38 @@
       "sentences": [
         "s3"
       ]
+    },
+    {
+      "title": "Le lettere ل ع غ",
+      "items": [],
+      "letters": [
+        "ل",
+        "ع",
+        "غ"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ل",
+      "name": "lam",
+      "sound": "l",
+      "example": "lira",
+      "joins": true
+    },
+    {
+      "ch": "ع",
+      "name": "3ayn",
+      "sound": "3: un suono di gola, senza equivalente in italiano",
+      "example": "ktir",
+      "joins": true
+    },
+    {
+      "ch": "غ",
+      "name": "ghayn",
+      "sound": "gh: come una r francese",
+      "example": "ghali",
+      "joins": true
     }
   ]
 }

@@ -214,3 +214,9 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .foot-slot { margin-top: auto; }
+.forms { display: flex; justify-content: center; gap: var(--s4); margin-top: var(--s3); flex-wrap: wrap; direction: rtl; }
+.forms > span { display: grid; justify-items: center; gap: 2px; }
+.forms .ar { font-size: 2rem; color: var(--ink); }
+.forms small { direction: ltr; font-size: var(--text-xs); color: var(--ink-soft); }
+.prompt .ar { font-size: 1.15em; }
+.example-ar { font-size: 2rem; }

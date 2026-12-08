@@ -1,0 +1,219 @@
+{
+  "id": "a1-u08",
+  "title": "Il tempo",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Per l'ora si dice es sa3a + il numero: es sa3a tlete = sono le tre. In Siria il fine settimana è il venerdì, e spesso anche il sabato.",
+  "items": [
+    {
+      "id": "el-yom",
+      "ar": "اليوم",
+      "tr": "el yom",
+      "it": "oggi"
+    },
+    {
+      "id": "bukra",
+      "ar": "بكرا",
+      "tr": "bukra",
+      "it": "domani"
+    },
+    {
+      "id": "mbare7",
+      "ar": "مبارح",
+      "tr": "mbare7",
+      "it": "ieri"
+    },
+    {
+      "id": "halla2",
+      "ar": "هلّق",
+      "tr": "halla2",
+      "it": "adesso"
+    },
+    {
+      "id": "sa3a",
+      "ar": "ساعة",
+      "tr": "sa3a",
+      "it": "ora, orologio"
+    },
+    {
+      "id": "addesh-sa3a",
+      "ar": "قدّيش الساعة؟",
+      "tr": "2addesh es sa3a?",
+      "it": "Che ore sono?"
+    },
+    {
+      "id": "w-nuss",
+      "ar": "ونص",
+      "tr": "w nuss",
+      "it": "e mezza"
+    },
+    {
+      "id": "w-rub3",
+      "ar": "وربع",
+      "tr": "w rub3",
+      "it": "e un quarto"
+    },
+    {
+      "id": "d2i2a",
+      "ar": "دقيقة",
+      "tr": "d2i2a",
+      "it": "minuto"
+    },
+    {
+      "id": "sube7",
+      "ar": "الصبح",
+      "tr": "es sube7",
+      "it": "la mattina"
+    },
+    {
+      "id": "masa",
+      "ar": "المسا",
+      "tr": "el masa",
+      "it": "la sera"
+    },
+    {
+      "id": "tnen",
+      "ar": "الاتنين",
+      "tr": "el tnen",
+      "it": "lunedì"
+    },
+    {
+      "id": "talata",
+      "ar": "التلاتا",
+      "tr": "et talata",
+      "it": "martedì"
+    },
+    {
+      "id": "arb3a",
+      "ar": "الأربعا",
+      "tr": "el arb3a",
+      "it": "mercoledì"
+    },
+    {
+      "id": "khamis",
+      "ar": "الخميس",
+      "tr": "el khamis",
+      "it": "giovedì"
+    },
+    {
+      "id": "jum3a",
+      "ar": "الجمعة",
+      "tr": "el jum3a",
+      "it": "venerdì"
+    },
+    {
+      "id": "sabt",
+      "ar": "السبت",
+      "tr": "es sabt",
+      "it": "sabato"
+    },
+    {
+      "id": "a7ad",
+      "ar": "الأحد",
+      "tr": "el a7ad",
+      "it": "domenica"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "ar": [
+        "قدّيش",
+        "الساعة",
+        "هلّق؟"
+      ],
+      "tr": "2addesh es sa3a halla2?",
+      "it": "Che ore sono adesso?"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "الساعة",
+        "تلاتة",
+        "ونص"
+      ],
+      "tr": "es sa3a tlete w nuss",
+      "it": "Sono le tre e mezza"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "بكرا",
+        "الجمعة"
+      ],
+      "tr": "bukra el jum3a",
+      "it": "Domani è venerdì"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Oggi, domani, ieri",
+      "items": [
+        "el-yom",
+        "bukra",
+        "mbare7",
+        "halla2"
+      ]
+    },
+    {
+      "title": "Che ore sono?",
+      "items": [
+        "sa3a",
+        "addesh-sa3a",
+        "w-nuss",
+        "w-rub3",
+        "d2i2a"
+      ],
+      "sentences": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Mattina e sera",
+      "items": [
+        "sube7",
+        "masa",
+        "halla2"
+      ]
+    },
+    {
+      "title": "I giorni",
+      "items": [
+        "tnen",
+        "talata",
+        "arb3a",
+        "khamis",
+        "jum3a",
+        "sabt",
+        "a7ad"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Le lettere ص ة",
+      "items": [],
+      "letters": [
+        "ص",
+        "ة"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ص",
+      "name": "sad",
+      "sound": "s enfatica, più profonda",
+      "example": "sube7",
+      "joins": true
+    },
+    {
+      "ch": "ة",
+      "name": "ta marbuta",
+      "sound": "a oppure e alla fine della parola (spesso femminile)",
+      "example": "sa3a",
+      "joins": false
+    }
+  ]
+}

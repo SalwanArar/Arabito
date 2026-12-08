@@ -165,6 +165,38 @@
         "hamdilla",
         "maa-salame"
       ]
+    },
+    {
+      "title": "Le lettere م ر ح",
+      "items": [],
+      "letters": [
+        "م",
+        "ر",
+        "ح"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "م",
+      "name": "mim",
+      "sound": "m",
+      "example": "marhaba",
+      "joins": true
+    },
+    {
+      "ch": "ر",
+      "name": "ra",
+      "sound": "r (arrotata, come in italiano)",
+      "example": "marhaba",
+      "joins": false
+    },
+    {
+      "ch": "ح",
+      "name": "7a",
+      "sound": "7: una h forte, soffiata dalla gola",
+      "example": "marhaba",
+      "joins": true
     }
   ]
 }

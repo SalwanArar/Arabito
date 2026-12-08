@@ -1,7 +1,7 @@
 // One lesson: meet new words, then practise them. Wrong answers come back
 // at the end of the lesson. Finishing marbles the unit's swatch.
 import { getUnit, cardKey } from '../data.js';
-import { buildLesson } from '../exercises.js';
+import { buildLesson, letterForms } from '../exercises.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
@@ -79,6 +79,9 @@ export async function render(el, unitId, lessonIndex) {
     if (s.type === 'listen') return listen(s);
     if (s.type === 'choose-ar') return chooseAr(s);
     if (s.type === 'build') return build(s);
+    if (s.type === 'letter') return letterIntro(s);
+    if (s.type === 'letter-sound') return letterSound(s);
+    if (s.type === 'letter-spot') return letterSpot(s);
   }
 
   function intro({ item }) {
@@ -178,6 +181,59 @@ export async function render(el, unitId, lessonIndex) {
     });
   }
 
+  function letterIntro({ letter, example }) {
+    const forms = letterForms(letter);
+    const labels = letter.joins ? ['da sola', 'all\'inizio', 'in mezzo', 'alla fine'] : ['da sola', 'dopo un\'altra lettera'];
+    shell(`
+      <h1 class="prompt">Nuova lettera: ${esc(letter.name)}</h1>
+      <div class="card">
+        ${arHtml(letter.ch, 'big')}
+        <div class="it">${esc(letter.sound)}</div>
+        <div class="forms">${forms.map((f, k) => `<span><span class="ar" lang="ar" dir="rtl">${esc(f)}</span><small>${labels[k]}</small></span>`).join('')}</div>
+      </div>
+      ${letter.joins ? '' : '<p class="note">Questa lettera non si attacca alla lettera che viene dopo.</p>'}
+      ${letter.note ? `<p class="note">${esc(letter.note)}</p>` : ''}
+      ${example ? `<div class="panel" style="align-items:center;text-align:center">${arHtml(example.ar, 'example-ar')}${trHtml(example.tr)}<p>${esc(example.it)}</p>
+        <button class="btn ghost" type="button" data-play>${icon('speaker')}Ascolta</button></div>` : ''}`,
+      `<div class="lesson-foot"><button class="btn block" type="button" data-next>Avanti</button></div>`);
+    if (example) el.querySelector('[data-play]').addEventListener('click', () => audio.play(unit.id, example));
+    el.querySelector('[data-next]').addEventListener('click', next);
+  }
+
+  function letterSound(s) {
+    shell(`
+      <h1 class="prompt">Che suono fa questa lettera?</h1>
+      <div class="card">${arHtml(s.letter.ch, 'big')}</div>
+      <div class="options" role="radiogroup" aria-label="Risposte">
+        ${s.options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}
+      </div>`);
+    el.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      const ok = b.dataset.v === s.answer;
+      mark(b, ok, (x) => x.dataset.v === s.answer);
+      if (!ok) miss(s);
+      feedback(ok, `${esc(s.letter.name)}: ${esc(s.letter.sound)}`);
+    }));
+  }
+
+  function letterSpot(s) {
+    shell(`
+      <h1 class="prompt">In quale parola c'è <span class="ar" lang="ar" dir="rtl">${esc(s.letter.ch)}</span>?</h1>
+      <div class="options" role="radiogroup" aria-label="Risposte">
+        ${s.options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o.id)}">${arHtml(o.ar)}</button>`).join('')}
+      </div>`);
+    el.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      const ok = b.dataset.v === s.answer;
+      mark(b, ok, (x) => x.dataset.v === s.answer);
+      if (!ok) miss(s);
+      const right = s.options.find((o) => o.id === s.answer);
+      feedback(ok, `<span class="ar" lang="ar" dir="rtl">${esc(right.ar)}</span> · <i>${esc(right.tr)}</i> · ${esc(right.it)}`);
+    }));
+  }
+
   function mark(btn, ok, isRight) {
     el.querySelectorAll('.option').forEach((x) => {
       x.disabled = true;
@@ -197,7 +253,9 @@ export async function render(el, unitId, lessonIndex) {
       <div class="done-screen">
         <div class="done-swatch"><img src="assets/marble/${unitDone ? 'done-1' : 'current'}.svg" alt=""></div>
         <h1 class="prompt">${unitDone ? 'Unità completata!' : 'Lezione completata!'}</h1>
-        <p class="note" style="font-size:var(--text-md)">${lesson.items.length} ${lesson.items.length === 1 ? 'parola aggiunta' : 'parole aggiunte'} alle tue carte.</p>
+        <p class="note" style="font-size:var(--text-md)">${lesson.letters
+          ? `Hai imparato ${lesson.letters.length} lettere nuove.`
+          : `${lesson.items.length} ${lesson.items.length === 1 ? 'parola aggiunta' : 'parole aggiunte'} alle tue carte.`}</p>
         <div style="display:grid;gap:10px;width:100%;max-width:320px">
           ${more ? `<a class="btn block" href="#/lezione/${esc(unit.id)}/${li + 1}">Lezione successiva ${icon('arrow')}</a>` : ''}
           <a class="btn ${more ? 'ghost' : ''} block" href="#/">Torna al percorso</a>
