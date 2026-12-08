@@ -72,6 +72,7 @@ const LETTER_SOUNDS = ['m', 'r (arrotata, come in italiano)', '7', 'a lunga', 'n
 // The four written forms of a letter, using the joining stroke (tatweel).
 export function letterForms(l) {
   const T = '\u0640';
+  if (l.forms) return l.forms;
   return l.joins
     ? [l.ch, l.ch + T, T + l.ch + T, T + l.ch]
     : [l.ch, T + l.ch];

@@ -183,15 +183,15 @@ export async function render(el, unitId, lessonIndex) {
 
   function letterIntro({ letter, example }) {
     const forms = letterForms(letter);
-    const labels = letter.joins ? ['da sola', 'all\'inizio', 'in mezzo', 'alla fine'] : ['da sola', 'dopo un\'altra lettera'];
+    const labels = forms.length === 4 ? ['da sola', 'all\'inizio', 'in mezzo', 'alla fine'] : ['da sola', 'dopo un\'altra lettera'];
     shell(`
-      <h1 class="prompt">Nuova lettera: ${esc(letter.name)}</h1>
+      <h1 class="prompt">${forms.length === 1 ? '' : 'Nuova lettera: '}${esc(letter.name)}</h1>
       <div class="card">
         ${arHtml(letter.ch, 'big')}
         <div class="it">${esc(letter.sound)}</div>
-        <div class="forms">${forms.map((f, k) => `<span><span class="ar" lang="ar" dir="rtl">${esc(f)}</span><small>${labels[k]}</small></span>`).join('')}</div>
+        ${forms.length === 1 ? '' : `<div class="forms">${forms.map((f, k) => `<span><span class="ar" lang="ar" dir="rtl">${esc(f)}</span><small>${labels[k]}</small></span>`).join('')}</div>`}
       </div>
-      ${letter.joins ? '' : '<p class="note">Questa lettera non si attacca alla lettera che viene dopo.</p>'}
+      ${letter.joins || forms.length === 1 ? '' : '<p class="note">Questa lettera non si attacca alla lettera che viene dopo.</p>'}
       ${letter.note ? `<p class="note">${esc(letter.note)}</p>` : ''}
       ${example ? `<div class="panel" style="align-items:center;text-align:center">${arHtml(example.ar, 'example-ar')}${trHtml(example.tr)}<p>${esc(example.it)}</p>
         <button class="btn ghost" type="button" data-play>${icon('speaker')}Ascolta</button></div>` : ''}`,

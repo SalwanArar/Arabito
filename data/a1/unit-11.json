@@ -1,0 +1,257 @@
+{
+  "id": "a1-u11",
+  "title": "Com'è?",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Gli aggettivi vanno dopo il nome e prendono -e o -a al femminile: bet kbir (casa grande), sayyara kbire (macchina grande). I colori hanno una forma femminile tutta loro: a7mar → 7amra.",
+  "items": [
+    {
+      "id": "huwwe",
+      "ar": "هو",
+      "tr": "huwwe",
+      "it": "lui"
+    },
+    {
+      "id": "hiyye",
+      "ar": "هي",
+      "tr": "hiyye",
+      "it": "lei"
+    },
+    {
+      "id": "kbire",
+      "ar": "كبيرة",
+      "tr": "kbire",
+      "it": "grande (femminile)"
+    },
+    {
+      "id": "zghire",
+      "ar": "زغيرة",
+      "tr": "zghire",
+      "it": "piccola"
+    },
+    {
+      "id": "7ilu",
+      "ar": "حلو",
+      "tr": "7ilu",
+      "it": "bello"
+    },
+    {
+      "id": "7ilwe",
+      "ar": "حلوة",
+      "tr": "7ilwe",
+      "it": "bella"
+    },
+    {
+      "id": "tawil",
+      "ar": "طويل",
+      "tr": "tawil",
+      "it": "alto, lungo"
+    },
+    {
+      "id": "2asir",
+      "ar": "قصير",
+      "tr": "2asir",
+      "it": "basso, corto"
+    },
+    {
+      "id": "jdid",
+      "ar": "جديد",
+      "tr": "jdid",
+      "it": "nuovo"
+    },
+    {
+      "id": "2adim",
+      "ar": "قديم",
+      "tr": "2adim",
+      "it": "vecchio (per le cose)"
+    },
+    {
+      "id": "ta3ban",
+      "ar": "تعبان",
+      "tr": "ta3ban",
+      "it": "stanco"
+    },
+    {
+      "id": "mabsut",
+      "ar": "مبسوط",
+      "tr": "mabsut",
+      "it": "contento"
+    },
+    {
+      "id": "a7mar",
+      "ar": "أحمر",
+      "tr": "a7mar",
+      "it": "rosso"
+    },
+    {
+      "id": "7amra",
+      "ar": "حمرا",
+      "tr": "7amra",
+      "it": "rossa"
+    },
+    {
+      "id": "azra2",
+      "ar": "أزرق",
+      "tr": "azra2",
+      "it": "blu"
+    },
+    {
+      "id": "akhdar",
+      "ar": "أخضر",
+      "tr": "akhdar",
+      "it": "verde"
+    },
+    {
+      "id": "abyad",
+      "ar": "أبيض",
+      "tr": "abyad",
+      "it": "bianco"
+    },
+    {
+      "id": "aswad",
+      "ar": "أسود",
+      "tr": "aswad",
+      "it": "nero"
+    },
+    {
+      "id": "asfar",
+      "ar": "أصفر",
+      "tr": "asfar",
+      "it": "giallo"
+    },
+    {
+      "id": "zahri",
+      "ar": "زهري",
+      "tr": "zahri",
+      "it": "rosa"
+    },
+    {
+      "id": "lon",
+      "ar": "لون",
+      "tr": "lon",
+      "it": "colore"
+    },
+    {
+      "id": "la",
+      "ar": "لا",
+      "tr": "la",
+      "it": "no"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "ar": [
+        "البيت",
+        "كبير"
+      ],
+      "tr": "el bet kbir",
+      "it": "La casa è grande"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "هي",
+        "حلوة",
+        "كتير"
+      ],
+      "tr": "hiyye 7ilwe ktir",
+      "it": "Lei è molto bella"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "أنا",
+        "تعبان",
+        "اليوم"
+      ],
+      "tr": "ana ta3ban el yom",
+      "it": "Oggi sono stanco"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "السيّارة",
+        "حمرا"
+      ],
+      "tr": "es sayyara 7amra",
+      "it": "La macchina è rossa"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Lui e lei",
+      "items": [
+        "huwwe",
+        "hiyye",
+        "7ilu",
+        "7ilwe",
+        "kbire",
+        "zghire"
+      ],
+      "sentences": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Alto o basso?",
+      "items": [
+        "tawil",
+        "2asir",
+        "jdid",
+        "2adim"
+      ]
+    },
+    {
+      "title": "Come stai oggi?",
+      "items": [
+        "ta3ban",
+        "mabsut"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    },
+    {
+      "title": "I colori",
+      "items": [
+        "lon",
+        "a7mar",
+        "7amra",
+        "azra2",
+        "akhdar",
+        "abyad",
+        "aswad",
+        "asfar",
+        "zahri"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    },
+    {
+      "title": "Le lettere ظ لا",
+      "items": [],
+      "letters": [
+        "ظ",
+        "لا"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ظ",
+      "name": "za enfatica",
+      "sound": "a Damasco di solito z enfatica o d",
+      "example": "",
+      "joins": true
+    },
+    {
+      "ch": "لا",
+      "name": "lam-alif",
+      "sound": "la: quando ل è seguita da ا si scrivono così, insieme",
+      "example": "la",
+      "joins": false
+    }
+  ]
+}

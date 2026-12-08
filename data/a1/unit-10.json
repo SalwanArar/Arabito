@@ -1,0 +1,228 @@
+{
+  "id": "a1-u10",
+  "title": "Tutti i giorni",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Al presente si mette b- davanti al verbo: bishrab = bevo, bru7 = vado. Per «tu» si usa bt-: btishrab? (a un uomo), btishrabi? (a una donna).",
+  "items": [
+    {
+      "id": "bishrab",
+      "ar": "بشرب",
+      "tr": "bishrab",
+      "it": "bevo"
+    },
+    {
+      "id": "bakol",
+      "ar": "باكل",
+      "tr": "bakol",
+      "it": "mangio"
+    },
+    {
+      "id": "bru7",
+      "ar": "بروح",
+      "tr": "bru7",
+      "it": "vado"
+    },
+    {
+      "id": "b7ki",
+      "ar": "بحكي",
+      "tr": "b7ki",
+      "it": "parlo"
+    },
+    {
+      "id": "bishtighil",
+      "ar": "بشتغل",
+      "tr": "bishtighil",
+      "it": "lavoro"
+    },
+    {
+      "id": "bnam",
+      "ar": "بنام",
+      "tr": "bnam",
+      "it": "dormo"
+    },
+    {
+      "id": "bfi2",
+      "ar": "بفيق",
+      "tr": "bfi2",
+      "it": "mi sveglio"
+    },
+    {
+      "id": "bidrus",
+      "ar": "بدرس",
+      "tr": "bidrus",
+      "it": "studio"
+    },
+    {
+      "id": "btishrab",
+      "ar": "بتشرب؟",
+      "tr": "btishrab?",
+      "it": "bevi? (a un uomo)"
+    },
+    {
+      "id": "btishrabi",
+      "ar": "بتشربي؟",
+      "tr": "btishrabi?",
+      "it": "bevi? (a una donna)"
+    },
+    {
+      "id": "bti7ki",
+      "ar": "بتحكي؟",
+      "tr": "bti7ki?",
+      "it": "parli? (a un uomo)"
+    },
+    {
+      "id": "3arabi",
+      "ar": "عربي",
+      "tr": "3arabi",
+      "it": "arabo (la lingua)"
+    },
+    {
+      "id": "tilyani",
+      "ar": "طلياني",
+      "tr": "tilyani",
+      "it": "italiano (la lingua)"
+    },
+    {
+      "id": "shway",
+      "ar": "شوي",
+      "tr": "shway",
+      "it": "un po'"
+    },
+    {
+      "id": "kill-yom",
+      "ar": "كل يوم",
+      "tr": "kill yom",
+      "it": "ogni giorno"
+    },
+    {
+      "id": "shighil",
+      "ar": "شغل",
+      "tr": "shighil",
+      "it": "lavoro (il posto)"
+    },
+    {
+      "id": "duhr",
+      "ar": "الضهر",
+      "tr": "ed duhr",
+      "it": "mezzogiorno"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "ar": [
+        "بحكي",
+        "عربي",
+        "شوي"
+      ],
+      "tr": "b7ki 3arabi shway",
+      "it": "Parlo un po' di arabo"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "بتحكي",
+        "طلياني؟"
+      ],
+      "tr": "bti7ki tilyani?",
+      "it": "Parli italiano? (a un uomo)"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "كل",
+        "يوم",
+        "بشرب",
+        "قهوة"
+      ],
+      "tr": "kill yom bishrab 2ahwe",
+      "it": "Ogni giorno bevo un caffè"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "بروح",
+        "عالشغل",
+        "الصبح"
+      ],
+      "tr": "bru7 3ash shighil es sube7",
+      "it": "Vado al lavoro la mattina"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Bevo e mangio",
+      "items": [
+        "bishrab",
+        "bakol",
+        "btishrab",
+        "btishrabi",
+        "kill-yom"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Parlo arabo",
+      "items": [
+        "b7ki",
+        "bti7ki",
+        "3arabi",
+        "tilyani",
+        "shway"
+      ],
+      "sentences": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "La mia giornata",
+      "items": [
+        "bfi2",
+        "bru7",
+        "bishtighil",
+        "shighil",
+        "duhr"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    },
+    {
+      "title": "La sera",
+      "items": [
+        "bidrus",
+        "bnam",
+        "bakol"
+      ]
+    },
+    {
+      "title": "Le lettere ض ء",
+      "items": [],
+      "letters": [
+        "ض",
+        "ء"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ض",
+      "name": "dad",
+      "sound": "d enfatica, più profonda",
+      "example": "duhr",
+      "joins": true,
+      "note": "A Damasco ض e ظ spesso si confondono: ضهر si dice duhr."
+    },
+    {
+      "ch": "ء",
+      "name": "hamza",
+      "sound": "2: un piccolo colpo di glottide",
+      "example": "",
+      "joins": false,
+      "note": "La hamza spesso sta sopra o sotto un'altra lettera: أ إ ؤ ئ."
+    }
+  ]
+}

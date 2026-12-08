@@ -1,0 +1,195 @@
+{
+  "id": "a1-u12",
+  "title": "Domande",
+  "status": "draft: to be checked by a native speaker",
+  "intro": "Le parole per fare domande stanno quasi sempre all'inizio della frase: shu (cosa), min (chi), lesh (perché), emta (quando), kif (come), wen (dove).",
+  "items": [
+    {
+      "id": "shu",
+      "ar": "شو؟",
+      "tr": "shu?",
+      "it": "cosa?"
+    },
+    {
+      "id": "min",
+      "ar": "مين؟",
+      "tr": "min?",
+      "it": "chi?"
+    },
+    {
+      "id": "lesh",
+      "ar": "ليش؟",
+      "tr": "lesh?",
+      "it": "perché?"
+    },
+    {
+      "id": "emta",
+      "ar": "إيمتى؟",
+      "tr": "emta?",
+      "it": "quando?"
+    },
+    {
+      "id": "ayya",
+      "ar": "أيّا؟",
+      "tr": "ayya?",
+      "it": "quale?"
+    },
+    {
+      "id": "la2anno",
+      "ar": "لأنّو",
+      "tr": "la2anno",
+      "it": "perché (nella risposta)"
+    },
+    {
+      "id": "ma-ba3ref",
+      "ar": "ما بعرف",
+      "tr": "ma ba3ref",
+      "it": "non lo so"
+    },
+    {
+      "id": "ma-fhemt",
+      "ar": "ما فهمت",
+      "tr": "ma fhemt",
+      "it": "non ho capito"
+    },
+    {
+      "id": "3id",
+      "ar": "عيد",
+      "tr": "3id",
+      "it": "ripeti (a un uomo)"
+    },
+    {
+      "id": "shway-shway",
+      "ar": "شوي شوي",
+      "tr": "shway shway",
+      "it": "piano piano"
+    },
+    {
+      "id": "shu-ya3ni",
+      "ar": "شو يعني؟",
+      "tr": "shu ya3ni?",
+      "it": "cosa vuol dire?"
+    },
+    {
+      "id": "ma-fi-mushkle",
+      "ar": "ما في مشكلة",
+      "tr": "ma fi mushkle",
+      "it": "nessun problema"
+    },
+    {
+      "id": "akid",
+      "ar": "أكيد",
+      "tr": "akid",
+      "it": "certo"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "ar": [
+        "شو",
+        "يعني",
+        "هاد؟"
+      ],
+      "tr": "shu ya3ni hada?",
+      "it": "Cosa vuol dire questo?"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "ما",
+        "فهمت،",
+        "عيد",
+        "عمول",
+        "معروف"
+      ],
+      "tr": "ma fhemt, 3id 3mol ma3ruf",
+      "it": "Non ho capito, ripeti per favore (a un uomo)"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "ليش؟",
+        "لأنّو",
+        "تعبان"
+      ],
+      "tr": "lesh? la2anno ta3ban",
+      "it": "Perché? Perché sono stanco"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "مين",
+        "هاد؟"
+      ],
+      "tr": "min hada?",
+      "it": "Chi è questo?"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Cosa e chi?",
+      "items": [
+        "shu",
+        "min",
+        "ayya"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    },
+    {
+      "title": "Perché e quando?",
+      "items": [
+        "lesh",
+        "la2anno",
+        "emta"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Non ho capito",
+      "items": [
+        "ma-ba3ref",
+        "ma-fhemt",
+        "3id",
+        "shway-shway",
+        "shu-ya3ni"
+      ],
+      "sentences": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Nessun problema",
+      "items": [
+        "ma-fi-mushkle",
+        "akid",
+        "ma-ba3ref"
+      ]
+    },
+    {
+      "title": "Le lettere ال",
+      "items": [],
+      "letters": [
+        "ال"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "ch": "ال",
+      "name": "L'articolo",
+      "sound": "el: «il, la, lo»",
+      "example": "",
+      "joins": false,
+      "note": "Si attacca alla parola: البيت = el bet (la casa). Davanti a lettere come ش س ت د ر ز la l non si sente e la lettera raddoppia: السوق = es su2 (il mercato), الشام = esh sham (Damasco).",
+      "forms": [
+        "ال"
+      ]
+    }
+  ]
+}

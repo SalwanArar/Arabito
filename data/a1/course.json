@@ -67,18 +67,21 @@
     },
     {
       "id": "a1-u10",
+      "file": "unit-10.json",
       "title": "Tutti i giorni",
       "ar": "كل يوم",
       "tr": "kill yom"
     },
     {
       "id": "a1-u11",
+      "file": "unit-11.json",
       "title": "Com'è?",
       "ar": "كيف هو؟",
       "tr": "kif huwwe?"
     },
     {
       "id": "a1-u12",
+      "file": "unit-12.json",
       "title": "Domande",
       "ar": "شو؟ مين؟ ليش؟",
       "tr": "shu? min? lesh?"
