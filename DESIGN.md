@@ -33,7 +33,7 @@ The lesson progress bar fills with marbling, and finishing a unit reveals its ma
 - **Bodoni Moda** for headings: Bodoni was a Parma typographer, an Italian voice.
 - **Figtree** for the interface: friendly, very legible at small sizes.
 - **Amiri** for Arabic: a classic Naskh with clear diacritics, always set larger than the Latin around it.
-- Transliteration is italic in `--ink-soft`, and can be hidden from the profile page.
+- Transliteration is in the Syrian chat alphabet (mar7aba, 2ahwe), italic in `--ink-soft`, and can be hidden from the profile page.
 
 ## Rules
 

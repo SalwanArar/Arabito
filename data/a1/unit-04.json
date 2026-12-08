@@ -2,36 +2,204 @@
   "id": "a1-u04",
   "title": "La famiglia",
   "status": "draft: to be checked by a native speaker",
-  "intro": "Per dire «mio» si aggiunge -i alla fine della parola: ʾakh (fratello) → ʾakhi (mio fratello). Per «tuo» si aggiunge -ak a un uomo e -ik a una donna.",
+  "intro": "Per dire «mio» si aggiunge -i alla fine della parola: akh (fratello) → akhi (mio fratello). Per «tuo» si aggiunge -ak a un uomo e -ik a una donna.",
   "items": [
-    { "id": "ele", "ar": "عيلة", "tr": "ʿēle", "it": "famiglia" },
-    { "id": "immi", "ar": "إمّي", "tr": "ʾimmi", "it": "mia madre" },
-    { "id": "bayyi", "ar": "بيّي", "tr": "bayyi", "it": "mio padre" },
-    { "id": "akhi", "ar": "أخي", "tr": "ʾakhi", "it": "mio fratello" },
-    { "id": "ukhti", "ar": "أختي", "tr": "ʾukhti", "it": "mia sorella" },
-    { "id": "ibni", "ar": "ابني", "tr": "ibni", "it": "mio figlio" },
-    { "id": "binti", "ar": "بنتي", "tr": "binti", "it": "mia figlia" },
-    { "id": "jozi", "ar": "جوزي", "tr": "jōzi", "it": "mio marito" },
-    { "id": "marti", "ar": "مرتي", "tr": "marti", "it": "mia moglie" },
-    { "id": "sitti", "ar": "ستّي", "tr": "sitti", "it": "mia nonna" },
-    { "id": "jiddi", "ar": "جدّي", "tr": "jiddi", "it": "mio nonno" },
-    { "id": "rfii", "ar": "رفيقي", "tr": "rfīʾi", "it": "il mio amico" },
-    { "id": "rfiiti", "ar": "رفيقتي", "tr": "rfīʾti", "it": "la mia amica" },
-    { "id": "immak", "ar": "إمَّك", "tr": "ʾimmak", "it": "tua madre (parlando a un uomo)" },
-    { "id": "immik", "ar": "إمِّك", "tr": "ʾimmik", "it": "tua madre (parlando a una donna)" },
-    { "id": "hada", "ar": "هاد", "tr": "hāda", "it": "questo (maschile)", "note": "In dialetto non serve il verbo «essere»: hāda ʾakhi = questo (è) mio fratello." },
-    { "id": "hay", "ar": "هاي", "tr": "hāy", "it": "questa (femminile)" }
+    {
+      "id": "ele",
+      "ar": "عيلة",
+      "tr": "3ele",
+      "it": "famiglia"
+    },
+    {
+      "id": "immi",
+      "ar": "إمّي",
+      "tr": "immi",
+      "it": "mia madre"
+    },
+    {
+      "id": "bayyi",
+      "ar": "بيّي",
+      "tr": "bayyi",
+      "it": "mio padre"
+    },
+    {
+      "id": "akhi",
+      "ar": "أخي",
+      "tr": "akhi",
+      "it": "mio fratello"
+    },
+    {
+      "id": "ukhti",
+      "ar": "أختي",
+      "tr": "ukhti",
+      "it": "mia sorella"
+    },
+    {
+      "id": "ibni",
+      "ar": "ابني",
+      "tr": "ibni",
+      "it": "mio figlio"
+    },
+    {
+      "id": "binti",
+      "ar": "بنتي",
+      "tr": "binti",
+      "it": "mia figlia"
+    },
+    {
+      "id": "jozi",
+      "ar": "جوزي",
+      "tr": "jozi",
+      "it": "mio marito"
+    },
+    {
+      "id": "marti",
+      "ar": "مرتي",
+      "tr": "marti",
+      "it": "mia moglie"
+    },
+    {
+      "id": "sitti",
+      "ar": "ستّي",
+      "tr": "sitti",
+      "it": "mia nonna"
+    },
+    {
+      "id": "jiddi",
+      "ar": "جدّي",
+      "tr": "jiddi",
+      "it": "mio nonno"
+    },
+    {
+      "id": "rfii",
+      "ar": "رفيقي",
+      "tr": "rfi2i",
+      "it": "il mio amico"
+    },
+    {
+      "id": "rfiiti",
+      "ar": "رفيقتي",
+      "tr": "rfi2ti",
+      "it": "la mia amica"
+    },
+    {
+      "id": "immak",
+      "ar": "إمَّك",
+      "tr": "immak",
+      "it": "tua madre (parlando a un uomo)"
+    },
+    {
+      "id": "immik",
+      "ar": "إمِّك",
+      "tr": "immik",
+      "it": "tua madre (parlando a una donna)"
+    },
+    {
+      "id": "hada",
+      "ar": "هاد",
+      "tr": "hada",
+      "it": "questo (maschile)",
+      "note": "In dialetto non serve il verbo «essere»: hada akhi = questo (è) mio fratello."
+    },
+    {
+      "id": "hay",
+      "ar": "هاي",
+      "tr": "hay",
+      "it": "questa (femminile)"
+    }
   ],
   "sentences": [
-    { "id": "s1", "ar": ["هاد", "أخي"], "tr": "hāda ʾakhi", "it": "Questo è mio fratello" },
-    { "id": "s2", "ar": ["هاي", "إمّي"], "tr": "hāy ʾimmi", "it": "Questa è mia madre" },
-    { "id": "s3", "ar": ["شو", "اسم", "أختَك؟"], "tr": "šū ism ʾukhtak?", "it": "Come si chiama tua sorella? (a un uomo)" },
-    { "id": "s4", "ar": ["هاي", "مرتي", "وهاد", "ابني"], "tr": "hāy marti w-hāda ibni", "it": "Questa è mia moglie e questo è mio figlio" }
+    {
+      "id": "s1",
+      "ar": [
+        "هاد",
+        "أخي"
+      ],
+      "tr": "hada akhi",
+      "it": "Questo è mio fratello"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "هاي",
+        "إمّي"
+      ],
+      "tr": "hay immi",
+      "it": "Questa è mia madre"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "شو",
+        "اسم",
+        "أختَك؟"
+      ],
+      "tr": "shu ism ukhtak?",
+      "it": "Come si chiama tua sorella? (a un uomo)"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "هاي",
+        "مرتي",
+        "وهاد",
+        "ابني"
+      ],
+      "tr": "hay marti w hada ibni",
+      "it": "Questa è mia moglie e questo è mio figlio"
+    }
   ],
   "lessons": [
-    { "title": "Mamma e papà", "items": ["ele", "immi", "bayyi", "hada", "hay"], "sentences": ["s2"] },
-    { "title": "Fratelli e sorelle", "items": ["akhi", "ukhti", "rfii", "rfiiti"], "sentences": ["s1"] },
-    { "title": "Figli e nonni", "items": ["ibni", "binti", "jozi", "marti", "sitti", "jiddi"], "sentences": ["s4"] },
-    { "title": "Mio e tuo", "items": ["immi", "immak", "immik", "ukhti"], "sentences": ["s3"] }
+    {
+      "title": "Mamma e papà",
+      "items": [
+        "ele",
+        "immi",
+        "bayyi",
+        "hada",
+        "hay"
+      ],
+      "sentences": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Fratelli e sorelle",
+      "items": [
+        "akhi",
+        "ukhti",
+        "rfii",
+        "rfiiti"
+      ],
+      "sentences": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Figli e nonni",
+      "items": [
+        "ibni",
+        "binti",
+        "jozi",
+        "marti",
+        "sitti",
+        "jiddi"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    },
+    {
+      "title": "Mio e tuo",
+      "items": [
+        "immi",
+        "immak",
+        "immik",
+        "ukhti"
+      ],
+      "sentences": [
+        "s3"
+      ]
+    }
   ]
 }

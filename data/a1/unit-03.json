@@ -2,24 +2,120 @@
   "id": "a1-u03",
   "title": "I numeri da 1 a 10",
   "status": "draft: to be checked by a native speaker",
-  "intro": "I numeri siriani sono un po' diversi da quelli dell'arabo standard: per esempio «due» si dice tnēn e «tre» tlēte.",
+  "intro": "I numeri siriani sono un po' diversi da quelli dell'arabo standard: per esempio «due» si dice tnen e «tre» tlete.",
   "items": [
-    { "id": "n1", "ar": "واحد", "tr": "wāḥad", "it": "uno", "digit": "١" },
-    { "id": "n2", "ar": "تنين", "tr": "tnēn", "it": "due", "digit": "٢" },
-    { "id": "n3", "ar": "تلاتة", "tr": "tlēte", "it": "tre", "digit": "٣" },
-    { "id": "n4", "ar": "أربعة", "tr": "arbaʿa", "it": "quattro", "digit": "٤" },
-    { "id": "n5", "ar": "خمسة", "tr": "khamse", "it": "cinque", "digit": "٥" },
-    { "id": "n6", "ar": "ستة", "tr": "sitte", "it": "sei", "digit": "٦" },
-    { "id": "n7", "ar": "سبعة", "tr": "sabʿa", "it": "sette", "digit": "٧" },
-    { "id": "n8", "ar": "تمانية", "tr": "tmēne", "it": "otto", "digit": "٨" },
-    { "id": "n9", "ar": "تسعة", "tr": "tisʿa", "it": "nove", "digit": "٩" },
-    { "id": "n10", "ar": "عشرة", "tr": "ʿašara", "it": "dieci", "digit": "١٠" }
+    {
+      "id": "n1",
+      "ar": "واحد",
+      "tr": "wa7ad",
+      "it": "uno",
+      "digit": "١"
+    },
+    {
+      "id": "n2",
+      "ar": "تنين",
+      "tr": "tnen",
+      "it": "due",
+      "digit": "٢"
+    },
+    {
+      "id": "n3",
+      "ar": "تلاتة",
+      "tr": "tlete",
+      "it": "tre",
+      "digit": "٣"
+    },
+    {
+      "id": "n4",
+      "ar": "أربعة",
+      "tr": "arba3a",
+      "it": "quattro",
+      "digit": "٤"
+    },
+    {
+      "id": "n5",
+      "ar": "خمسة",
+      "tr": "khamse",
+      "it": "cinque",
+      "digit": "٥"
+    },
+    {
+      "id": "n6",
+      "ar": "ستة",
+      "tr": "sitte",
+      "it": "sei",
+      "digit": "٦"
+    },
+    {
+      "id": "n7",
+      "ar": "سبعة",
+      "tr": "sab3a",
+      "it": "sette",
+      "digit": "٧"
+    },
+    {
+      "id": "n8",
+      "ar": "تمانية",
+      "tr": "tmene",
+      "it": "otto",
+      "digit": "٨"
+    },
+    {
+      "id": "n9",
+      "ar": "تسعة",
+      "tr": "tis3a",
+      "it": "nove",
+      "digit": "٩"
+    },
+    {
+      "id": "n10",
+      "ar": "عشرة",
+      "tr": "3ashara",
+      "it": "dieci",
+      "digit": "١٠"
+    }
   ],
   "sentences": [],
   "lessons": [
-    { "title": "Da 1 a 3", "items": ["n1", "n2", "n3"] },
-    { "title": "Da 4 a 6", "items": ["n4", "n5", "n6"] },
-    { "title": "Da 7 a 10", "items": ["n7", "n8", "n9", "n10"] },
-    { "title": "Tutti insieme", "items": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10"] }
+    {
+      "title": "Da 1 a 3",
+      "items": [
+        "n1",
+        "n2",
+        "n3"
+      ]
+    },
+    {
+      "title": "Da 4 a 6",
+      "items": [
+        "n4",
+        "n5",
+        "n6"
+      ]
+    },
+    {
+      "title": "Da 7 a 10",
+      "items": [
+        "n7",
+        "n8",
+        "n9",
+        "n10"
+      ]
+    },
+    {
+      "title": "Tutti insieme",
+      "items": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n7",
+        "n8",
+        "n9",
+        "n10"
+      ]
+    }
   ]
 }

@@ -2,36 +2,201 @@
   "id": "a1-u05",
   "title": "Al caffè",
   "status": "draft: to be checked by a native speaker",
-  "intro": "Per chiedere qualcosa basta baddi (voglio) + la cosa. Per essere gentili si aggiunge ʿmol maʿrūf a un uomo, ʿmeli maʿrūf a una donna.",
+  "intro": "Per chiedere qualcosa basta baddi (voglio) + la cosa. Per essere gentili si aggiunge 3mol ma3ruf a un uomo, 3meli ma3ruf a una donna.",
   "items": [
-    { "id": "ahwe", "ar": "قهوة", "tr": "ʾahwe", "it": "caffè" },
-    { "id": "shay", "ar": "شاي", "tr": "šāy", "it": "tè" },
-    { "id": "mayy", "ar": "مي", "tr": "mayy", "it": "acqua" },
-    { "id": "halib", "ar": "حليب", "tr": "ḥalīb", "it": "latte" },
-    { "id": "asir", "ar": "عصير", "tr": "ʿaṣīr", "it": "succo" },
-    { "id": "sukkar", "ar": "سكّر", "tr": "sukkar", "it": "zucchero" },
-    { "id": "bala-sukkar", "ar": "بلا سكّر", "tr": "bala sukkar", "it": "senza zucchero" },
-    { "id": "khebez", "ar": "خبز", "tr": "khebez", "it": "pane" },
-    { "id": "ftur", "ar": "فطور", "tr": "fṭūr", "it": "colazione" },
-    { "id": "baddi", "ar": "بدّي", "tr": "baddi", "it": "voglio", "note": "baddi è la forma più usata per dire «voglio» o «vorrei». Non cambia tra maschile e femminile." },
-    { "id": "baddak", "ar": "بدَّك؟", "tr": "baddak?", "it": "vuoi? (a un uomo)" },
-    { "id": "baddik", "ar": "بدِّك؟", "tr": "baddik?", "it": "vuoi? (a una donna)" },
-    { "id": "mol-maruf", "ar": "عمول معروف", "tr": "ʿmol maʿrūf", "it": "per favore (a un uomo)" },
-    { "id": "meli-maruf", "ar": "عملي معروف", "tr": "ʿmeli maʿrūf", "it": "per favore (a una donna)" },
-    { "id": "tfaddal", "ar": "تفضّل", "tr": "tfaḍḍal", "it": "prego, ecco a te (a un uomo)" },
-    { "id": "hsab", "ar": "الحساب", "tr": "el-ḥsāb", "it": "il conto" },
-    { "id": "sahten", "ar": "صحتين", "tr": "ṣaḥtēn", "it": "buon appetito, alla salute" }
+    {
+      "id": "ahwe",
+      "ar": "قهوة",
+      "tr": "2ahwe",
+      "it": "caffè"
+    },
+    {
+      "id": "shay",
+      "ar": "شاي",
+      "tr": "shay",
+      "it": "tè"
+    },
+    {
+      "id": "mayy",
+      "ar": "مي",
+      "tr": "mayy",
+      "it": "acqua"
+    },
+    {
+      "id": "halib",
+      "ar": "حليب",
+      "tr": "7alib",
+      "it": "latte"
+    },
+    {
+      "id": "asir",
+      "ar": "عصير",
+      "tr": "3asir",
+      "it": "succo"
+    },
+    {
+      "id": "sukkar",
+      "ar": "سكّر",
+      "tr": "sukkar",
+      "it": "zucchero"
+    },
+    {
+      "id": "bala-sukkar",
+      "ar": "بلا سكّر",
+      "tr": "bala sukkar",
+      "it": "senza zucchero"
+    },
+    {
+      "id": "khebez",
+      "ar": "خبز",
+      "tr": "khebez",
+      "it": "pane"
+    },
+    {
+      "id": "ftur",
+      "ar": "فطور",
+      "tr": "ftur",
+      "it": "colazione"
+    },
+    {
+      "id": "baddi",
+      "ar": "بدّي",
+      "tr": "baddi",
+      "it": "voglio",
+      "note": "baddi è la forma più usata per dire «voglio» o «vorrei». Non cambia tra maschile e femminile."
+    },
+    {
+      "id": "baddak",
+      "ar": "بدَّك؟",
+      "tr": "baddak?",
+      "it": "vuoi? (a un uomo)"
+    },
+    {
+      "id": "baddik",
+      "ar": "بدِّك؟",
+      "tr": "baddik?",
+      "it": "vuoi? (a una donna)"
+    },
+    {
+      "id": "mol-maruf",
+      "ar": "عمول معروف",
+      "tr": "3mol ma3ruf",
+      "it": "per favore (a un uomo)"
+    },
+    {
+      "id": "meli-maruf",
+      "ar": "عملي معروف",
+      "tr": "3meli ma3ruf",
+      "it": "per favore (a una donna)"
+    },
+    {
+      "id": "tfaddal",
+      "ar": "تفضّل",
+      "tr": "tfaddal",
+      "it": "prego, ecco a te (a un uomo)"
+    },
+    {
+      "id": "hsab",
+      "ar": "الحساب",
+      "tr": "el 7sab",
+      "it": "il conto"
+    },
+    {
+      "id": "sahten",
+      "ar": "صحتين",
+      "tr": "sa7ten",
+      "it": "buon appetito, alla salute"
+    }
   ],
   "sentences": [
-    { "id": "s1", "ar": ["بدّي", "قهوة", "بلا", "سكّر"], "tr": "baddi ʾahwe bala sukkar", "it": "Vorrei un caffè senza zucchero" },
-    { "id": "s2", "ar": ["شاي", "عمول", "معروف"], "tr": "šāy, ʿmol maʿrūf", "it": "Un tè, per favore (a un uomo)" },
-    { "id": "s3", "ar": ["شو", "بدِّك؟"], "tr": "šū baddik?", "it": "Cosa vuoi? (a una donna)" },
-    { "id": "s4", "ar": ["الحساب", "عمول", "معروف"], "tr": "el-ḥsāb, ʿmol maʿrūf", "it": "Il conto, per favore (a un uomo)" }
+    {
+      "id": "s1",
+      "ar": [
+        "بدّي",
+        "قهوة",
+        "بلا",
+        "سكّر"
+      ],
+      "tr": "baddi 2ahwe bala sukkar",
+      "it": "Vorrei un caffè senza zucchero"
+    },
+    {
+      "id": "s2",
+      "ar": [
+        "شاي",
+        "عمول",
+        "معروف"
+      ],
+      "tr": "shay, 3mol ma3ruf",
+      "it": "Un tè, per favore (a un uomo)"
+    },
+    {
+      "id": "s3",
+      "ar": [
+        "شو",
+        "بدِّك؟"
+      ],
+      "tr": "shu baddik?",
+      "it": "Cosa vuoi? (a una donna)"
+    },
+    {
+      "id": "s4",
+      "ar": [
+        "الحساب",
+        "عمول",
+        "معروف"
+      ],
+      "tr": "el 7sab, 3mol ma3ruf",
+      "it": "Il conto, per favore (a un uomo)"
+    }
   ],
   "lessons": [
-    { "title": "Da bere", "items": ["ahwe", "shay", "mayy", "halib", "asir"] },
-    { "title": "Vorrei…", "items": ["baddi", "sukkar", "bala-sukkar", "baddak", "baddik"], "sentences": ["s1", "s3"] },
-    { "title": "Per favore", "items": ["mol-maruf", "meli-maruf", "tfaddal"], "sentences": ["s2"] },
-    { "title": "Colazione e conto", "items": ["khebez", "ftur", "hsab", "sahten"], "sentences": ["s4"] }
+    {
+      "title": "Da bere",
+      "items": [
+        "ahwe",
+        "shay",
+        "mayy",
+        "halib",
+        "asir"
+      ]
+    },
+    {
+      "title": "Vorrei…",
+      "items": [
+        "baddi",
+        "sukkar",
+        "bala-sukkar",
+        "baddak",
+        "baddik"
+      ],
+      "sentences": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "title": "Per favore",
+      "items": [
+        "mol-maruf",
+        "meli-maruf",
+        "tfaddal"
+      ],
+      "sentences": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Colazione e conto",
+      "items": [
+        "khebez",
+        "ftur",
+        "hsab",
+        "sahten"
+      ],
+      "sentences": [
+        "s4"
+      ]
+    }
   ]
 }

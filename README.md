@@ -33,6 +33,10 @@ sw.js                 Offline cache
 firestore.rules       Security rules: each learner can only touch their own progress
 ```
 
+## Transliteration
+
+Transliteration uses the chat alphabet Syrians write with (Arabizi): `2` for ء and the Syrian ق (glottal stop), `3` for ع, `7` for ح, `kh` for خ, `gh` for غ, `sh` for ش. Long vowels are written as plain vowels: مرحبا = mar7aba, قهوة = 2ahwe, دقيقة = d2i2a.
+
 ## Adding content
 
 Each unit file in `data/<level>/` has `items` (words and phrases with `ar`, `tr`, `it`), `sentences` (Arabic split into words for the build-the-sentence exercise) and `lessons` (which items and sentences each lesson uses). Add the unit to `course.json` with its `file`.

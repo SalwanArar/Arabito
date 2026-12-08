@@ -25,7 +25,7 @@ export function render(el) {
 
       <section class="panel" aria-labelledby="h-show">
         <h2 id="h-show">Lettura</h2>
-        <label class="row"><span>Mostra la trascrizione latina<br><span class="note">Per esempio <i>kīfik?</i> sotto l'arabo</span></span>
+        <label class="row"><span>Mostra la trascrizione latina<br><span class="note">Per esempio <i>kifik?</i> sotto l'arabo</span></span>
           <input class="switch" type="checkbox" data-setting="showTr" ${s.showTr ? 'checked' : ''}></label>
       </section>
 
