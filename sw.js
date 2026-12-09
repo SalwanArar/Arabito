@@ -1,13 +1,13 @@
 // Offline support. App files are cached on install; everything else
 // (lesson data, audio, fonts) is cached the first time it is used and
 // refreshed in the background. Bump VERSION when shipping changes.
-const VERSION = 'arabito-v7';
+const VERSION = 'arabito-v8';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css',
   'js/main.js', 'js/util.js', 'js/data.js', 'js/store.js', 'js/audio.js', 'js/exercises.js',
-  'js/sync.js', 'js/firebase-config.js',
-  'js/views/home.js', 'js/views/lesson.js', 'js/views/cards.js', 'js/views/listen.js', 'js/views/profile.js',
+  'js/sync.js', 'js/speak.js', 'js/firebase-config.js',
+  'js/views/home.js', 'js/views/lesson.js', 'js/views/cards.js', 'js/views/listen.js', 'js/views/profile.js', 'js/views/practice.js',
   'assets/marble/header.svg', 'assets/marble/current.svg',
   'assets/marble/done-1.svg', 'assets/marble/done-2.svg', 'assets/marble/done-3.svg',
   'assets/icons/icon.svg', 'assets/icons/icon-192.png',

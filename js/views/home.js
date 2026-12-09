@@ -45,23 +45,55 @@ export async function render(el) {
       <div class="stat">${icon('flame')}<div><b>${days} ${days === 1 ? 'giorno' : 'giorni'}</b><span>di fila</span></div></div>
       <a class="stat" href="#/carte">${icon('cards')}<div><b>${due} ${due === 1 ? 'carta' : 'carte'}</b><span>da ripassare</span></div></a>
       <div class="stat wide-only">${icon('path')}<div><b>${unitsDone} di ${rows.length}</b><span>unità completate</span></div></div>
-      <a class="stat wide-only" href="#/ascolto">${icon('headphones')}<div><b>Ascolto</b><span>allena l'orecchio</span></div></a>
+      <a class="stat wide-only" href="#/ascolto">${icon('headphones')}<div><b>Pratica</b><span>ascolta e parla</span></div></a>
     </aside>
 
     <section class="path">
     <div class="section-head">
       <h1>Il tuo percorso</h1>
       <div class="levels" role="group" aria-label="Livello">
-        ${LEVELS.map((l, i) => `<button type="button" aria-pressed="${i === 0}" ${i ? 'aria-disabled="true" title="Si sblocca dopo il test di livello A1"' : ''}>${l}</button>`).join('')}
+        ${LEVELS.map((l, i) => {
+          const open = i === 0 || store.levelPassed(LEVELS[i - 1]);
+          return `<button type="button" data-level="${l}" aria-pressed="${i === 0}" ${open ? '' : `aria-disabled="true" title="Si sblocca con il test di livello ${LEVELS[i - 1]}"`}>${l}</button>`;
+        }).join('')}
       </div>
     </div>
+    <p class="note level-note" role="status"></p>
 
     <ol class="units ${hideTr ? 'hide-tr' : ''}">
       ${rows.map(unitRow).join('')}
     </ol>
+    ${testRow(course.level, unitsDone === rows.length)}
     </section>
     </div>
   `;
+
+  el.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => {
+    const l = b.dataset.level;
+    const note = el.querySelector('.level-note');
+    if (l === 'A1') { note.textContent = ''; return; }
+    const prev = LEVELS[LEVELS.indexOf(l) - 1];
+    note.textContent = b.getAttribute('aria-disabled')
+      ? `Il livello ${l} si sblocca quando superi il test di livello ${prev}.`
+      : `Il livello ${l} è in preparazione. Le prime unità arrivano presto.`;
+  }));
+}
+
+function testRow(level, open) {
+  const res = store.testResult(level);
+  const sub = res?.passed ? `Superato · miglior risultato ${res.best}%`
+    : open ? `20 domande su tutte le unità · serve l'80%${res ? ` · finora ${res.best}%` : ''}`
+      : 'Completa tutte le unità per sbloccarlo';
+  const body = `
+    <span class="swatch ${open || res ? 'trophy' : 'locked'}">${icon(open || res ? 'trophy' : 'lock')}</span>
+    <span class="unit-text">
+      <span class="unit-title">Test di livello ${esc(level)}</span><br>
+      <span class="unit-sub">${esc(sub)}</span>
+    </span>
+    ${open ? `<span class="test-go">${res ? 'Riprova' : 'Inizia'} ${icon('arrow')}</span>` : ''}`;
+  return open
+    ? `<a class="test-row${res?.passed ? ' is-passed' : ''}" href="#/test/${esc(level.toLowerCase())}">${body}</a>`
+    : `<div class="test-row is-locked">${body}</div>`;
 }
 
 function label({ meta, done, total }) {

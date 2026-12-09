@@ -44,7 +44,7 @@ export function render(el) {
         </div>
       </section>
 
-      <p class="note">Arabito è gratuito e open source. Contenuti in revisione da un parlante nativo.</p>
+      <p class="note">Arabito è gratuito e open source. Contenuti in revisione da un parlante nativo. Voce: Amina, generata con Leva-TTS (uso non commerciale, CC BY-NC 4.0); alcune parole sono registrate da un parlante nativo.</p>
     </div>`;
 
   el.querySelector('[data-setting="showTr"]').addEventListener('change', (e) => store.setSetting('showTr', e.target.checked));

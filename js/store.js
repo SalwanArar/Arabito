@@ -12,6 +12,7 @@ const blank = () => ({
   cards: {},     // "unitId/itemId" -> { box: 0..5, due: 'YYYY-MM-DD', t }
   streak: { count: 0, last: null, t: 0 },
   settings: { showTr: true, t: 0 },
+  tests: {},     // level -> { best: percent, passed: bool, t }
   updatedAt: 0,
 });
 
@@ -86,6 +87,19 @@ export const dueCards = () => {
   return Object.entries(state.cards).filter(([, c]) => c.due <= d).map(([k]) => k);
 };
 
+// ---- Level tests ----
+export const testResult = (level) => state.tests?.[level] ?? null;
+export const levelPassed = (level) => !!state.tests?.[level]?.passed;
+export function recordTest(level, pct, passed) {
+  const cur = testResult(level);
+  state.tests = { ...state.tests, [level]: {
+    best: Math.max(pct, cur?.best ?? 0),
+    passed: passed || !!cur?.passed, // a pass is never taken back
+    t: Date.now(),
+  } };
+  save();
+}
+
 // ---- Settings ----
 export const settings = () => state.settings;
 export function setSetting(name, value) {
@@ -109,6 +123,10 @@ export function merge(remote) {
   }
   for (const k of new Set([...Object.keys(state.cards), ...Object.keys(remote.cards || {})])) {
     out.cards[k] = newer(state.cards[k], remote.cards?.[k]);
+  }
+  for (const k of new Set([...Object.keys(state.tests || {}), ...Object.keys(remote.tests || {})])) {
+    const a = state.tests?.[k], b = remote.tests?.[k];
+    out.tests[k] = a && b ? { best: Math.max(a.best, b.best), passed: a.passed || b.passed, t: Math.max(a.t, b.t) } : a || b;
   }
   out.streak = newer(state.streak, remote.streak);
   out.settings = newer(state.settings, remote.settings);

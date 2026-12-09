@@ -8,7 +8,7 @@ export function buildLesson(unit, lessonIndex) {
   const pool = unit.items;
 
   const steps = [];
-  if (lesson.letters) return buildLetterLesson(unit, lesson);
+  if (lesson.letters) return withUnit(buildLetterLesson(unit, lesson), unit);
   // 1. Meet each new word, each followed right away by a quick check.
   for (const it of items) {
     steps.push({ type: 'intro', item: it });
@@ -20,7 +20,34 @@ export function buildLesson(unit, lessonIndex) {
   for (const it of items) practice.push(listenMeaning(it, pool));
   for (const s of sentences) practice.push(buildSentence(s, unit));
   steps.push(...shuffle(practice));
-  return steps;
+  // 3. Say two of the new words out loud, then compare with the recording.
+  for (const it of sample(items, 2)) steps.push({ type: 'speak', item: it });
+  return withUnit(steps, unit);
+}
+
+// Every step knows its unit, so audio works in mixed sessions such as the level test.
+const withUnit = (steps, unit) => steps.map((s) => ({ ...s, unitId: unit.id }));
+
+// Level test: questions drawn from every unit of the level, no new words.
+export function buildTest(units, { listen = 6, choose = 6, build = 4, letters = 4 } = {}) {
+  const used = new Set();
+  const fresh = (list) => {
+    const left = list.filter((x) => !used.has(x));
+    const x = (left.length ? left : list)[Math.floor(Math.random() * (left.length || list.length))];
+    used.add(x);
+    return x;
+  };
+  const steps = [];
+  for (const u of shuffle(units).slice(0, listen)) steps.push(withUnit([listenMeaning(fresh(u.items), u.items)], u)[0]);
+  for (const u of shuffle(units).slice(0, choose)) steps.push(withUnit([itToAr(fresh(u.items), u.items)], u)[0]);
+  const withSentences = units.filter((u) => (u.sentences || []).length);
+  for (const u of shuffle(withSentences).slice(0, build)) steps.push(withUnit([buildSentence(fresh(u.sentences), u)], u)[0]);
+  const allLetters = units.flatMap((u) => (u.letters || []).filter((l) => l.forms?.length !== 1).map((l) => ({ l, u })));
+  for (const { l, u } of sample(allLetters, letters)) {
+    const others = shuffle(LETTER_SOUNDS.filter((x) => x !== short(l.sound))).slice(0, 3);
+    steps.push({ type: 'letter-sound', letter: l, options: shuffle([short(l.sound), ...others]), answer: short(l.sound), unitId: u.id });
+  }
+  return shuffle(steps);
 }
 
 function listenMeaning(item, pool) {

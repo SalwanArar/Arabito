@@ -1,20 +1,44 @@
 // One lesson: meet new words, then practise them. Wrong answers come back
 // at the end of the lesson. Finishing marbles the unit's swatch.
-import { getUnit, cardKey } from '../data.js';
-import { buildLesson, letterForms } from '../exercises.js';
+// The same runner also drives the level test (renderTest).
+import { getCourse, getUnit, cardKey } from '../data.js';
+import { buildLesson, buildTest, letterForms } from '../exercises.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
+import * as speak from '../speak.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+
+export const PASS = 0.8; // share of right answers needed to pass a level test
 
 export async function render(el, unitId, lessonIndex) {
   const unit = await getUnit(unitId);
   const li = Number(lessonIndex) || 0;
   if (!unit || !unit.lessons[li]) { location.hash = '#/'; return; }
+  run(el, {
+    queue: buildLesson(unit, li),
+    kicker: `${unit.title} · ${unit.lessons[li].title}`,
+    finish: () => lessonDone(el, unit, li),
+  });
+}
 
-  const queue = buildLesson(unit, li);
+export async function renderTest(el, level) {
+  const course = await getCourse(level);
+  const units = (await Promise.all(course.units.filter((u) => u.file).map((u) => getUnit(u.id)))).filter(Boolean);
+  const queue = buildTest(units);
+  run(el, {
+    queue,
+    test: true,
+    kicker: `Test di livello ${level}`,
+    finish: ({ right, asked }) => testDone(el, level, right, asked),
+  });
+}
+
+function run(el, { queue, kicker, test = false, finish: onFinish }) {
   let pos = 0;
   let answered = false;
   let deviceVoiceNoted = false;
+  let right = 0, asked = 0;
+  let cleanup = () => {};
   const hideTr = () => !store.settings().showTr;
 
   el.classList.add('immersive');
@@ -24,12 +48,12 @@ export async function render(el, unitId, lessonIndex) {
     const done = Math.min(pos, total);
     el.innerHTML = `
       <div class="lesson-top">
-        <a class="icon-btn" href="#/" aria-label="Chiudi la lezione">${icon('close')}</a>
+        <a class="icon-btn" href="#/" aria-label="${test ? 'Chiudi il test' : 'Chiudi la lezione'}">${icon('close')}</a>
         <div class="progress" role="progressbar" aria-label="Avanzamento" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(done / total) * 100}%"></span></div>
         <div class="progress-count">${done}/${total}</div>
       </div>
       <div class="lesson-body ${hideTr() ? 'hide-tr' : ''}">
-        <div class="kicker-line">${esc(unit.title)} · ${esc(unit.lessons[li].title)}</div>
+        <div class="kicker-line">${esc(kicker)}</div>
         ${inner}
       </div>
       <div class="foot-slot">${foot}</div>`;
@@ -48,8 +72,10 @@ export async function render(el, unitId, lessonIndex) {
     if (/^[1-9]$/.test(e.key)) {
       const opt = el.querySelectorAll('.options .option')[Number(e.key) - 1];
       if (opt && !opt.disabled) { e.preventDefault(); opt.click(); }
+    } else if ((e.key === 'r' || e.key === 'R') && el.querySelector('[data-rec]:not([disabled])')) {
+      e.preventDefault(); el.querySelector('[data-rec]').click();
     } else if (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A') {
-      const go = el.querySelector('[data-next], [data-check]:not([disabled])');
+      const go = el.querySelector('[data-next]:not([disabled]), [data-check]:not([disabled])');
       if (go) { e.preventDefault(); go.click(); }
     }
   }, { signal: keys.signal });
@@ -73,9 +99,10 @@ export async function render(el, unitId, lessonIndex) {
     el.querySelector('[data-play-slow]')?.addEventListener('click', () => run(true));
   };
 
-  const next = () => { pos += 1; answered = false; step(); };
+  const next = () => { cleanup(); cleanup = () => {}; pos += 1; answered = false; step(); };
 
   const feedback = (ok, body) => {
+    if (!queue[pos]?.retry) { asked += 1; if (ok) right += 1; }
     const slot = el.querySelector('.foot-slot');
     slot.innerHTML = `
       <div class="feedback ${ok ? 'ok' : 'bad'}" role="status">
@@ -89,11 +116,13 @@ export async function render(el, unitId, lessonIndex) {
   };
 
   // A missed step comes back once at the end, never more, so lessons stay short.
-  const miss = (s) => { if (!s.retry) queue.push({ ...s, retry: true }); };
+  // In a test nothing comes back: each question counts once.
+  const miss = (s) => { if (!test && !s.retry) queue.push({ ...s, retry: true }); };
 
   function step() {
-    if (pos >= queue.length) return finish();
+    if (pos >= queue.length) { el.innerHTML = ''; return onFinish({ right, asked }); }
     const s = queue[pos];
+    if (s.type === 'speak') return speakStep(s);
     if (s.type === 'intro') return intro(s);
     if (s.type === 'listen') return listen(s);
     if (s.type === 'choose-ar') return chooseAr(s);
@@ -103,7 +132,7 @@ export async function render(el, unitId, lessonIndex) {
     if (s.type === 'letter-spot') return letterSpot(s);
   }
 
-  function intro({ item }) {
+  function intro({ item, unitId }) {
     shell(`
       <h1 class="prompt">Nuova parola</h1>
       <div class="card">
@@ -114,9 +143,9 @@ export async function render(el, unitId, lessonIndex) {
       </div>
       ${item.note ? `<p class="note">${esc(item.note)}</p>` : ''}`,
       `<div class="lesson-foot"><button class="btn block" type="button" data-next>Avanti</button></div>`);
-    wireAudio((slow) => audio.play(unit.id, item, { slow }));
+    wireAudio((slow) => audio.play(unitId, item, { slow }));
     el.querySelector('[data-next]').addEventListener('click', next);
-    audio.play(unit.id, item).catch(() => {});
+    audio.play(unitId, item).catch(() => {});
   }
 
   function listen(s) {
@@ -131,8 +160,8 @@ export async function render(el, unitId, lessonIndex) {
       <div class="options" role="radiogroup" aria-label="Risposte">
         ${s.options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}
       </div>`);
-    wireAudio((slow) => audio.play(unit.id, item, { slow }));
-    audio.play(unit.id, item).catch(() => {});
+    wireAudio((slow) => audio.play(s.unitId, item, { slow }));
+    audio.play(s.unitId, item).catch(() => {});
     el.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
       if (answered) return;
       answered = true;
@@ -156,7 +185,7 @@ export async function render(el, unitId, lessonIndex) {
       const ok = b.dataset.v === s.answer;
       mark(b, ok, (x) => x.dataset.v === s.answer);
       if (!ok) miss(s);
-      audio.play(unit.id, item).catch(() => {});
+      audio.play(s.unitId, item).catch(() => {});
       feedback(ok, ok ? '' : `Si dice <b>${esc(item.tr)}</b>.`);
     }));
   }
@@ -195,12 +224,12 @@ export async function render(el, unitId, lessonIndex) {
       answered = true;
       const ok = picked.map((t) => t.w).join(' ') === sentence.ar.join(' ');
       if (!ok) miss(s);
-      audio.playSentence(unit.id, sentence).catch(() => {});
+      audio.playSentence(s.unitId, sentence).catch(() => {});
       feedback(ok, `<span class="ar" lang="ar" dir="rtl" style="font-size:1.375rem">${esc(sentence.ar.join(' '))}</span><br><i>${esc(sentence.tr)}</i>`);
     });
   }
 
-  function letterIntro({ letter, example }) {
+  function letterIntro({ letter, example, unitId }) {
     const forms = letterForms(letter);
     const labels = forms.length === 4 ? ['da sola', 'all\'inizio', 'in mezzo', 'alla fine'] : ['da sola', 'dopo un\'altra lettera'];
     shell(`
@@ -215,7 +244,7 @@ export async function render(el, unitId, lessonIndex) {
       ${example ? `<div class="panel" style="align-items:center;text-align:center">${arHtml(example.ar, 'example-ar')}${trHtml(example.tr)}<p>${esc(example.it)}</p>
         <button class="btn ghost" type="button" data-play>${icon('speaker')}Ascolta</button></div>` : ''}`,
       `<div class="lesson-foot"><button class="btn block" type="button" data-next>Avanti</button></div>`);
-    if (example) el.querySelector('[data-play]').addEventListener('click', () => audio.play(unit.id, example));
+    if (example) el.querySelector('[data-play]').addEventListener('click', () => audio.play(unitId, example));
     el.querySelector('[data-next]').addEventListener('click', next);
   }
 
@@ -262,26 +291,62 @@ export async function render(el, unitId, lessonIndex) {
     if (!ok) btn.classList.add('is-wrong');
   }
 
-  function finish() {
-    const lesson = unit.lessons[li];
-    store.completeLesson(unit.id, li);
-    store.addCards(lesson.items.map((id) => cardKey(unit.id, id)));
-    const more = li + 1 < unit.lessons.length;
-    const unitDone = !more;
-    el.innerHTML = `
-      <div class="done-screen">
-        <div class="done-swatch"><img src="assets/marble/${unitDone ? 'done-1' : 'current'}.svg" alt=""></div>
-        <h1 class="prompt">${unitDone ? 'Unità completata!' : 'Lezione completata!'}</h1>
-        <p class="note" style="font-size:var(--text-md)">${lesson.letters
-          ? `Hai imparato ${lesson.letters.length} lettere nuove.`
-          : `${lesson.items.length} ${lesson.items.length === 1 ? 'parola aggiunta' : 'parole aggiunte'} alle tue carte.`}</p>
-        <div style="display:grid;gap:10px;width:100%;max-width:320px">
-          ${more ? `<a class="btn block" href="#/lezione/${esc(unit.id)}/${li + 1}">Lezione successiva ${icon('arrow')}</a>` : ''}
-          <a class="btn ${more ? 'ghost' : ''} block" href="#/">Torna al percorso</a>
-        </div>
-      </div>`;
-    el.querySelector('.btn')?.focus();
+  function speakStep(s) {
+    if (speak.speakingPaused()) { pos += 1; return step(); }
+    shell(`
+      <h1 class="prompt">Dillo ad alta voce</h1>
+      ${speak.cardHtml(s.item)}
+      <p class="note">La registrazione resta sul tuo dispositivo e non viene salvata.</p>`,
+      `<div class="lesson-foot split">
+        <button class="btn ghost" type="button" data-skip-speak>Ora non posso</button>
+        <button class="btn" type="button" data-next disabled>Avanti</button>
+      </div>`);
+    const go = el.querySelector('[data-next]');
+    go.addEventListener('click', next);
+    el.querySelector('[data-skip-speak]').addEventListener('click', () => { speak.pauseSpeaking(); next(); });
+    cleanup = speak.wire(el, s.unitId, s.item, { onRecorded: () => { go.disabled = false; } });
   }
 
   step();
+}
+
+function lessonDone(el, unit, li) {
+  const lesson = unit.lessons[li];
+  store.completeLesson(unit.id, li);
+  store.addCards(lesson.items.map((id) => cardKey(unit.id, id)));
+  const more = li + 1 < unit.lessons.length;
+  const unitDone = !more;
+  el.innerHTML = `
+    <div class="done-screen">
+      <div class="done-swatch"><img src="assets/marble/${unitDone ? 'done-1' : 'current'}.svg" alt=""></div>
+      <h1 class="prompt">${unitDone ? 'Unità completata!' : 'Lezione completata!'}</h1>
+      <p class="note" style="font-size:var(--text-md)">${lesson.letters
+        ? `Hai imparato ${lesson.letters.length} lettere nuove.`
+        : `${lesson.items.length} ${lesson.items.length === 1 ? 'parola aggiunta' : 'parole aggiunte'} alle tue carte.`}</p>
+      <div style="display:grid;gap:10px;width:100%;max-width:320px">
+        ${more ? `<a class="btn block" href="#/lezione/${esc(unit.id)}/${li + 1}">Lezione successiva ${icon('arrow')}</a>` : ''}
+        <a class="btn ${more ? 'ghost' : ''} block" href="#/">Torna al percorso</a>
+      </div>
+    </div>`;
+  el.querySelector('.btn')?.focus();
+}
+
+function testDone(el, level, right, asked) {
+  const pct = asked ? Math.round((right / asked) * 100) : 0;
+  const passed = asked > 0 && right / asked >= PASS;
+  store.recordTest(level, pct, passed);
+  el.innerHTML = `
+    <div class="done-screen">
+      <div class="done-swatch"><img src="assets/marble/${passed ? 'done-2' : 'current'}.svg" alt=""></div>
+      <h1 class="prompt">${passed ? `Livello ${esc(level)} superato!` : 'Ci sei quasi'}</h1>
+      <p class="display test-score">${right} su ${asked}</p>
+      <p class="note" style="font-size:var(--text-md);max-width:34ch">${passed
+        ? 'Hai sbloccato il livello successivo. Le sue unità arrivano presto: intanto ripassa le carte.'
+        : `Servono almeno ${Math.ceil(asked * PASS)} risposte giuste. Ripassa le carte e riprova quando vuoi.`}</p>
+      <div style="display:grid;gap:10px;width:100%;max-width:320px">
+        ${passed ? '' : `<a class="btn block" href="#/carte">Ripassa le carte ${icon('arrow')}</a>`}
+        <a class="btn ${passed ? '' : 'ghost'} block" href="#/">Torna al percorso</a>
+      </div>
+    </div>`;
+  el.querySelector('.btn')?.focus();
 }

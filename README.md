@@ -22,15 +22,16 @@ Then open http://localhost:8000. (Opening `index.html` directly from disk won't 
 index.html            App shell and icon set
 css/tokens.css        Colours, type and spacing (see DESIGN.md)
 css/app.css           Layout and components
-js/main.js            Router (#/, #/lezione/<unit>/<n>, #/carte, #/ascolto, #/profilo)
+js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/carte, #/ascolto, #/parla, #/profilo)
 js/store.js           Progress saved on the device, merge logic for sync
 js/sync.js            Optional Firebase sign-in and cross-device sync
 js/firebase-config.js Paste the Firebase web config here to turn sync on
 js/exercises.js       Builds each lesson's steps from the unit data
 js/audio.js           Plays audio/<unit>/<item>.mp3, falls back to the device voice
+js/speak.js           Records the learner and draws their voice next to the model clip
 js/views/             One file per screen
 data/a1/              Course outline and one JSON file per unit
-audio/                Generated or recorded clips (coming in the audio step)
+audio/                One MP3 per word and sentence (voice: Amina, see Credits)
 sw.js                 Offline cache
 firestore.rules       Security rules: each learner can only touch their own progress
 ```
@@ -56,6 +57,17 @@ Without it, progress stays on the device, and the backup code in Profilo moves i
 
 GitHub Pages, from the `main` branch root. After changing app files, bump `VERSION` in `sw.js` so installed copies update.
 
+## Speaking practice and level tests
+
+Each lesson ends with two "say it out loud" steps: the learner records a word and sees and hears it next to Amina's clip. Recordings stay in memory on the device and are never uploaded. The Pratica tab has the same drill for learned words (#/parla). There is no automatic pronunciation score: free speech recognisers are trained on standard Arabic and would mark correct Syrian forms as wrong.
+
+When every unit of a level is finished, the level test opens (#/test/a1): 20 questions from all units, no retries, 80% to pass. Passing unlocks the next level button.
+
+## Credits
+
+- Audio: the voice "Amina" generated with Leva-TTS (built on Coqui XTTS-v2). Both are licensed for non-commercial use only (CC BY-NC 4.0 and the Coqui Public Model License), so Arabito and its audio must stay free and ad-free. A few words were recorded by a native speaker.
+- Fonts: Bodoni Moda, Figtree and Amiri from Google Fonts, under the SIL Open Font License.
+
 ## License
 
-MIT. Fonts are from Google Fonts under the SIL Open Font License.
+The code is MIT. The audio clips follow the non-commercial terms above.
