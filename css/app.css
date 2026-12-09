@@ -239,6 +239,13 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 .lesson-foot.split { display: flex; gap: var(--s3); }
 .lesson-foot.split .btn { flex: 1; padding: 0 var(--s3); }
 
+.verdict { width: 100%; margin-top: var(--s3); padding: 10px var(--s3); border-radius: var(--r-md); display: grid; grid-template-columns: 22px 1fr; gap: 2px var(--s2); align-items: center; text-align: start; font-size: var(--text-sm); }
+.verdict svg { width: 20px; height: 20px; }
+.verdict small { grid-column: 2; font-size: 11px; opacity: 0.8; }
+.verdict.good { background: var(--ok-tint); color: var(--ok-ink); }
+.verdict.ok { background: #FBF0DC; color: #6B4A0E; }
+.verdict.bad, .verdict.silent { background: var(--bad-tint); color: var(--bad-ink); }
+
 /* Ascolta / Parla switch */
 .seg { display: inline-flex; gap: 4px; padding: 4px; margin-top: var(--s3); border-radius: var(--r-pill); background: var(--paper-deep); }
 .seg a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill); color: var(--ink-soft); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }

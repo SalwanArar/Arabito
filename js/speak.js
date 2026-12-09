@@ -3,6 +3,7 @@
 // never uploaded and are dropped when the step ends.
 import { esc, icon, arHtml, trHtml } from './util.js';
 import * as store from './store.js';
+import * as match from './match.js';
 
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
@@ -57,6 +58,20 @@ async function peaks(source, bars = 40) {
 const wave = (p) => p.map((v) => `<i style="height:${Math.max(8, Math.round(v * 100))}%"></i>`).join('');
 const flat = (n = 40) => new Array(n).fill(0);
 
+const VERDICT = {
+  good: ['check', 'Molto vicino ad Amina!'],
+  ok: ['flip', 'Ci sei quasi: riascolta Amina e riprova.'],
+  bad: ['x', 'Non sembra ancora la stessa parola. Riascolta e riprova.'],
+};
+function showVerdict(el, r) {
+  if (!r) { el.hidden = true; return; }
+  el.hidden = false;
+  el.className = `verdict ${r.level}`;
+  if (r.level === 'silent') { el.innerHTML = `${icon('mic')}<span>Non ti ho sentito bene. Avvicinati al microfono e riprova.</span>`; return; }
+  const [ic, text] = VERDICT[r.level];
+  el.innerHTML = `${icon(ic)}<span><b>${r.pct}%</b> · ${text}</span><small title="Distanza ${r.distance}">Valutazione automatica in prova</small>`;
+}
+
 // The card for one word. Use with wire() after it is in the page.
 export const cardHtml = (item) => `
   <div class="card speak-card">
@@ -75,6 +90,7 @@ export const cardHtml = (item) => `
         <div class="wave me" aria-hidden="true">${wave(flat())}</div>
       </div>
     </div>
+    <div class="verdict" role="status" hidden></div>
     <button class="btn rec" type="button" data-rec aria-pressed="false">${icon('mic')}<span>Registra</span></button>
     <p class="note speak-status" role="status">Ascolta Amina, poi registrati e confronta.</p>
   </div>`;
@@ -124,10 +140,11 @@ export function wire(root, unitId, item, { onRecorded = () => {} } = {}) {
     meBtn.disabled = false;
     try {
       root.querySelector('.wave.me').innerHTML = wave(await peaks(blob));
-      status.textContent = 'Confronta le due voci: ritmo, lunghezza e accento. Riprova quante volte vuoi.';
+      status.textContent = 'Ascolta le due voci una dopo l\'altra. Riprova quante volte vuoi.';
     } catch {
       status.textContent = 'Registrazione fatta. Ascoltala e confrontala con Amina.';
     }
+    showVerdict(root.querySelector('.verdict'), await match.score(src, blob).catch(() => null));
     // Play Amina, then the learner, so the two can be heard one after the other.
     play(src);
     player.onended = () => { if (mine) play(mine); };

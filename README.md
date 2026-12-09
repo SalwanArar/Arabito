@@ -27,6 +27,7 @@ js/store.js           Progress saved on the device, merge logic for backup codes
 js/exercises.js       Builds each lesson's steps from the unit data
 js/audio.js           Plays audio/<unit>/<item>.mp3, falls back to the device voice
 js/speak.js           Records the learner and draws their voice next to the model clip
+js/match.js           On-device comparison of a recording with the model clip
 js/views/             One file per screen
 data/a1/              Course outline and one JSON file per unit
 audio/                One MP3 per word and sentence (voice: Amina, see Credits)
@@ -51,7 +52,7 @@ GitHub Pages, from the `main` branch root. After changing app files, bump `VERSI
 
 ## Speaking practice and level tests
 
-Each lesson ends with two "say it out loud" steps: the learner records a word and sees and hears it next to Amina's clip. Recordings stay in memory on the device and are never uploaded. The Pratica tab has the same drill for learned words (#/parla). There is no automatic pronunciation score: free speech recognisers are trained on standard Arabic and would mark correct Syrian forms as wrong.
+Each lesson ends with two "say it out loud" steps: the learner records a word and sees and hears it next to Amina's clip. Recordings stay in memory on the device and are never uploaded. The Pratica tab has the same drill for learned words (#/parla). After each recording, `js/match.js` compares it with Amina's clip on the device (MFCC features, a few frequency warps so a different voice matters less, dynamic time warping for speed) and shows a rough score: close, almost, or try again. It checks the same sounds in the same order, not fine accent details, and it is marked as a trial. Speech recognisers were not used: free ones are trained on standard Arabic and would mark correct Syrian forms as wrong.
 
 When every unit of a level is finished, the level test opens (#/test/a1): 20 questions from all units, no retries, 80% to pass. Passing unlocks the next level button.
 
