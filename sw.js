@@ -1,7 +1,7 @@
 // Offline support. App files are cached on install; everything else
 // (lesson data, audio, fonts) is cached the first time it is used and
 // refreshed in the background. Bump VERSION when shipping changes.
-const VERSION = 'arabito-v10';
+const VERSION = 'arabito-v11';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css',
