@@ -780,14 +780,14 @@
     "tr": "bayyi",
     "it": "mio padre",
     "path": "audio/a1-u04/bayyi.mp3",
-    "note": "retake chosen from samples/fix (بيّي)",
-    "duration": 0.84,
+    "note": "recorded by the owner",
+    "duration": 1.02,
     "raw": null,
     "speech": 0.47,
-    "flag": "record: no TTS take is close yet (round 2 takes in samples/fix for judging); current clip is a placeholder",
-    "size_kb": 7.0,
+    "flag": null,
+    "size_kb": 8.7,
     "gen_s": 0.2,
-    "status": "record"
+    "status": "recorded"
   },
   {
     "unit": "a1-u04",
@@ -3072,13 +3072,14 @@
     "it": "parli? (a un uomo)",
     "path": "audio/a1-u10/bti7ki.mp3",
     "input": "بِتْحَكِي؟",
-    "note": "Leva dictionary changed: بتحكي؟ → بِتْحَكِي؟",
-    "duration": 1.17,
+    "note": "recorded by the owner",
+    "duration": 1.05,
     "raw": 1.66,
     "speech": 0.8,
     "flag": null,
-    "size_kb": 9.6,
-    "gen_s": 7.3
+    "size_kb": 8.9,
+    "gen_s": 7.3,
+    "status": "recorded"
   },
   {
     "unit": "a1-u10",
