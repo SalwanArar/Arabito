@@ -1,6 +1,6 @@
-// Learner progress. Saved on the device first (localStorage), then synced
-// by sync.js when the learner is signed in. Every record carries a timestamp
-// so two devices can be merged without losing work.
+// Learner progress, saved on the device (localStorage). Every record carries
+// a timestamp so a backup code from another device can be merged without
+// losing work.
 import { today, daysBetween } from './util.js';
 
 const KEY = 'arabito.progress.v1';
@@ -107,7 +107,7 @@ export function setSetting(name, value) {
   save();
 }
 
-// ---- Merge (used by sync and by "load code") ----
+// ---- Merge (used by "load code") ----
 // Compares two progress objects, ignoring when they were last saved.
 export const same = (a, b) => JSON.stringify({ ...a, updatedAt: 0 }) === JSON.stringify({ ...b, updatedAt: 0 });
 

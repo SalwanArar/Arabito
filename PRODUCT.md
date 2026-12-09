@@ -31,7 +31,7 @@ CEFR levels A1, A2, B1, B2, C1. Each level is a path of units, and each unit has
 - Interface and explanations in Italian. Arabic content is right-to-left and must render well next to Italian (left-to-right) text.
 - Transliteration shown alongside Arabic script, with the option to hide it as the learner advances.
 - Audio is pre-generated with a free, open-source Levantine voice model and stored as files; clips the owner flags as wrong are re-recorded by a human.
-- Progress saved locally first and synced through Firebase.
+- Progress saved on the device; a backup code moves it between devices (no accounts, no server).
 - First release: A1 only. A2 to C1 follow.
 - Free and open-source tools only.
 

@@ -1,11 +1,9 @@
-// Profile: sync account, display settings and a backup code.
+// Profile: display settings and the backup code that moves progress between devices.
 import * as store from '../store.js';
-import * as sync from '../sync.js';
-import { esc, icon } from '../util.js';
+
 
 export function render(el) {
   const s = store.settings();
-  const u = sync.currentUser();
   const st = store.get();
   const learned = Object.keys(st.cards).length;
   const lessons = Object.values(st.units).reduce((n, x) => n + (x?.done ?? 0), 0);
@@ -13,16 +11,6 @@ export function render(el) {
   el.innerHTML = `
     <div class="page-head"><h1>Profilo</h1><p>${lessons} ${lessons === 1 ? 'lezione completata' : 'lezioni completate'} · ${learned} ${learned === 1 ? 'parola' : 'parole'}</p></div>
     <div class="page-body profile-grid">
-      <section class="panel" aria-labelledby="h-sync">
-        <h2 id="h-sync">Sincronizza i tuoi progressi</h2>
-        ${!sync.enabled() ? `<p>La sincronizzazione non è ancora attiva in questa versione. I progressi sono salvati su questo dispositivo; usa il codice qui sotto per spostarli.</p>`
-          : u ? `<p>Accesso effettuato come <b>${esc(u.displayName || u.email || '')}</b>. I progressi si aggiornano su tutti i tuoi dispositivi.</p>
-                 <button class="btn ghost" type="button" data-signout>Esci</button>`
-              : `<p>Accedi per continuare da telefono, tablet o computer dove ti eri fermato.</p>
-                 <button class="btn" type="button" data-signin>${icon('cloud')}Accedi con Google</button>
-                 <p class="sync-error" role="alert" hidden></p>`}
-      </section>
-
       <section class="panel" aria-labelledby="h-show">
         <h2 id="h-show">Lettura</h2>
         <label class="row"><span>Mostra la trascrizione latina<br><span class="note">Per esempio <i>kifik?</i> sotto l'arabo</span></span>
@@ -31,7 +19,7 @@ export function render(el) {
 
       <section class="panel panel-tall" aria-labelledby="h-code">
         <h2 id="h-code">Codice di backup</h2>
-        <p>Copia il codice e incollalo su un altro dispositivo per portare con te i progressi, anche senza account.</p>
+        <p>Copia il codice e incollalo su un altro dispositivo per portare con te i progressi. I progressi sono salvati solo su questo dispositivo: copia il codice ogni tanto per non perderli.</p>
         <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
           <button class="btn ghost" type="button" data-copy>Copia il codice</button>
           <span class="note copy-status" role="status"></span>
@@ -48,14 +36,6 @@ export function render(el) {
     </div>`;
 
   el.querySelector('[data-setting="showTr"]').addEventListener('change', (e) => store.setSetting('showTr', e.target.checked));
-  el.querySelector('[data-signin]')?.addEventListener('click', async () => {
-    try { await sync.signIn(); } catch (e) {
-      const p = el.querySelector('.sync-error');
-      p.hidden = false;
-      p.textContent = 'Accesso non riuscito. Controlla la connessione e riprova.';
-    }
-  });
-  el.querySelector('[data-signout]')?.addEventListener('click', () => sync.signOut());
   el.querySelector('[data-copy]').addEventListener('click', async () => {
     const out = el.querySelector('.copy-status');
     try { await navigator.clipboard.writeText(store.exportCode()); out.textContent = 'Copiato.'; }

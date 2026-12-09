@@ -5,7 +5,6 @@ import * as cards from './views/cards.js';
 import * as listen from './views/listen.js';
 import * as profile from './views/profile.js';
 import * as practice from './views/practice.js';
-import * as sync from './sync.js';
 
 const view = document.getElementById('main');
 const tabbar = document.querySelector('.tabbar');
@@ -43,8 +42,6 @@ async function route() {
 window.addEventListener('hashchange', route);
 route();
 
-sync.onUser(() => { if (location.hash === '#/profilo') profile.render(view); });
-sync.init();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});

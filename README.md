@@ -23,9 +23,7 @@ index.html            App shell and icon set
 css/tokens.css        Colours, type and spacing (see DESIGN.md)
 css/app.css           Layout and components
 js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/carte, #/ascolto, #/parla, #/profilo)
-js/store.js           Progress saved on the device, merge logic for sync
-js/sync.js            Optional Firebase sign-in and cross-device sync
-js/firebase-config.js Paste the Firebase web config here to turn sync on
+js/store.js           Progress saved on the device, merge logic for backup codes
 js/exercises.js       Builds each lesson's steps from the unit data
 js/audio.js           Plays audio/<unit>/<item>.mp3, falls back to the device voice
 js/speak.js           Records the learner and draws their voice next to the model clip
@@ -33,7 +31,6 @@ js/views/             One file per screen
 data/a1/              Course outline and one JSON file per unit
 audio/                One MP3 per word and sentence (voice: Amina, see Credits)
 sw.js                 Offline cache
-firestore.rules       Security rules: each learner can only touch their own progress
 ```
 
 ## Transliteration
@@ -44,14 +41,9 @@ Transliteration uses the chat alphabet Syrians write with (Arabizi): `2` for ء 
 
 Each unit file in `data/<level>/` has `items` (words and phrases with `ar`, `tr`, `it`), `sentences` (Arabic split into words for the build-the-sentence exercise) and `lessons` (which items and sentences each lesson uses). Add the unit to `course.json` with its `file`.
 
-## Turning on sync (Firebase, free Spark plan)
+## Progress and privacy
 
-1. Create a project at https://console.firebase.google.com and add a Web app.
-2. Authentication: enable the Google provider, and add your GitHub Pages domain under Authorized domains.
-3. Firestore: create a database, then publish the rules in `firestore.rules`.
-4. Paste the web app config into `js/firebase-config.js`.
-
-Without it, progress stays on the device, and the backup code in Profilo moves it between devices.
+There are no accounts and no server. Progress is saved in the browser (localStorage). To move it to another device, copy the backup code in Profilo and paste it there; the two are merged, so nothing is lost.
 
 ## Deploy
 
