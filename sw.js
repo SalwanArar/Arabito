@@ -1,7 +1,7 @@
-// Offline support. App files are cached on install; everything else
-// (lesson data, audio, fonts) is cached the first time it is used and
-// refreshed in the background. Bump VERSION when shipping changes.
-const VERSION = 'arabito-v12';
+// Offline support. App files are cached on install and always checked
+// against the network first; audio, images and fonts are cached the first
+// time they are used. Bump VERSION when shipping changes.
+const VERSION = 'arabito-v13';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css',
@@ -26,13 +26,27 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// App code and lesson data: network first (revalidated, so a new version
+// shows on the next load), cache when offline. Audio, images and fonts:
+// cache first, refreshed in the background.
+const CODE = /\.(html|js|css|json|webmanifest)$|\/$/;
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const cacheable = url.origin === location.origin
-    || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  const same = url.origin === location.origin;
+  const cacheable = same || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!cacheable) return; // Other hosts go straight to the network.
+
+  if (same && CODE.test(url.pathname)) {
+    e.respondWith(
+      caches.open(VERSION).then((cache) => fetch(req, { cache: 'no-cache' })
+        .then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })
+        .catch(async () => (await cache.match(req, { ignoreSearch: true })) || Response.error())),
+    );
+    return;
+  }
 
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {

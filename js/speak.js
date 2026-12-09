@@ -67,6 +67,7 @@ function showVerdict(el, r) {
   if (!r) { el.hidden = true; return; }
   el.hidden = false;
   el.className = `verdict ${r.level}`;
+  if (r.level === 'error') { el.className = 'verdict silent'; el.innerHTML = `${icon('x')}<span>Non riesco a valutare la registrazione su questo browser. Confronta ad orecchio.</span>`; return; }
   if (r.level === 'silent') { el.innerHTML = `${icon('mic')}<span>Non ti ho sentito bene. Avvicinati al microfono e riprova.</span>`; return; }
   const [ic, text] = VERDICT[r.level];
   el.innerHTML = `${icon(ic)}<span><b>${r.pct}%</b> · ${text}</span><small title="Distanza ${r.distance}">Valutazione automatica in prova</small>`;
@@ -144,7 +145,7 @@ export function wire(root, unitId, item, { onRecorded = () => {} } = {}) {
     } catch {
       status.textContent = 'Registrazione fatta. Ascoltala e confrontala con Amina.';
     }
-    showVerdict(root.querySelector('.verdict'), await match.score(src, blob).catch(() => null));
+    showVerdict(root.querySelector('.verdict'), await match.score(src, blob).catch((e) => { console.error('match', e); return { level: 'error' }; }));
     // Play Amina, then the learner, so the two can be heard one after the other.
     play(src);
     player.onended = () => { if (mine) play(mine); };
