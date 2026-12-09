@@ -2,7 +2,9 @@
 
 A free, open-source web app that teaches **Syrian Arabic (Damascene dialect)** to **Italian speakers**, from A1 to C1. Learners read Arabic script with a Latin transliteration, listen to native-style audio, and practise speaking.
 
-Status: early build. Level A1 has 3 draft units; all content is waiting for a native speaker's review.
+Live app: https://salwanarar.github.io/Arabito/
+
+Status: early build. Level A1 has 12 units with Syrian audio; content is under review by a native speaker.
 
 ## Run it locally
 
