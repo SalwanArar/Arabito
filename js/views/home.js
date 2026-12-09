@@ -28,7 +28,10 @@ export async function render(el) {
   const days = store.streak();
   const hideTr = !store.settings().showTr;
 
+  const unitsDone = rows.filter((r) => r.state === 'done').length;
+
   el.innerHTML = `
+    <div class="home">
     <header class="cover">
       <img src="assets/marble/header.svg" alt="" width="780" height="520" fetchpriority="high">
       <div class="cover-top">
@@ -38,11 +41,14 @@ export async function render(el) {
       ${current ? label(current) : finishedLabel()}
     </header>
 
-    <div class="stats">
+    <aside class="stats" aria-label="I tuoi numeri">
       <div class="stat">${icon('flame')}<div><b>${days} ${days === 1 ? 'giorno' : 'giorni'}</b><span>di fila</span></div></div>
       <a class="stat" href="#/carte">${icon('cards')}<div><b>${due} ${due === 1 ? 'carta' : 'carte'}</b><span>da ripassare</span></div></a>
-    </div>
+      <div class="stat wide-only">${icon('path')}<div><b>${unitsDone} di ${rows.length}</b><span>unità completate</span></div></div>
+      <a class="stat wide-only" href="#/ascolto">${icon('headphones')}<div><b>Ascolto</b><span>allena l'orecchio</span></div></a>
+    </aside>
 
+    <section class="path">
     <div class="section-head">
       <h1>Il tuo percorso</h1>
       <div class="levels" role="group" aria-label="Livello">
@@ -53,6 +59,8 @@ export async function render(el) {
     <ol class="units ${hideTr ? 'hide-tr' : ''}">
       ${rows.map(unitRow).join('')}
     </ol>
+    </section>
+    </div>
   `;
 }
 

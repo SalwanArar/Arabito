@@ -12,7 +12,7 @@ export function render(el) {
 
   el.innerHTML = `
     <div class="page-head"><h1>Profilo</h1><p>${lessons} ${lessons === 1 ? 'lezione completata' : 'lezioni completate'} · ${learned} ${learned === 1 ? 'parola' : 'parole'}</p></div>
-    <div class="page-body">
+    <div class="page-body profile-grid">
       <section class="panel" aria-labelledby="h-sync">
         <h2 id="h-sync">Sincronizza i tuoi progressi</h2>
         ${!sync.enabled() ? `<p>La sincronizzazione non è ancora attiva in questa versione. I progressi sono salvati su questo dispositivo; usa il codice qui sotto per spostarli.</p>`
@@ -29,7 +29,7 @@ export function render(el) {
           <input class="switch" type="checkbox" data-setting="showTr" ${s.showTr ? 'checked' : ''}></label>
       </section>
 
-      <section class="panel" aria-labelledby="h-code">
+      <section class="panel panel-tall" aria-labelledby="h-code">
         <h2 id="h-code">Codice di backup</h2>
         <p>Copia il codice e incollalo su un altro dispositivo per portare con te i progressi, anche senza account.</p>
         <div class="row" style="justify-content:flex-start;flex-wrap:wrap">

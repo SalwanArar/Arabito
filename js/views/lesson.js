@@ -33,7 +33,26 @@ export async function render(el, unitId, lessonIndex) {
         ${inner}
       </div>
       <div class="foot-slot">${foot}</div>`;
+    el.querySelectorAll('.options .option').forEach((b, i) => {
+      if (i < 9) b.insertAdjacentHTML('beforeend', `<span class="key" aria-hidden="true">${i + 1}</span>`);
+    });
   };
+
+  // Keyboard on computers: 1-9 picks an answer, Enter goes on.
+  const keys = new AbortController();
+  window.addEventListener('hashchange', () => keys.abort(), { once: true });
+  document.addEventListener('keydown', (e) => {
+    if (!el.isConnected || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+    if (/^[1-9]$/.test(e.key)) {
+      const opt = el.querySelectorAll('.options .option')[Number(e.key) - 1];
+      if (opt && !opt.disabled) { e.preventDefault(); opt.click(); }
+    } else if (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A') {
+      const go = el.querySelector('[data-next], [data-check]:not([disabled])');
+      if (go) { e.preventDefault(); go.click(); }
+    }
+  }, { signal: keys.signal });
 
   const audioButtons = () => `
     <div class="audio-row">

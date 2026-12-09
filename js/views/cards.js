@@ -30,7 +30,7 @@ export async function render(el) {
     const { item, unitId } = cards[i];
     el.innerHTML = `
       <div class="page-head"><h1>Carte</h1><p>${i + 1} di ${cards.length} da ripassare oggi</p></div>
-      <div class="page-body ${store.settings().showTr ? '' : 'hide-tr'}">
+      <div class="page-body narrow ${store.settings().showTr ? '' : 'hide-tr'}">
         <button class="card flashcard" type="button" aria-pressed="${flipped}">
           ${arHtml(item.ar, 'big')}
           ${flipped ? `${trHtml(item.tr)}<span class="it">${esc(item.it)}</span>` : `<span class="note">${icon('flip')} Tocca per vedere il significato</span>`}

@@ -35,7 +35,7 @@ export async function render(el) {
     const options = shuffle([item, ...distractors(all.map((x) => x.item), item, 3)]);
     el.innerHTML = `
       <div class="page-head"><h1>Ascolto</h1><p>${r + 1} di ${rounds.length} · ascolta senza leggere</p></div>
-      <div class="page-body">
+      <div class="page-body narrow">
         <div class="card">
           <button class="btn" type="button" data-play style="min-height:64px;padding:0 28px">${icon('speaker')}Ascolta</button>
           <div class="reveal" hidden>${arHtml(item.ar, 'big')}${trHtml(item.tr)}</div>
