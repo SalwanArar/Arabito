@@ -784,9 +784,10 @@
     "duration": 0.84,
     "raw": null,
     "speech": 0.47,
-    "flag": null,
+    "flag": "record: no TTS take is close yet (round 2 takes in samples/fix for judging); current clip is a placeholder",
     "size_kb": 7.0,
-    "gen_s": 0.2
+    "gen_s": 0.2,
+    "status": "record"
   },
   {
     "unit": "a1-u04",
@@ -1257,7 +1258,7 @@
     "tr": "baddi",
     "it": "voglio",
     "path": "audio/a1-u05/baddi.mp3",
-    "note": "retake chosen from samples/fix (بدي)",
+    "note": "owner's pick: retake #11 (بَدْدِي)",
     "duration": 0.86,
     "raw": null,
     "speech": 0.5,
@@ -1393,13 +1394,13 @@
     "tr": "baddi 2ahwe bala sukkar",
     "it": "Vorrei un caffè senza zucchero",
     "path": "audio/a1-u05/s1.mp3",
-    "input": "بدي قهوة بلا سكّر.",
-    "duration": 2.1,
-    "raw": 2.45,
-    "speech": 1.73,
+    "input": "بَدْدِي قهوة بلا سكّر.",
+    "duration": 2.08,
+    "raw": 2.37,
+    "speech": 1.71,
     "flag": null,
-    "size_kb": 16.9,
-    "gen_s": 9.9
+    "size_kb": 16.7,
+    "gen_s": 12.7
   },
   {
     "unit": "a1-u05",
