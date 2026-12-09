@@ -39,7 +39,7 @@
       "ar": "اسمي",
       "tr": "ismi",
       "it": "Mi chiamo…",
-      "note": "Letteralmente «il mio nome». In dialetto non serve il verbo «essere»: ismi Sara = mi chiamo Sara."
+      "note": "Letteralmente «il mio nome». In dialetto non serve il verbo «essere»: ismi Tatiana = mi chiamo Tatiana."
     },
     {
       "id": "min-wen",
@@ -83,11 +83,11 @@
       "id": "s1",
       "ar": [
         "اسمي",
-        "سارة،",
+        "تاتيانا،",
         "وإنتِ؟"
       ],
-      "tr": "ismi Sara, w inti?",
-      "it": "Mi chiamo Sara, e tu? (a una donna)"
+      "tr": "ismi Tatiana, w inti?",
+      "it": "Mi chiamo Tatiana, e tu? (a una donna)"
     },
     {
       "id": "s2",
