@@ -140,12 +140,16 @@ export function dtw(a, b) {
 
 // Voices differ in vocal tract length (a man's formants sit lower than
 // Amina's), so the learner is analysed at a few frequency warps and the
-// closest one counts. Calibrated on the A1 clips: the same word in a
-// shifted voice scores about 1.0-1.7, a different word 3.2-4.4.
+// closest one counts.
+//
+// Absolute distances depend a lot on the microphone, the room and the
+// voice, so the score is relative: how close the recording is to the target
+// word compared with how close it is to other words of the same unit.
+// On the A1 clips in a deeper, echoey, noisy simulated voice, the right
+// word gives a ratio of 0.53-0.79 and a wrong word 1.01-1.37.
 const WARPS = [0.82, 0.9, 1, 1.1, 1.2];
-export const GOOD = 2.3;
-export const OK = 3.0;
-const BEST = 1.2, WORST = 3.8;
+export const GOOD = 0.85;
+export const OK = 1.0;
 
 let ctx = null;
 const models = new Map();
@@ -153,20 +157,38 @@ async function decode(bytes) {
   ctx ||= new (window.AudioContext || window.webkitAudioContext)();
   return toMono16k(await ctx.decodeAudioData(bytes));
 }
+const model = (url) => {
+  if (!models.has(url)) models.set(url, fetch(url).then((r) => r.arrayBuffer()).then(decode).then((x) => mfcc(x)));
+  return models.get(url);
+};
 
-export async function score(modelUrl, blob) {
-  if (!models.has(modelUrl)) {
-    models.set(modelUrl, fetch(modelUrl).then((r) => r.arrayBuffer()).then(decode).then((x) => mfcc(x)));
+// Ratio to a percentage: 0.55 or less is 100, GOOD is 75, OK is 45, 1.3 is 0.
+function percent(r) {
+  const pts = [[0.55, 100], [GOOD, 75], [OK, 45], [1.3, 0]];
+  if (r <= pts[0][0]) return 100;
+  for (let k = 1; k < pts.length; k++) {
+    const [x0, y0] = pts[k - 1], [x1, y1] = pts[k];
+    if (r <= x1) return Math.round(y0 + ((r - x0) / (x1 - x0)) * (y1 - y0));
   }
-  const model = await models.get(modelUrl);
+  return 0;
+}
+
+export async function score(modelUrl, blob, cohortUrls = []) {
   const learner = await decode(await blob.arrayBuffer());
   const frames = WARPS.map((w) => mfcc(learner, w));
   if (frames[2].length < 15) return { level: 'silent' };
-  let distance = Math.min(...frames.map((f) => dtw(model, f)));
-  // Much longer or shorter than the model: probably extra words or noise.
-  const ratio = Math.max(model.length, frames[2].length) / Math.max(1, Math.min(model.length, frames[2].length));
-  if (ratio > 2.5) distance += 0.5 * (ratio - 2.5);
-  const pct = Math.round(Math.max(0, Math.min(1, (WORST - distance) / (WORST - BEST))) * 100);
-  const level = distance <= GOOD ? 'good' : distance <= OK ? 'ok' : 'bad';
-  return { level, pct, distance: Math.round(distance * 100) / 100 };
+  const dist = (m) => Math.min(...frames.map((f) => dtw(m, f)));
+  const target = await model(modelUrl);
+  let d = dist(target);
+  const ratio = Math.max(target.length, frames[2].length) / Math.max(1, Math.min(target.length, frames[2].length));
+  if (ratio > 2.5) d += 0.5 * (ratio - 2.5); // much longer or shorter: extra words or noise
+  const others = (await Promise.all(cohortUrls.map((u) => model(u).catch(() => null)))).filter(Boolean);
+  if (others.length < 3) {
+    // Not enough other words to compare with: fall back to the absolute distance.
+    const rel = d / 3.6;
+    return { level: rel <= GOOD ? 'good' : rel <= OK ? 'ok' : 'bad', pct: percent(rel), distance: +d.toFixed(2) };
+  }
+  const near = others.map(dist).sort((a, b) => a - b).slice(0, 5);
+  const rel = d / (near.reduce((a, b) => a + b, 0) / near.length);
+  return { level: rel <= GOOD ? 'good' : rel <= OK ? 'ok' : 'bad', pct: percent(rel), distance: +d.toFixed(2), rel: +rel.toFixed(2) };
 }

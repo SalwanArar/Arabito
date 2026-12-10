@@ -4,6 +4,7 @@
 import { esc, icon, arHtml, trHtml } from './util.js';
 import * as store from './store.js';
 import * as match from './match.js';
+import { getUnit } from './data.js';
 
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
@@ -70,7 +71,14 @@ function showVerdict(el, r) {
   if (r.level === 'error') { el.className = 'verdict silent'; el.innerHTML = `${icon('x')}<span>Non riesco a valutare la registrazione su questo browser. Confronta ad orecchio.</span>`; return; }
   if (r.level === 'silent') { el.innerHTML = `${icon('mic')}<span>Non ti ho sentito bene. Avvicinati al microfono e riprova.</span>`; return; }
   const [ic, text] = VERDICT[r.level];
-  el.innerHTML = `${icon(ic)}<span><b>${r.pct}%</b> · ${text}</span><small title="Distanza ${r.distance}">Valutazione automatica in prova</small>`;
+  el.innerHTML = `${icon(ic)}<span><b>${r.pct}%</b> · ${text}</span><small title="Distanza ${r.distance}${r.rel ? ` · rapporto ${r.rel}` : ''}">Valutazione automatica in prova</small>`;
+}
+
+// Other words of the same unit, up to 12, to compare the recording with.
+async function cohort(unitId, item) {
+  const unit = await getUnit(unitId).catch(() => null);
+  if (!unit) return [];
+  return unit.items.filter((x) => x.id !== item.id).slice(0, 12).map((x) => `audio/${unitId}/${x.id}.mp3`);
 }
 
 // The card for one word. Use with wire() after it is in the page.
@@ -145,7 +153,7 @@ export function wire(root, unitId, item, { onRecorded = () => {} } = {}) {
     } catch {
       status.textContent = 'Registrazione fatta. Ascoltala e confrontala con Amina.';
     }
-    showVerdict(root.querySelector('.verdict'), await match.score(src, blob).catch((e) => { console.error('match', e); return { level: 'error' }; }));
+    showVerdict(root.querySelector('.verdict'), await match.score(src, blob, await cohort(unitId, item)).catch((e) => { console.error('match', e); return { level: 'error' }; }));
     // Play Amina, then the learner, so the two can be heard one after the other.
     play(src);
     player.onended = () => { if (mine) play(mine); };
