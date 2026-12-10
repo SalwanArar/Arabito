@@ -6,7 +6,10 @@ import { buildLesson, buildTest, letterForms } from '../exercises.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import * as speak from '../speak.js';
-import { esc, icon, arHtml, trHtml } from '../util.js';
+import { esc, icon, arHtml, trHtml, arText } from '../util.js';
+
+// A single letter exactly as written.
+const rawAr = (t, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl" translate="no">${esc(t)}</span>`;
 
 export const PASS = 0.8; // share of right answers needed to pass a level test
 
@@ -226,13 +229,13 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
       <div class="panel"><p style="color:var(--ink);font-size:1.125rem">${esc(sentence.it)}</p></div>
       <div class="answer-line" aria-label="La tua risposta" lang="ar"></div>
       <div class="tiles" lang="ar">
-        ${s.tiles.map((t) => `<button class="tile" type="button" data-i="${t.i}">${esc(t.w)}</button>`).join('')}
+        ${s.tiles.map((t) => `<button class="tile" type="button" data-i="${t.i}">${esc(arText(t.w))}</button>`).join('')}
       </div>`,
       `<div class="lesson-foot"><button class="btn block" type="button" data-check disabled>Controlla</button></div>`);
     const line = el.querySelector('.answer-line');
     const check = el.querySelector('[data-check]');
     const redraw = () => {
-      line.innerHTML = picked.map((t) => `<button class="tile" type="button" data-i="${t.i}">${esc(t.w)}</button>`).join('');
+      line.innerHTML = picked.map((t) => `<button class="tile" type="button" data-i="${t.i}">${esc(arText(t.w))}</button>`).join('');
       line.querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => {
         if (answered) return;
         const idx = picked.findIndex((t) => String(t.i) === b.dataset.i);
@@ -253,7 +256,7 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
       const ok = picked.map((t) => t.w).join(' ') === sentence.ar.join(' ');
       if (!ok) miss(s);
       audio.playSentence(s.unitId, sentence).catch(() => {});
-      feedback(ok, `<span class="ar" lang="ar" dir="rtl" style="font-size:1.375rem">${esc(sentence.ar.join(' '))}</span><br><i>${esc(sentence.tr)}</i>`);
+      feedback(ok, `<span class="ar" lang="ar" dir="rtl" style="font-size:1.375rem">${esc(arText(sentence.ar.join(' ')))}</span><br><i>${esc(sentence.tr)}</i>`);
     });
   }
 
@@ -263,7 +266,7 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
     shell(`
       <h1 class="prompt">${forms.length === 1 ? '' : 'Nuova lettera: '}${esc(letter.name)}</h1>
       <div class="card">
-        ${arHtml(letter.ch, 'big')}
+        ${rawAr(letter.ch, 'big')}
         <div class="it">${esc(letter.sound)}</div>
         ${forms.length === 1 ? '' : `<div class="forms">${forms.map((f, k) => `<span><span class="ar" lang="ar" dir="rtl">${esc(f)}</span><small>${labels[k]}</small></span>`).join('')}</div>`}
       </div>
@@ -279,7 +282,7 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
   function letterSound(s) {
     shell(`
       <h1 class="prompt">Che suono fa questa lettera?</h1>
-      <div class="card">${arHtml(s.letter.ch, 'big')}</div>
+      <div class="card">${rawAr(s.letter.ch, 'big')}</div>
       <div class="options" role="radiogroup" aria-label="Risposte">
         ${s.options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}
       </div>`);
@@ -306,7 +309,7 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
       mark(b, ok, (x) => x.dataset.v === s.answer);
       if (!ok) miss(s);
       const right = s.options.find((o) => o.id === s.answer);
-      feedback(ok, `<span class="ar" lang="ar" dir="rtl">${esc(right.ar)}</span> · <i>${esc(right.tr)}</i> · ${esc(right.it)}`);
+      feedback(ok, `<span class="ar" lang="ar" dir="rtl">${esc(arText(right.ar))}</span> · <i>${esc(right.tr)}</i> · ${esc(right.it)}`);
     }));
   }
 

@@ -6,68 +6,68 @@
   "items": [
     {
       "id": "ana",
-      "ar": "أنا",
+      "ar": "أَنا",
       "tr": "ana",
       "it": "io"
     },
     {
       "id": "inta",
-      "ar": "إنتَ",
+      "ar": "إِنْتَ",
       "tr": "inta",
       "it": "tu (a un uomo)"
     },
     {
       "id": "inti",
-      "ar": "إنتِ",
+      "ar": "إِنْتِ",
       "tr": "inti",
       "it": "tu (a una donna)"
     },
     {
       "id": "shu-ismak",
-      "ar": "شو اسمَك؟",
+      "ar": "شُو اِسْمَك؟",
       "tr": "shu ismak?",
       "it": "Come ti chiami? (a un uomo)"
     },
     {
       "id": "shu-ismik",
-      "ar": "شو اسمِك؟",
+      "ar": "شُو اِسْمِك؟",
       "tr": "shu ismik?",
       "it": "Come ti chiami? (a una donna)"
     },
     {
       "id": "ismi",
-      "ar": "اسمي",
+      "ar": "اِسْمِي",
       "tr": "ismi",
       "it": "Mi chiamo…",
       "note": "Letteralmente «il mio nome». In dialetto non serve il verbo «essere»: ismi Tatiana = mi chiamo Tatiana."
     },
     {
       "id": "min-wen",
-      "ar": "من وين إنتَ؟",
+      "ar": "مِن وِين إِنْتَ؟",
       "tr": "min wen inta?",
       "it": "Di dove sei? (a un uomo)"
     },
     {
       "id": "min-italya",
-      "ar": "أنا من إيطاليا",
+      "ar": "أَنا مِن إِيطالْيا",
       "tr": "ana min italya",
       "it": "Sono italiano / italiana"
     },
     {
       "id": "tsharrafna",
-      "ar": "تشرّفنا",
+      "ar": "تْشَرَّفْنا",
       "tr": "tsharrafna",
       "it": "Piacere (di conoscerti)"
     },
     {
       "id": "ahla-w-sahla",
-      "ar": "أهلا وسهلا",
+      "ar": "أَهْلا وْسَهْلا",
       "tr": "ahla w sahla",
       "it": "Benvenuto / benvenuta"
     },
     {
       "id": "e",
-      "ar": "إي",
+      "ar": "إِي",
       "tr": "eh",
       "it": "sì"
     },
@@ -82,9 +82,9 @@
     {
       "id": "s1",
       "ar": [
-        "اسمي",
-        "تاتيانا،",
-        "وإنتِ؟"
+        "اِسْمِي",
+        "تاتْيانا،",
+        "وْإِنْتِ؟"
       ],
       "tr": "ismi Tatiana, w inti?",
       "it": "Mi chiamo Tatiana, e tu? (a una donna)"
@@ -92,9 +92,9 @@
     {
       "id": "s2",
       "ar": [
-        "أنا",
-        "من",
-        "إيطاليا"
+        "أَنا",
+        "مِن",
+        "إِيطالْيا"
       ],
       "tr": "ana min italya",
       "it": "Sono dall'Italia"
@@ -102,9 +102,9 @@
     {
       "id": "s3",
       "ar": [
-        "أهلا",
-        "وسهلا،",
-        "تشرّفنا"
+        "أَهْلا",
+        "وْسَهْلا،",
+        "تْشَرَّفْنا"
       ],
       "tr": "ahla w sahla, tsharrafna",
       "it": "Benvenuto, piacere"

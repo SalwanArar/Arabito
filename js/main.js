@@ -6,6 +6,10 @@ import * as listen from './views/listen.js';
 import * as profile from './views/profile.js';
 import * as practice from './views/practice.js';
 import * as calibrate from './views/calibrate.js';
+import * as store from './store.js';
+import { setShowVowels } from './util.js';
+
+setShowVowels(store.settings().showVowels);
 import * as alphabet from './views/alphabet.js';
 
 const view = document.getElementById('main');

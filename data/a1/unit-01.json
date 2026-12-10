@@ -6,86 +6,86 @@
   "items": [
     {
       "id": "marhaba",
-      "ar": "مرحبا",
+      "ar": "مَرْحَبا",
       "tr": "mar7aba",
       "it": "Ciao, salve"
     },
     {
       "id": "ahlan",
-      "ar": "أهلا",
+      "ar": "أَهْلا",
       "tr": "ahlan",
       "it": "Ciao (benvenuto)"
     },
     {
       "id": "ahlen",
-      "ar": "أهلين",
+      "ar": "أَهْلِين",
       "tr": "ahlen",
       "it": "Ciao (risposta)"
     },
     {
       "id": "sabah-elkher",
-      "ar": "صباح الخير",
+      "ar": "صَباح الْخِير",
       "tr": "saba7 el kher",
       "it": "Buongiorno"
     },
     {
       "id": "sabah-ennur",
-      "ar": "صباح النور",
+      "ar": "صَباح النُّور",
       "tr": "saba7 en nur",
       "it": "Buongiorno (risposta)"
     },
     {
       "id": "masa-elkher",
-      "ar": "مسا الخير",
+      "ar": "مَسا الْخِير",
       "tr": "masa el kher",
       "it": "Buonasera"
     },
     {
       "id": "kifak",
-      "ar": "كيفَك؟",
+      "ar": "كِيفَك؟",
       "tr": "kifak?",
       "it": "Come stai? (a un uomo)"
     },
     {
       "id": "kifik",
-      "ar": "كيفِك؟",
+      "ar": "كِيفِك؟",
       "tr": "kifik?",
       "it": "Come stai? (a una donna)",
       "note": "A un uomo si dice kifak?, a una donna kifik?. È il modo più comune per dire «come stai» a Damasco."
     },
     {
       "id": "mnih",
-      "ar": "منيح",
+      "ar": "مْنِيح",
       "tr": "mni7",
       "it": "Bene (detto da un uomo)"
     },
     {
       "id": "mniha",
-      "ar": "منيحة",
+      "ar": "مْنِيحَة",
       "tr": "mni7a",
       "it": "Bene (detto da una donna)"
     },
     {
       "id": "hamdilla",
-      "ar": "الحمد لله",
+      "ar": "الْحَمْدِ لِلّه",
       "tr": "el7amdella",
       "it": "Grazie a Dio (cioè: bene)"
     },
     {
       "id": "shukran",
-      "ar": "شكراً",
+      "ar": "شُكْراً",
       "tr": "shukran",
       "it": "Grazie"
     },
     {
       "id": "yislamu",
-      "ar": "يسلمو",
+      "ar": "يِسْلَمُو",
       "tr": "yislamu",
       "it": "Grazie (molto usato in Siria)"
     },
     {
       "id": "maa-salame",
-      "ar": "مع السلامة",
+      "ar": "مَع السَّلامِة",
       "tr": "ma3 es salame",
       "it": "Arrivederci"
     }
@@ -94,9 +94,9 @@
     {
       "id": "s1",
       "ar": [
-        "صباح",
-        "الخير،",
-        "كيفَك؟"
+        "صَباح",
+        "الْخِير،",
+        "كِيفَك؟"
       ],
       "tr": "saba7 el kher, kifak?",
       "it": "Buongiorno, come stai? (a un uomo)"
@@ -104,9 +104,9 @@
     {
       "id": "s2",
       "ar": [
-        "منيح،",
-        "الحمد",
-        "لله"
+        "مْنِيح،",
+        "الْحَمْدِ",
+        "لِلّه"
       ],
       "tr": "mni7, el7amdella",
       "it": "Bene, grazie a Dio"
@@ -114,9 +114,9 @@
     {
       "id": "s3",
       "ar": [
-        "مسا",
-        "الخير،",
-        "كيفِك؟"
+        "مَسا",
+        "الْخِير،",
+        "كِيفِك؟"
       ],
       "tr": "masa el kher, kifik?",
       "it": "Buonasera, come stai? (a una donna)"

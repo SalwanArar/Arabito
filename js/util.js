@@ -21,7 +21,14 @@ export const today = (d = new Date()) =>
 
 export const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 86400000);
 
-export const arHtml = (text, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl" translate="no">${esc(text)}</span>`;
+// Vowel marks (harakat). The data is fully vowelled; the learner can hide them.
+const HARAKAT = /[\u064B-\u0652\u0670]/g;
+export const plain = (s) => String(s ?? '').replace(HARAKAT, '');
+let showVowels = true;
+export const setShowVowels = (on) => { showVowels = on !== false; };
+export const arText = (s) => (showVowels ? String(s ?? '') : plain(s));
+
+export const arHtml = (text, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl" translate="no">${esc(arText(text))}</span>`;
 export const trHtml = (text, cls = '') => `<span class="tr ${cls}" lang="ar-Latn" translate="no">${esc(text)}</span>`;
 
 // Pick n distractors whose Italian meaning doesn't start like the answer's

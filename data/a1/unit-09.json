@@ -6,25 +6,25 @@
   "items": [
     {
       "id": "bet",
-      "ar": "بيت",
+      "ar": "بِيت",
       "tr": "bet",
       "it": "casa"
     },
     {
       "id": "oda",
-      "ar": "أوضة",
+      "ar": "أُوضَة",
       "tr": "oda",
       "it": "stanza"
     },
     {
       "id": "matbakh",
-      "ar": "مطبخ",
+      "ar": "مَطْبَخ",
       "tr": "matbakh",
       "it": "cucina"
     },
     {
       "id": "7ammam",
-      "ar": "حمّام",
+      "ar": "حَمّام",
       "tr": "7ammam",
       "it": "bagno"
     },
@@ -36,79 +36,79 @@
     },
     {
       "id": "shubbak",
-      "ar": "شبّاك",
+      "ar": "شُبّاك",
       "tr": "shubbak",
       "it": "finestra"
     },
     {
       "id": "tawle",
-      "ar": "طاولة",
+      "ar": "طاوْلِة",
       "tr": "tawle",
       "it": "tavolo"
     },
     {
       "id": "kirsi",
-      "ar": "كرسي",
+      "ar": "كُرْسِي",
       "tr": "kirsi",
       "it": "sedia"
     },
     {
       "id": "takht",
-      "ar": "تخت",
+      "ar": "تَخْت",
       "tr": "takht",
       "it": "letto"
     },
     {
       "id": "barrad",
-      "ar": "برّاد",
+      "ar": "بَرّاد",
       "tr": "barrad",
       "it": "frigorifero"
     },
     {
       "id": "mufta7",
-      "ar": "مفتاح",
+      "ar": "مِفْتاح",
       "tr": "mufta7",
       "it": "chiave"
     },
     {
       "id": "sayyara",
-      "ar": "سيّارة",
+      "ar": "سَيّارَة",
       "tr": "sayyara",
       "it": "macchina"
     },
     {
       "id": "3andi",
-      "ar": "عندي",
+      "ar": "عِنْدِي",
       "tr": "3andi",
       "it": "ho"
     },
     {
       "id": "3andak",
-      "ar": "عندَك",
+      "ar": "عِنْدَك",
       "tr": "3andak",
       "it": "hai (a un uomo)"
     },
     {
       "id": "3andik",
-      "ar": "عندِك",
+      "ar": "عِنْدِك",
       "tr": "3andik",
       "it": "hai (a una donna)"
     },
     {
       "id": "ma-3andi",
-      "ar": "ما عندي",
+      "ar": "ما عِنْدِي",
       "tr": "ma 3andi",
       "it": "non ho"
     },
     {
       "id": "zghir",
-      "ar": "زغير",
+      "ar": "زْغِير",
       "tr": "zghir",
       "it": "piccolo"
     },
     {
       "id": "kbir",
-      "ar": "كبير",
+      "ar": "كْبِير",
       "tr": "kbir",
       "it": "grande"
     }
@@ -117,9 +117,9 @@
     {
       "id": "s1",
       "ar": [
-        "عندي",
-        "بيت",
-        "زغير"
+        "عِنْدِي",
+        "بِيت",
+        "زْغِير"
       ],
       "tr": "3andi bet zghir",
       "it": "Ho una casa piccola"
@@ -127,8 +127,8 @@
     {
       "id": "s2",
       "ar": [
-        "وين",
-        "المفتاح؟"
+        "وِين",
+        "الْمِفْتاح؟"
       ],
       "tr": "wen el mufta7?",
       "it": "Dov'è la chiave?"
@@ -136,8 +136,8 @@
     {
       "id": "s3",
       "ar": [
-        "البرّاد",
-        "بالمطبخ"
+        "الْبَرّاد",
+        "بِالْمَطْبَخ"
       ],
       "tr": "el barrad bel matbakh",
       "it": "Il frigorifero è in cucina"
@@ -146,8 +146,8 @@
       "id": "s4",
       "ar": [
         "ما",
-        "عندي",
-        "سيّارة"
+        "عِنْدِي",
+        "سَيّارَة"
       ],
       "tr": "ma 3andi sayyara",
       "it": "Non ho la macchina"

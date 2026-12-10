@@ -1,5 +1,6 @@
 // Profile: display settings and the backup code that moves progress between devices.
 import * as store from '../store.js';
+import { setShowVowels } from '../util.js';
 
 
 export function render(el) {
@@ -16,6 +17,8 @@ export function render(el) {
         <h2 id="h-show">Lettura</h2>
         <label class="row"><span>Mostra la trascrizione latina<br><span class="note">Per esempio <i>kifik?</i> sotto l'arabo</span></span>
           <input class="switch" type="checkbox" data-setting="showTr" ${s.showTr ? 'checked' : ''}></label>
+        <label class="row"><span>Mostra le vocali (حَرَكات)<br><span class="note">Per esempio <span lang="ar" dir="rtl">مَرْحَبا</span> invece di <span lang="ar" dir="rtl">مرحبا</span></span></span>
+          <input class="switch" type="checkbox" data-setting="showVowels" ${s.showVowels !== false ? 'checked' : ''}></label>
         <label class="row"><span>Esercizi di scrittura nelle lezioni A1<br><span class="note">Una parola da tracciare in ogni lezione</span></span>
           <input class="switch" type="checkbox" data-setting="writeA1" ${s.writeA1 !== false ? 'checked' : ''}></label>
       </section>

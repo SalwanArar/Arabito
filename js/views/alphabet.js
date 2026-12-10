@@ -518,11 +518,15 @@ function highlight(word, chs) {
   for (const ch of chs) {
     const i = w.indexOf(ch);
     if (i < 0) continue;
-    const before = w.slice(0, i), after = w.slice(i + ch.length);
+    // Keep the letter's own vowel marks inside the highlight, or they detach.
+    let end = i + ch.length;
+    while (end < w.length && /[ً-ْٰ]/.test(w[end])) end++;
+    const own = w.slice(i, end);
+    const before = w.slice(0, i), after = w.slice(end);
     const prevJoins = before && !NON_JOINING.has(stripMarks(before).at(-1)) && /[؀-ۿ]/.test(stripMarks(before).at(-1) || '');
-    const selfJoins = !NON_JOINING.has(ch.at(-1)) && after.trim() !== '';
+    const selfJoins = !NON_JOINING.has(ch.at(-1)) && stripMarks(after).trim() !== '';
     return esc(before) + (prevJoins ? ZWJ : '')
-      + `<mark>${prevJoins ? ZWJ : ''}${esc(ch)}${selfJoins ? ZWJ : ''}</mark>`
+      + `<mark>${prevJoins ? ZWJ : ''}${esc(own)}${selfJoins ? ZWJ : ''}</mark>`
       + (selfJoins ? ZWJ : '') + esc(after);
   }
   return esc(w);

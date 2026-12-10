@@ -6,109 +6,109 @@
   "items": [
     {
       "id": "el-yom",
-      "ar": "اليوم",
+      "ar": "الْيُوم",
       "tr": "el yom",
       "it": "oggi"
     },
     {
       "id": "bukra",
-      "ar": "بكرا",
+      "ar": "بُكْرا",
       "tr": "bukra",
       "it": "domani"
     },
     {
       "id": "mbare7",
-      "ar": "مبارح",
+      "ar": "مْبارِح",
       "tr": "mbare7",
       "it": "ieri"
     },
     {
       "id": "halla2",
-      "ar": "هلّق",
+      "ar": "هَلَّق",
       "tr": "halla2",
       "it": "adesso"
     },
     {
       "id": "sa3a",
-      "ar": "ساعة",
+      "ar": "ساعَة",
       "tr": "sa3a",
       "it": "ora, orologio"
     },
     {
       "id": "addesh-sa3a",
-      "ar": "قدّيش الساعة؟",
+      "ar": "قَدِّيش السّاعَة؟",
       "tr": "2addesh es sa3a?",
       "it": "Che ore sono?"
     },
     {
       "id": "w-nuss",
-      "ar": "ونص",
+      "ar": "وْنُصّ",
       "tr": "w nuss",
       "it": "e mezza"
     },
     {
       "id": "w-rub3",
-      "ar": "وربع",
+      "ar": "وْرُبْع",
       "tr": "w rub3",
       "it": "e un quarto"
     },
     {
       "id": "d2i2a",
-      "ar": "دقيقة",
+      "ar": "دْقِيقَة",
       "tr": "d2i2a",
       "it": "minuto"
     },
     {
       "id": "sube7",
-      "ar": "الصبح",
+      "ar": "الصُّبِح",
       "tr": "es sube7",
       "it": "la mattina"
     },
     {
       "id": "masa",
-      "ar": "المسا",
+      "ar": "الْمَسا",
       "tr": "el masa",
       "it": "la sera"
     },
     {
       "id": "tnen",
-      "ar": "الاتنين",
+      "ar": "الاِتْنِين",
       "tr": "el tnen",
       "it": "lunedì"
     },
     {
       "id": "talata",
-      "ar": "التلاتا",
+      "ar": "التَّلاتا",
       "tr": "et talata",
       "it": "martedì"
     },
     {
       "id": "arb3a",
-      "ar": "الأربعا",
+      "ar": "الْأَرْبْعا",
       "tr": "el arb3a",
       "it": "mercoledì"
     },
     {
       "id": "khamis",
-      "ar": "الخميس",
+      "ar": "الْخَمِيس",
       "tr": "el khamis",
       "it": "giovedì"
     },
     {
       "id": "jum3a",
-      "ar": "الجمعة",
+      "ar": "الْجُمْعَة",
       "tr": "el jum3a",
       "it": "venerdì"
     },
     {
       "id": "sabt",
-      "ar": "السبت",
+      "ar": "السَّبْت",
       "tr": "es sabt",
       "it": "sabato"
     },
     {
       "id": "a7ad",
-      "ar": "الأحد",
+      "ar": "الْأَحَد",
       "tr": "el a7ad",
       "it": "domenica"
     }
@@ -117,9 +117,9 @@
     {
       "id": "s1",
       "ar": [
-        "قدّيش",
-        "الساعة",
-        "هلّق؟"
+        "قَدِّيش",
+        "السّاعَة",
+        "هَلَّق؟"
       ],
       "tr": "2addesh es sa3a halla2?",
       "it": "Che ore sono adesso?"
@@ -127,9 +127,9 @@
     {
       "id": "s2",
       "ar": [
-        "الساعة",
-        "تلاتة",
-        "ونص"
+        "السّاعَة",
+        "تْلاتِة",
+        "وْنُصّ"
       ],
       "tr": "es sa3a tlete w nuss",
       "it": "Sono le tre e mezza"
@@ -137,8 +137,8 @@
     {
       "id": "s3",
       "ar": [
-        "بكرا",
-        "الجمعة"
+        "بُكْرا",
+        "الْجُمْعَة"
       ],
       "tr": "bukra el jum3a",
       "it": "Domani è venerdì"

@@ -1,5 +1,5 @@
 // Builds the sequence of steps for one lesson from the unit's data.
-import { shuffle, sample, distractors } from './util.js';
+import { shuffle, sample, distractors, plain } from './util.js';
 
 export function buildLesson(unit, lessonIndex) {
   const lesson = unit.lessons[lessonIndex];
@@ -42,7 +42,7 @@ export function buildTest(units, { listen = 6, choose = 6, build = 4, letters = 
   for (const u of shuffle(units).slice(0, choose)) steps.push(withUnit([itToAr(fresh(u.items), u.items)], u)[0]);
   const withSentences = units.filter((u) => (u.sentences || []).length);
   for (const u of shuffle(withSentences).slice(0, build)) steps.push(withUnit([buildSentence(fresh(u.sentences), u)], u)[0]);
-  const allLetters = units.flatMap((u) => (u.letters || []).filter((l) => l.forms?.length !== 1).map((l) => ({ l, u })));
+  const allLetters = units.flatMap((u) => (u.letters || []).filter((l) => l.forms?.length !== 1 ).map((l) => ({ l, u })));
   for (const { l, u } of sample(allLetters, letters)) {
     const others = shuffle(LETTER_SOUNDS.filter((x) => x !== short(l.sound))).slice(0, 3);
     steps.push({ type: 'letter-sound', letter: l, options: shuffle([short(l.sound), ...others]), answer: short(l.sound), unitId: u.id });
@@ -82,8 +82,9 @@ function buildLetterLesson(unit, lesson) {
   for (const l of letters) {
     const others = shuffle(LETTER_SOUNDS.filter((x) => x !== short(l.sound))).slice(0, 3);
     practice.push({ type: 'letter-sound', letter: l, options: shuffle([short(l.sound), ...others]), answer: short(l.sound) });
-    const withIt = unit.items.filter((it) => it.ar.includes(l.ch));
-    const without = unit.items.filter((it) => !it.ar.includes(l.ch));
+    const has = (it) => plain(it.ar).includes(l.ch); // the words carry vowel marks
+    const withIt = unit.items.filter(has);
+    const without = unit.items.filter((it) => !has(it));
     if (withIt.length && without.length >= 3) {
       const right = withIt[Math.floor(Math.random() * withIt.length)];
       practice.push({ type: 'letter-spot', letter: l, options: shuffle([right, ...sample(without, 3)]), answer: right.id });

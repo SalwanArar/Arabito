@@ -6,70 +6,70 @@
   "items": [
     {
       "id": "n1",
-      "ar": "واحد",
+      "ar": "واحَد",
       "tr": "wa7ad",
       "it": "uno",
       "digit": "١"
     },
     {
       "id": "n2",
-      "ar": "تنين",
+      "ar": "تْنِين",
       "tr": "tnen",
       "it": "due",
       "digit": "٢"
     },
     {
       "id": "n3",
-      "ar": "تلاتة",
+      "ar": "تْلاتِة",
       "tr": "tlete",
       "it": "tre",
       "digit": "٣"
     },
     {
       "id": "n4",
-      "ar": "أربعة",
+      "ar": "أَرْبَعَة",
       "tr": "arba3a",
       "it": "quattro",
       "digit": "٤"
     },
     {
       "id": "n5",
-      "ar": "خمسة",
+      "ar": "خَمْسِة",
       "tr": "khamse",
       "it": "cinque",
       "digit": "٥"
     },
     {
       "id": "n6",
-      "ar": "ستة",
+      "ar": "سِتِّة",
       "tr": "sitte",
       "it": "sei",
       "digit": "٦"
     },
     {
       "id": "n7",
-      "ar": "سبعة",
+      "ar": "سَبْعَة",
       "tr": "sab3a",
       "it": "sette",
       "digit": "٧"
     },
     {
       "id": "n8",
-      "ar": "تمانية",
+      "ar": "تْمانْيِة",
       "tr": "tmene",
       "it": "otto",
       "digit": "٨"
     },
     {
       "id": "n9",
-      "ar": "تسعة",
+      "ar": "تِسْعَة",
       "tr": "tis3a",
       "it": "nove",
       "digit": "٩"
     },
     {
       "id": "n10",
-      "ar": "عشرة",
+      "ar": "عَشَرَة",
       "tr": "3ashara",
       "it": "dieci",
       "digit": "١٠"

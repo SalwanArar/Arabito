@@ -6,79 +6,79 @@
   "items": [
     {
       "id": "shu",
-      "ar": "شو؟",
+      "ar": "شُو؟",
       "tr": "shu?",
       "it": "cosa?"
     },
     {
       "id": "min",
-      "ar": "مين؟",
+      "ar": "مِين؟",
       "tr": "min?",
       "it": "chi?"
     },
     {
       "id": "lesh",
-      "ar": "ليش؟",
+      "ar": "لِيش؟",
       "tr": "lesh?",
       "it": "perché?"
     },
     {
       "id": "emta",
-      "ar": "إيمتى؟",
+      "ar": "إِيمْتى؟",
       "tr": "emta?",
       "it": "quando?"
     },
     {
       "id": "ayya",
-      "ar": "أيّا؟",
+      "ar": "أَيّا؟",
       "tr": "ayya?",
       "it": "quale?"
     },
     {
       "id": "la2anno",
-      "ar": "لأنّو",
+      "ar": "لَأَنُّو",
       "tr": "la2anno",
       "it": "perché (nella risposta)"
     },
     {
       "id": "ma-ba3ref",
-      "ar": "ما بعرف",
+      "ar": "ما بَعْرِف",
       "tr": "ma ba3ref",
       "it": "non lo so"
     },
     {
       "id": "ma-fhemt",
-      "ar": "ما فهمت",
+      "ar": "ما فْهِمْت",
       "tr": "ma fhemt",
       "it": "non ho capito"
     },
     {
       "id": "3id",
-      "ar": "عيد",
+      "ar": "عِيد",
       "tr": "3id",
       "it": "ripeti (a un uomo)"
     },
     {
       "id": "shway-shway",
-      "ar": "شوي شوي",
+      "ar": "شْوَيّ شْوَيّ",
       "tr": "shway shway",
       "it": "piano piano"
     },
     {
       "id": "shu-ya3ni",
-      "ar": "شو يعني؟",
+      "ar": "شُو يَعْنِي؟",
       "tr": "shu ya3ni?",
       "it": "cosa vuol dire?"
     },
     {
       "id": "ma-fi-mushkle",
-      "ar": "ما في مشكلة",
+      "ar": "ما فِي مُشْكْلِة",
       "tr": "ma fi mushkle",
       "it": "nessun problema"
     },
     {
       "id": "akid",
-      "ar": "أكيد",
+      "ar": "أَكِيد",
       "tr": "akid",
       "it": "certo"
     }
@@ -87,8 +87,8 @@
     {
       "id": "s1",
       "ar": [
-        "شو",
-        "يعني",
+        "شُو",
+        "يَعْنِي",
         "هاد؟"
       ],
       "tr": "shu ya3ni hada?",
@@ -98,10 +98,10 @@
       "id": "s2",
       "ar": [
         "ما",
-        "فهمت،",
-        "عيد",
-        "عمول",
-        "معروف"
+        "فْهِمْت،",
+        "عِيد",
+        "عْمُول",
+        "مَعْرُوف"
       ],
       "tr": "ma fhemt, 3id 3mol ma3ruf",
       "it": "Non ho capito, ripeti per favore (a un uomo)"
@@ -109,9 +109,9 @@
     {
       "id": "s3",
       "ar": [
-        "ليش؟",
-        "لأنّو",
-        "تعبان"
+        "لِيش؟",
+        "لَأَنُّو",
+        "تَعْبان"
       ],
       "tr": "lesh? la2anno ta3ban",
       "it": "Perché? Perché sono stanco"
@@ -119,7 +119,7 @@
     {
       "id": "s4",
       "ar": [
-        "مين",
+        "مِين",
         "هاد؟"
       ],
       "tr": "min hada?",

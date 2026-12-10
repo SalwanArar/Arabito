@@ -6,101 +6,101 @@
   "items": [
     {
       "id": "n11",
-      "ar": "حدعش",
+      "ar": "حْدَعْش",
       "tr": "7da3sh",
       "it": "undici",
       "digit": "١١"
     },
     {
       "id": "n12",
-      "ar": "طنعش",
+      "ar": "طْنَعْش",
       "tr": "tna3sh",
       "it": "dodici",
       "digit": "١٢"
     },
     {
       "id": "n13",
-      "ar": "تلطّعش",
+      "ar": "تْلَطَّعْش",
       "tr": "tlatta3sh",
       "it": "tredici",
       "digit": "١٣"
     },
     {
       "id": "n15",
-      "ar": "خمسطعش",
+      "ar": "خَمْسْطَعْش",
       "tr": "khamsta3sh",
       "it": "quindici",
       "digit": "١٥"
     },
     {
       "id": "n20",
-      "ar": "عشرين",
+      "ar": "عِشْرِين",
       "tr": "3ishrin",
       "it": "venti",
       "digit": "٢٠"
     },
     {
       "id": "n21",
-      "ar": "واحد وعشرين",
+      "ar": "واحَد وْعِشْرِين",
       "tr": "wa7ad w 3ishrin",
       "it": "ventuno",
       "digit": "٢١"
     },
     {
       "id": "n30",
-      "ar": "تلاتين",
+      "ar": "تْلاتِين",
       "tr": "tletin",
       "it": "trenta",
       "digit": "٣٠"
     },
     {
       "id": "n40",
-      "ar": "أربعين",
+      "ar": "أَرْبْعِين",
       "tr": "arb3in",
       "it": "quaranta",
       "digit": "٤٠"
     },
     {
       "id": "n50",
-      "ar": "خمسين",
+      "ar": "خَمْسِين",
       "tr": "khamsin",
       "it": "cinquanta",
       "digit": "٥٠"
     },
     {
       "id": "n100",
-      "ar": "مية",
+      "ar": "مِيِّة",
       "tr": "miyye",
       "it": "cento",
       "digit": "١٠٠"
     },
     {
       "id": "addesh",
-      "ar": "قدّيش؟",
+      "ar": "قَدِّيش؟",
       "tr": "2addesh?",
       "it": "quanto? quanto costa?"
     },
     {
       "id": "lira",
-      "ar": "ليرة",
+      "ar": "لِيرَة",
       "tr": "lira",
       "it": "lira (la moneta siriana)"
     },
     {
       "id": "ghali",
-      "ar": "غالي",
+      "ar": "غالِي",
       "tr": "ghali",
       "it": "caro"
     },
     {
       "id": "rkhis",
-      "ar": "رخيص",
+      "ar": "رْخِيص",
       "tr": "rkhis",
       "it": "economico"
     },
     {
       "id": "ktir",
-      "ar": "كتير",
+      "ar": "كْتِير",
       "tr": "ktir",
       "it": "molto, troppo"
     }
@@ -109,7 +109,7 @@
     {
       "id": "s1",
       "ar": [
-        "قدّيش",
+        "قَدِّيش",
         "هاد؟"
       ],
       "tr": "2addesh hada?",
@@ -118,8 +118,8 @@
     {
       "id": "s2",
       "ar": [
-        "خمسين",
-        "ليرة"
+        "خَمْسِين",
+        "لِيرَة"
       ],
       "tr": "khamsin lira",
       "it": "Cinquanta lire"
@@ -127,8 +127,8 @@
     {
       "id": "s3",
       "ar": [
-        "كتير",
-        "غالي"
+        "كْتِير",
+        "غالِي"
       ],
       "tr": "ktir ghali",
       "it": "È troppo caro"

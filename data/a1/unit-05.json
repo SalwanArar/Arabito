@@ -6,7 +6,7 @@
   "items": [
     {
       "id": "ahwe",
-      "ar": "قهوة",
+      "ar": "قَهْوِة",
       "tr": "2ahwe",
       "it": "caffè"
     },
@@ -18,92 +18,92 @@
     },
     {
       "id": "mayy",
-      "ar": "مي",
+      "ar": "مَيّ",
       "tr": "mayy",
       "it": "acqua"
     },
     {
       "id": "halib",
-      "ar": "حليب",
+      "ar": "حَلِيب",
       "tr": "7alib",
       "it": "latte"
     },
     {
       "id": "asir",
-      "ar": "عصير",
+      "ar": "عَصِير",
       "tr": "3asir",
       "it": "succo"
     },
     {
       "id": "sukkar",
-      "ar": "سكّر",
+      "ar": "سُكَّر",
       "tr": "sukkar",
       "it": "zucchero"
     },
     {
       "id": "bala-sukkar",
-      "ar": "بلا سكّر",
+      "ar": "بَلا سُكَّر",
       "tr": "bala sukkar",
       "it": "senza zucchero"
     },
     {
       "id": "khebez",
-      "ar": "خبز",
+      "ar": "خِبِز",
       "tr": "khebez",
       "it": "pane"
     },
     {
       "id": "ftur",
-      "ar": "فطور",
+      "ar": "فْطُور",
       "tr": "ftur",
       "it": "colazione"
     },
     {
       "id": "baddi",
-      "ar": "بدّي",
+      "ar": "بَدِّي",
       "tr": "baddi",
       "it": "voglio",
       "note": "baddi è la forma più usata per dire «voglio» o «vorrei». Non cambia tra maschile e femminile."
     },
     {
       "id": "baddak",
-      "ar": "بدَّك؟",
+      "ar": "بَدَّك؟",
       "tr": "baddak?",
       "it": "vuoi? (a un uomo)"
     },
     {
       "id": "baddik",
-      "ar": "بدِّك؟",
+      "ar": "بَدِّك؟",
       "tr": "baddik?",
       "it": "vuoi? (a una donna)"
     },
     {
       "id": "mol-maruf",
-      "ar": "عمول معروف",
+      "ar": "عْمُول مَعْرُوف",
       "tr": "3mol ma3ruf",
       "it": "per favore (a un uomo)"
     },
     {
       "id": "meli-maruf",
-      "ar": "عملي معروف",
+      "ar": "عْمِلِي مَعْرُوف",
       "tr": "3meli ma3ruf",
       "it": "per favore (a una donna)"
     },
     {
       "id": "tfaddal",
-      "ar": "تفضّل",
+      "ar": "تْفَضَّل",
       "tr": "tfaddal",
       "it": "prego, ecco a te (a un uomo)"
     },
     {
       "id": "hsab",
-      "ar": "الحساب",
+      "ar": "الْحْساب",
       "tr": "el 7sab",
       "it": "il conto"
     },
     {
       "id": "sahten",
-      "ar": "صحتين",
+      "ar": "صَحْتِين",
       "tr": "sa7ten",
       "it": "buon appetito, alla salute"
     }
@@ -112,10 +112,10 @@
     {
       "id": "s1",
       "ar": [
-        "بدّي",
-        "قهوة",
-        "بلا",
-        "سكّر"
+        "بَدِّي",
+        "قَهْوِة",
+        "بَلا",
+        "سُكَّر"
       ],
       "tr": "baddi 2ahwe bala sukkar",
       "it": "Vorrei un caffè senza zucchero"
@@ -124,8 +124,8 @@
       "id": "s2",
       "ar": [
         "شاي",
-        "عمول",
-        "معروف"
+        "عْمُول",
+        "مَعْرُوف"
       ],
       "tr": "shay, 3mol ma3ruf",
       "it": "Un tè, per favore (a un uomo)"
@@ -133,8 +133,8 @@
     {
       "id": "s3",
       "ar": [
-        "شو",
-        "بدِّك؟"
+        "شُو",
+        "بَدِّك؟"
       ],
       "tr": "shu baddik?",
       "it": "Cosa vuoi? (a una donna)"
@@ -142,9 +142,9 @@
     {
       "id": "s4",
       "ar": [
-        "الحساب",
-        "عمول",
-        "معروف"
+        "الْحْساب",
+        "عْمُول",
+        "مَعْرُوف"
       ],
       "tr": "el 7sab, 3mol ma3ruf",
       "it": "Il conto, per favore (a un uomo)"

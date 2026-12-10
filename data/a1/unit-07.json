@@ -6,109 +6,109 @@
   "items": [
     {
       "id": "wen",
-      "ar": "وين؟",
+      "ar": "وِين؟",
       "tr": "wen?",
       "it": "dove?"
     },
     {
       "id": "hon",
-      "ar": "هون",
+      "ar": "هُون",
       "tr": "hon",
       "it": "qui"
     },
     {
       "id": "hnik",
-      "ar": "هنيك",
+      "ar": "هْنِيك",
       "tr": "hnik",
       "it": "lì"
     },
     {
       "id": "fi",
-      "ar": "في",
+      "ar": "فِي",
       "tr": "fi",
       "it": "c'è, ci sono"
     },
     {
       "id": "ma-fi",
-      "ar": "ما في",
+      "ar": "ما فِي",
       "tr": "ma fi",
       "it": "non c'è"
     },
     {
       "id": "share3",
-      "ar": "شارع",
+      "ar": "شارِع",
       "tr": "share3",
       "it": "strada"
     },
     {
       "id": "su2",
-      "ar": "سوق",
+      "ar": "سُوق",
       "tr": "su2",
       "it": "mercato"
     },
     {
       "id": "mat3am",
-      "ar": "مطعم",
+      "ar": "مَطْعَم",
       "tr": "mat3am",
       "it": "ristorante"
     },
     {
       "id": "saydaliyye",
-      "ar": "صيدلية",
+      "ar": "صَيْدَلِيِّة",
       "tr": "saydaliyye",
       "it": "farmacia"
     },
     {
       "id": "mashfa",
-      "ar": "مشفى",
+      "ar": "مَشْفى",
       "tr": "mashfa",
       "it": "ospedale"
     },
     {
       "id": "ma7atta",
-      "ar": "محطّة",
+      "ar": "مَحَطَّة",
       "tr": "ma7atta",
       "it": "stazione, fermata"
     },
     {
       "id": "doghri",
-      "ar": "دغري",
+      "ar": "دُغْرِي",
       "tr": "doghri",
       "it": "dritto"
     },
     {
       "id": "yamin",
-      "ar": "يمين",
+      "ar": "يَمِين",
       "tr": "yamin",
       "it": "a destra"
     },
     {
       "id": "shmal",
-      "ar": "شمال",
+      "ar": "شْمال",
       "tr": "shmal",
       "it": "a sinistra"
     },
     {
       "id": "ba3den",
-      "ar": "بعدين",
+      "ar": "بَعْدِين",
       "tr": "ba3den",
       "it": "poi, dopo"
     },
     {
       "id": "2arib",
-      "ar": "قريب",
+      "ar": "قَرِيب",
       "tr": "2arib",
       "it": "vicino"
     },
     {
       "id": "b3id",
-      "ar": "بعيد",
+      "ar": "بْعِيد",
       "tr": "b3id",
       "it": "lontano"
     },
     {
       "id": "kif",
-      "ar": "كيف؟",
+      "ar": "كِيف؟",
       "tr": "kif?",
       "it": "come?"
     }
@@ -117,8 +117,8 @@
     {
       "id": "s1",
       "ar": [
-        "وين",
-        "السوق؟"
+        "وِين",
+        "السُّوق؟"
       ],
       "tr": "wen es su2?",
       "it": "Dov'è il mercato?"
@@ -126,9 +126,9 @@
     {
       "id": "s2",
       "ar": [
-        "دغري",
-        "وبعدين",
-        "يمين"
+        "دُغْرِي",
+        "وْبَعْدِين",
+        "يَمِين"
       ],
       "tr": "doghri w ba3den yamin",
       "it": "Dritto e poi a destra"
@@ -136,9 +136,9 @@
     {
       "id": "s3",
       "ar": [
-        "في",
-        "صيدلية",
-        "هون؟"
+        "فِي",
+        "صَيْدَلِيِّة",
+        "هُون؟"
       ],
       "tr": "fi saydaliyye hon?",
       "it": "C'è una farmacia qui?"
@@ -146,8 +146,8 @@
     {
       "id": "s4",
       "ar": [
-        "المطعم",
-        "قريب"
+        "الْمَطْعَم",
+        "قَرِيب"
       ],
       "tr": "el mat3am 2arib",
       "it": "Il ristorante è vicino"

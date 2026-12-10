@@ -6,103 +6,103 @@
   "items": [
     {
       "id": "bishrab",
-      "ar": "بشرب",
+      "ar": "بِشْرَب",
       "tr": "bishrab",
       "it": "bevo"
     },
     {
       "id": "bakol",
-      "ar": "باكل",
+      "ar": "باكُل",
       "tr": "bakol",
       "it": "mangio"
     },
     {
       "id": "bru7",
-      "ar": "بروح",
+      "ar": "بْرُوح",
       "tr": "bru7",
       "it": "vado"
     },
     {
       "id": "b7ki",
-      "ar": "بحكي",
+      "ar": "بِحْكِي",
       "tr": "b7ki",
       "it": "parlo"
     },
     {
       "id": "bishtighil",
-      "ar": "بشتغل",
+      "ar": "بِشْتِغِل",
       "tr": "bishtighil",
       "it": "lavoro"
     },
     {
       "id": "bnam",
-      "ar": "بنام",
+      "ar": "بْنام",
       "tr": "bnam",
       "it": "dormo"
     },
     {
       "id": "bfi2",
-      "ar": "بفيق",
+      "ar": "بْفِيق",
       "tr": "bfi2",
       "it": "mi sveglio"
     },
     {
       "id": "bidrus",
-      "ar": "بدرس",
+      "ar": "بِدْرُس",
       "tr": "bidrus",
       "it": "studio"
     },
     {
       "id": "btishrab",
-      "ar": "بتشرب؟",
+      "ar": "بْتِشْرَب؟",
       "tr": "btishrab?",
       "it": "bevi? (a un uomo)"
     },
     {
       "id": "btishrabi",
-      "ar": "بتشربي؟",
+      "ar": "بْتِشْرَبِي؟",
       "tr": "btishrabi?",
       "it": "bevi? (a una donna)"
     },
     {
       "id": "bti7ki",
-      "ar": "بتحكي؟",
+      "ar": "بْتِحْكِي؟",
       "tr": "bti7ki?",
       "it": "parli? (a un uomo)"
     },
     {
       "id": "3arabi",
-      "ar": "عربي",
+      "ar": "عَرَبِي",
       "tr": "3arabi",
       "it": "arabo (la lingua)"
     },
     {
       "id": "tilyani",
-      "ar": "طلياني",
+      "ar": "طِلْيانِي",
       "tr": "tilyani",
       "it": "italiano (la lingua)"
     },
     {
       "id": "shway",
-      "ar": "شوي",
+      "ar": "شْوَيّ",
       "tr": "shway",
       "it": "un po'"
     },
     {
       "id": "kill-yom",
-      "ar": "كل يوم",
+      "ar": "كِلّ يُوم",
       "tr": "kill yom",
       "it": "ogni giorno"
     },
     {
       "id": "shighil",
-      "ar": "شغل",
+      "ar": "شِغِل",
       "tr": "shighil",
       "it": "lavoro (il posto)"
     },
     {
       "id": "duhr",
-      "ar": "الضهر",
+      "ar": "الضُّهْر",
       "tr": "ed duhr",
       "it": "mezzogiorno"
     }
@@ -111,9 +111,9 @@
     {
       "id": "s1",
       "ar": [
-        "بحكي",
-        "عربي",
-        "شوي"
+        "بِحْكِي",
+        "عَرَبِي",
+        "شْوَيّ"
       ],
       "tr": "b7ki 3arabi shway",
       "it": "Parlo un po' di arabo"
@@ -121,8 +121,8 @@
     {
       "id": "s2",
       "ar": [
-        "بتحكي",
-        "طلياني؟"
+        "بْتِحْكِي",
+        "طِلْيانِي؟"
       ],
       "tr": "bti7ki tilyani?",
       "it": "Parli italiano? (a un uomo)"
@@ -130,10 +130,10 @@
     {
       "id": "s3",
       "ar": [
-        "كل",
-        "يوم",
-        "بشرب",
-        "قهوة"
+        "كِلّ",
+        "يُوم",
+        "بِشْرَب",
+        "قَهْوِة"
       ],
       "tr": "kill yom bishrab 2ahwe",
       "it": "Ogni giorno bevo un caffè"
@@ -141,9 +141,9 @@
     {
       "id": "s4",
       "ar": [
-        "بروح",
-        "عالشغل",
-        "الصبح"
+        "بْرُوح",
+        "عَالشِّغِل",
+        "الصُّبِح"
       ],
       "tr": "bru7 3ash shighil es sube7",
       "it": "Vado al lavoro la mattina"
@@ -214,7 +214,7 @@
       "sound": "d enfatica, più profonda",
       "example": "duhr",
       "joins": true,
-      "note": "A Damasco ض e ظ spesso si confondono: ضهر si dice duhr."
+      "note": "A Damasco ض e ظ spesso si confondono: ضُهْر si dice duhr."
     },
     {
       "ch": "ء",

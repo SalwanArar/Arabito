@@ -6,91 +6,91 @@
   "items": [
     {
       "id": "ele",
-      "ar": "عيلة",
+      "ar": "عِيلِة",
       "tr": "3ele",
       "it": "famiglia"
     },
     {
       "id": "immi",
-      "ar": "إمّي",
+      "ar": "إِمِّي",
       "tr": "immi",
       "it": "mia madre"
     },
     {
       "id": "bayyi",
-      "ar": "بيّي",
+      "ar": "بَيِّي",
       "tr": "bayyi",
       "it": "mio padre"
     },
     {
       "id": "akhi",
-      "ar": "أخي",
+      "ar": "أَخِي",
       "tr": "akhi",
       "it": "mio fratello"
     },
     {
       "id": "ukhti",
-      "ar": "أختي",
+      "ar": "أُخْتِي",
       "tr": "ukhti",
       "it": "mia sorella"
     },
     {
       "id": "ibni",
-      "ar": "ابني",
+      "ar": "اِبْنِي",
       "tr": "ibni",
       "it": "mio figlio"
     },
     {
       "id": "binti",
-      "ar": "بنتي",
+      "ar": "بِنْتِي",
       "tr": "binti",
       "it": "mia figlia"
     },
     {
       "id": "jozi",
-      "ar": "جوزي",
+      "ar": "جُوزِي",
       "tr": "jozi",
       "it": "mio marito"
     },
     {
       "id": "marti",
-      "ar": "مرتي",
+      "ar": "مَرْتِي",
       "tr": "marti",
       "it": "mia moglie"
     },
     {
       "id": "sitti",
-      "ar": "ستّي",
+      "ar": "سِتِّي",
       "tr": "sitti",
       "it": "mia nonna"
     },
     {
       "id": "jiddi",
-      "ar": "جدّي",
+      "ar": "جِدِّي",
       "tr": "jiddi",
       "it": "mio nonno"
     },
     {
       "id": "rfii",
-      "ar": "رفيقي",
+      "ar": "رْفِيقِي",
       "tr": "rfi2i",
       "it": "il mio amico"
     },
     {
       "id": "rfiiti",
-      "ar": "رفيقتي",
+      "ar": "رْفِيقْتِي",
       "tr": "rfi2ti",
       "it": "la mia amica"
     },
     {
       "id": "immak",
-      "ar": "إمَّك",
+      "ar": "إِمَّك",
       "tr": "immak",
       "it": "tua madre (parlando a un uomo)"
     },
     {
       "id": "immik",
-      "ar": "إمِّك",
+      "ar": "إِمِّك",
       "tr": "immik",
       "it": "tua madre (parlando a una donna)"
     },
@@ -113,7 +113,7 @@
       "id": "s1",
       "ar": [
         "هاد",
-        "أخي"
+        "أَخِي"
       ],
       "tr": "hada akhi",
       "it": "Questo è mio fratello"
@@ -122,7 +122,7 @@
       "id": "s2",
       "ar": [
         "هاي",
-        "إمّي"
+        "إِمِّي"
       ],
       "tr": "hay immi",
       "it": "Questa è mia madre"
@@ -130,9 +130,9 @@
     {
       "id": "s3",
       "ar": [
-        "شو",
-        "اسم",
-        "أختَك؟"
+        "شُو",
+        "اِسْم",
+        "أُخْتَك؟"
       ],
       "tr": "shu ism ukhtak?",
       "it": "Come si chiama tua sorella? (a un uomo)"
@@ -141,9 +141,9 @@
       "id": "s4",
       "ar": [
         "هاي",
-        "مرتي",
-        "وهاد",
-        "ابني"
+        "مَرْتِي",
+        "وْهاد",
+        "اِبْنِي"
       ],
       "tr": "hay marti w hada ibni",
       "it": "Questa è mia moglie e questo è mio figlio"
