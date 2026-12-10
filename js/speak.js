@@ -14,7 +14,7 @@ export const pauseSpeaking = () => store.setSetting('speakOffUntil', Date.now() 
 
 const MAX_MS = 6000;
 
-async function record() {
+export async function record() {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
   const rec = new MediaRecorder(stream);
   const chunks = [];

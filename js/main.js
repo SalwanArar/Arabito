@@ -5,6 +5,7 @@ import * as cards from './views/cards.js';
 import * as listen from './views/listen.js';
 import * as profile from './views/profile.js';
 import * as practice from './views/practice.js';
+import * as calibrate from './views/calibrate.js';
 
 const view = document.getElementById('main');
 const tabbar = document.querySelector('.tabbar');
@@ -12,6 +13,7 @@ const tabbar = document.querySelector('.tabbar');
 const routes = [
   [/^#\/lezione\/([\w-]+)\/(\d+)$/, (m) => lesson.render(view, m[1], m[2]), null],
   [/^#\/test\/(a1|a2|b1|b2|c1)$/i, (m) => lesson.renderTest(view, m[1].toUpperCase()), null],
+  [/^#\/calibra$/, () => calibrate.render(view), 'listen'],
   [/^#\/parla$/, () => practice.render(view), 'listen'],
   [/^#\/carte$/, () => cards.render(view), 'cards'],
   [/^#\/ascolto$/, () => listen.render(view), 'listen'],
