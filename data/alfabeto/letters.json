@@ -250,6 +250,79 @@
     "hamza",
     "lam-alif",
     "al"
+   ],
+   "lessons": [
+    {
+     "title": "ة ى",
+     "letters": [
+      "ta-marbuta",
+      "alif-maqsura"
+     ]
+    },
+    {
+     "title": "ء",
+     "letters": [
+      "hamza"
+     ],
+     "info": "hamza"
+    },
+    {
+     "title": "لا ال",
+     "letters": [
+      "lam-alif",
+      "al"
+     ],
+     "info": "article"
+    },
+    {
+     "title": "Shadda e tanwin",
+     "signs": [
+      "shadda",
+      "tanwin"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "title": "Leggi le prime parole",
+   "sub": "Parole vere dell'A1",
+   "letters": [],
+   "lessons": [
+    {
+     "title": "Saluti e famiglia",
+     "kind": "reading",
+     "units": [
+      "a1-u01",
+      "a1-u02",
+      "a1-u03",
+      "a1-u04"
+     ]
+    },
+    {
+     "title": "Caffè, città e numeri",
+     "kind": "reading",
+     "units": [
+      "a1-u05",
+      "a1-u06",
+      "a1-u07",
+      "a1-u08"
+     ]
+    },
+    {
+     "title": "Casa, giornate e colori",
+     "kind": "reading",
+     "units": [
+      "a1-u09",
+      "a1-u10",
+      "a1-u11",
+      "a1-u12"
+     ]
+    }
    ]
   }
  ],
@@ -809,7 +882,8 @@
      "unit": "a1-u03",
      "id": "n5"
     }
-   ]
+   ],
+   "key": "a, e finale"
   },
   {
    "id": "alif-maqsura",
@@ -832,7 +906,8 @@
      "unit": "a1-u12",
      "id": "emta"
     }
-   ]
+   ],
+   "key": "a lunga finale"
   },
   {
    "id": "hamza",
@@ -860,7 +935,8 @@
     "إ",
     "ؤ",
     "ئ"
-   ]
+   ],
+   "key": "2 (hamza)"
   },
   {
    "id": "lam-alif",
@@ -878,7 +954,8 @@
      "unit": "a1-u02",
      "id": "la"
     }
-   ]
+   ],
+   "key": "la"
   },
   {
    "id": "al",
@@ -900,7 +977,8 @@
      "unit": "a1-u10",
      "id": "duhr"
     }
-   ]
+   ],
+   "key": "el"
   }
  ],
  "order": [
@@ -973,6 +1051,14 @@
   [
    "fa",
    "qaf"
+  ],
+  [
+   "ta-marbuta",
+   "ha"
+  ],
+  [
+   "alif-maqsura",
+   "ya"
   ]
  ],
  "signs": [
@@ -1007,6 +1093,22 @@
    "sound": "nessuna vocale: la consonante si ferma",
    "tr": "",
    "where": "un cerchietto sopra la lettera"
+  },
+  {
+   "id": "shadda",
+   "ch": "ّ",
+   "name": "shadda",
+   "sound": "la consonante si raddoppia",
+   "tr": "",
+   "where": "un piccolo w sopra la lettera"
+  },
+  {
+   "id": "tanwin",
+   "ch": "ً",
+   "name": "tanwin",
+   "sound": "-an alla fine della parola",
+   "tr": "an",
+   "where": "due trattini sopra, di solito su una ا finale"
   }
  ]
 }

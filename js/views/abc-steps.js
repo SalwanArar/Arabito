@@ -159,11 +159,36 @@ export const steps = {
     const { item } = s.word;
     ctx.shell(`
       <h1 class="prompt">Leggi la parola</h1>
-      <div class="card">${arHtml(s.word.word, 'big')}</div>
+      <div class="card">${arHtml(s.show || s.word.word, 'big')}</div>
       ${textOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => {
       audio.play(s.unitId, item).catch(() => {});
       ctx.feedback(ok, `<i>${esc(item.tr)}</i> · ${esc(item.it)}`);
+    } });
+  },
+
+  'abc-hear'(s, ctx) {
+    const { item } = s.word;
+    ctx.shell(`
+      <h1 class="prompt">Ascolta: quale parola è?</h1>
+      <div class="card">${ctx.audioButtons()}</div>
+      <div class="options single" role="radiogroup" aria-label="Risposte">
+        ${s.options.map((o) => `<button class="option abc-word-option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${arSpan(o)}</button>`).join('')}
+      </div>`);
+    ctx.wireAudio((slow) => audio.play(s.unitId, item, { slow }));
+    audio.play(s.unitId, item).catch(() => {});
+    choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.word.word)} · <i>${esc(item.tr)}</i> · ${esc(item.it)}`) });
+  },
+
+  'abc-sun'(s, ctx) {
+    const { item } = s.word;
+    ctx.shell(`
+      <h1 class="prompt">Si sente la l dell'articolo?</h1>
+      <div class="card">${arHtml(s.word.word, 'big')}<span class="it">${esc(item.it)}</span></div>
+      ${textOptions(s)}`);
+    choices(ctx, s, { onDone: (ok) => {
+      audio.play(s.unitId, item).catch(() => {});
+      ctx.feedback(ok, `Si dice <i>${esc(item.tr)}</i>.`);
     } });
   },
 
