@@ -363,6 +363,35 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 }
 
 /* ---------- Alfabeto ---------- */
+/* Lesson steps */
+.abc-letter-options .option { display: grid; place-items: center; min-height: 84px; }
+.abc-letter-options .option .ar { font-size: 2.5rem; line-height: 1.2; }
+.abc-forms-mini { margin: var(--s3) 0 0; width: 100%; }
+.abc-forms-mini .ar { font-size: 1.75rem; }
+.card.abc-info { align-items: stretch; text-align: start; gap: var(--s3); }
+.card.abc-info p { margin: 0; }
+.card.abc-info .ar { font-size: 1.3em; }
+.abc-demo { display: flex; justify-content: center; align-items: center; gap: var(--s4); padding: var(--s3) 0; color: var(--indigo); }
+.abc-demo .ar { font-size: 3rem !important; line-height: 1.3; }
+.abc-demo-arrow { font-size: 2rem; color: var(--rose-ink); }
+.abc-demo-forms { gap: var(--s3); flex-direction: row-reverse; }
+.abc-split { letter-spacing: 0.15em; }
+.abc-syl { font-size: 5rem !important; }
+.abc-syl-row { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; gap: var(--s5); justify-content: center; direction: rtl; }
+.abc-syl-row li { display: grid; justify-items: center; }
+.abc-syl-row .ar { font-size: 2.25rem; color: var(--indigo); }
+.abc-syl-row i { direction: ltr; color: var(--ink-soft); }
+.abc-build-q { display: flex; flex-direction: row; align-items: center; gap: var(--s3); padding: var(--s2) var(--s2) var(--s2) var(--s4); }
+.abc-build-q b { font-size: 1.125rem; }
+.abc-build-q .tr { flex: 1; }
+.abc-word-line { display: flex; align-items: center; gap: var(--s2); min-height: 92px; border-bottom: 2px solid var(--indigo); padding: 0 var(--s1); }
+.abc-word-line .ar { flex: 1; font-size: 3rem; line-height: 1.4; color: var(--indigo); text-align: center; }
+.abc-tiles .tile { min-width: 56px; min-height: 60px; font-size: 2rem; }
+.abc-module { padding: var(--s2) var(--s5) var(--s6); display: grid; gap: var(--s5); }
+.abc-module .units { padding: 0; }
+.abc-module .test-row { margin: var(--s3) 0 0; }
+.abc-grid-module { grid-template-columns: repeat(auto-fill, 56px); }
+
 .abc-cover { min-height: 0; }
 .abc-cover .label { margin-top: calc(var(--s8) + env(safe-area-inset-top)); }
 .label-title h1.display { font-size: var(--text-xl); }
@@ -386,11 +415,7 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 .abc-grid .lt.now { border: 2px solid var(--rose); color: var(--rose-ink); background: var(--paper-lift); }
 .abc-grid .lt:hover { border-color: var(--indigo-2); }
 .abc-grid .lt:active { transform: scale(0.95); }
-.abc-intro { margin: 0 var(--s5) var(--s3); }
-.abc-intro:not([open]) { gap: 0; }
-.abc-intro summary { font-weight: 600; cursor: pointer; min-height: 28px; }
-.abc-intro ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: var(--text-sm); color: var(--ink-soft); }
-.abc-intro .ar, .abc-tip .ar, .abc-syr .ar { font-size: 1.25em; }
+.abc-tip .ar, .abc-syr .ar { font-size: 1.25em; }
 .swatch.abc-num { font: 600 var(--text-md) var(--font-display); }
 .abc-row-ar .ar { font-size: 1.25rem; color: var(--ink-soft); white-space: nowrap; }
 
@@ -431,7 +456,6 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 @media (min-width: 1000px) {
   .abc-home .abc-side { grid-column: 2; grid-row: 2; padding: 0; position: sticky; top: var(--s6); align-self: start; }
   .abc-home .abc-path { grid-column: 1; grid-row: 2; }
-  .abc-intro { margin: 0 0 var(--s4); }
   .abc-modules .unit > a { min-height: 96px; }
   .abc-sheet { max-width: 980px; margin: 0 auto; padding: 0 40px; width: 100%; }
   .abc-sheet-top { padding: 40px 0 var(--s4); }
@@ -441,4 +465,6 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
   .abc-hero .ar.big { font-size: 8rem; }
   .abc-pager { padding: var(--s8) 0; }
   .abc-hint { margin: 0 0 var(--s5); }
+  .abc-module { padding: 0 0 var(--s8); }
+  .abc-module .units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

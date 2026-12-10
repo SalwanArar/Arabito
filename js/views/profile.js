@@ -5,7 +5,7 @@ import * as store from '../store.js';
 export function render(el) {
   const s = store.settings();
   const st = store.get();
-  const learned = Object.keys(st.cards).length;
+  const learned = Object.keys(st.cards).filter((k) => !k.startsWith('alfabeto/')).length;
   const lessons = Object.values(st.units).reduce((n, x) => n + (x?.done ?? 0), 0);
   const letters = store.lettersSeen().filter((id) => !['ta-marbuta', 'alif-maqsura', 'hamza', 'lam-alif', 'al'].includes(id)).length;
 

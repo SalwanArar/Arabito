@@ -3,9 +3,15 @@ import { getUnit } from '../data.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+import { getAlphabet } from './alphabet.js';
+import { forms } from '../abc-lessons.js';
 
 async function resolve(key) {
   const [unitId, itemId] = key.split('/');
+  if (unitId === 'alfabeto') {
+    const l = (await getAlphabet()).byId[itemId];
+    return l ? { key, unitId, letter: l, item: { id: l.id, ar: l.nameAr } } : null;
+  }
   const unit = await getUnit(unitId);
   return unit ? { key, unitId, item: unit.byId[itemId] } : null;
 }
@@ -27,13 +33,20 @@ export async function render(el) {
         </div>`;
       return;
     }
-    const { item, unitId } = cards[i];
+    const { item, unitId, letter } = cards[i];
+    if (letter && !cards[i].shown) {
+      const f = forms(letter);
+      cards[i].shown = f[Math.floor(Math.random() * f.length)];
+    }
+    const front = letter
+      ? `${arHtml(cards[i].shown, 'big')}${flipped ? `<span class="it">${esc(letter.name)}</span><span class="tr">${esc(letter.sound)}</span>` : `<span class="note">${icon('flip')} Tocca: che lettera è?</span>`}`
+      : `${arHtml(item.ar, 'big')}
+          ${flipped ? `${trHtml(item.tr)}<span class="it">${esc(item.it)}</span>` : `<span class="note">${icon('flip')} Tocca per vedere il significato</span>`}`;
     el.innerHTML = `
       <div class="page-head"><h1>Carte</h1><p>${i + 1} di ${cards.length} da ripassare oggi</p></div>
       <div class="page-body narrow ${store.settings().showTr ? '' : 'hide-tr'}">
         <button class="card flashcard" type="button" aria-pressed="${flipped}">
-          ${arHtml(item.ar, 'big')}
-          ${flipped ? `${trHtml(item.tr)}<span class="it">${esc(item.it)}</span>` : `<span class="note">${icon('flip')} Tocca per vedere il significato</span>`}
+          ${front}
         </button>
         <div class="audio-row" style="margin:0">
           <button class="btn ghost" type="button" data-play>${icon('speaker')}Ascolta</button>
@@ -47,6 +60,7 @@ export async function render(el) {
       </div>`;
     el.querySelector('.flashcard').addEventListener('click', () => { flipped = !flipped; draw(); });
     el.querySelector('[data-play]').addEventListener('click', () => audio.play(unitId, item));
+    if (letter) el.querySelector('[data-play]').innerHTML = `${icon('speaker')}Il nome`;
     el.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
       store.rateCard(cards[i].key, Number(b.dataset.g));
       if (b.dataset.g === '0') cards.push(cards[i]);

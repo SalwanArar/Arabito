@@ -31,6 +31,28 @@ export function getAlphabet() {
 
 const FORM_LABELS = { 4: ['isolata', 'iniziale', 'centrale', 'finale'], 2: ['isolata', 'finale'], 1: ['isolata'] };
 
+// ---------- Module state ----------
+// A module is finished when its quiz is passed (module 0, the introduction,
+// when its lesson is done). Modules without lessons yet are reference only.
+export function moduleState(m) {
+  const total = (m.lessons || []).length;
+  const done = Math.min(store.abcLessonsDone(m.id), total);
+  const hasQuiz = total > 0 && m.letters.length > 0;
+  const finished = total > 0 && done >= total && (!hasQuiz || store.abcQuiz(m.id)?.passed);
+  return { total, done, hasQuiz, finished, quizOpen: hasQuiz && done >= total };
+}
+
+// Where "Continua" goes: the first unfinished module's next lesson or its quiz.
+function nextStep(abc) {
+  for (const m of abc.modules) {
+    const st = moduleState(m);
+    if (!st.total || st.finished) continue;
+    if (st.done < st.total) return { m, href: `#/alfabeto/lezione/${m.id}/${st.done}`, label: `${st.done ? 'Continua' : 'Inizia'}: ${lessonTitle(m.lessons[st.done])}` };
+    return { m, href: `#/alfabeto/quiz/${m.id}`, label: `Quiz: ${m.title}` };
+  }
+  return null;
+}
+
 // ---------- Alfabeto home ----------
 export async function render(el) {
   const abc = await getAlphabet();
@@ -38,17 +60,16 @@ export async function render(el) {
   const seen = new Set(store.lettersSeen());
   const core = abc.order;
   const coreSeen = core.filter((id) => seen.has(id)).length;
-  const next = abc.sequence.find((id) => !seen.has(id));
-  const nextModule = next ? abc.moduleOf[next] : null;
+  const nextLetter = abc.sequence.find((id) => !seen.has(id));
+  const go = nextStep(abc);
   const pct = Math.round((coreSeen / core.length) * 100);
-  const learning = abc.modules.filter((m) => m.letters.length);
 
   let currentMarked = false;
-  const rows = learning.map((m, i) => {
-    const n = m.letters.filter((id) => seen.has(id)).length;
-    let state = n === m.letters.length ? 'done' : 'todo';
-    if (state === 'todo' && !currentMarked) { state = 'current'; currentMarked = true; }
-    return { m, n, state, i };
+  const rows = abc.modules.map((m, i) => {
+    const st = moduleState(m);
+    let state = st.finished ? 'done' : 'todo';
+    if (state === 'todo' && st.total && !currentMarked) { state = 'current'; currentMarked = true; }
+    return { m, st, state, i };
   });
 
   el.innerHTML = `
@@ -57,12 +78,14 @@ export async function render(el) {
       <img src="assets/marble/header.svg" alt="" width="780" height="520">
       <div class="label">
         <div class="label-inner">
-          <div class="label-meta"><span>${nextModule ? `Modulo ${learning.indexOf(nextModule) + 1} di ${learning.length}` : 'Tutti i moduli'}</span><span>${coreSeen} di ${core.length} lettere</span></div>
+          <div class="label-meta"><span>${go ? `Modulo ${abc.modules.indexOf(go.m)} · ${esc(go.m.title)}` : 'Tutti i moduli'}</span><span>${coreSeen} di ${core.length} lettere</span></div>
           <div class="label-title"><h1 class="display">Alfabeto</h1>${arHtml('أ ب ت')}</div>
-          <div class="meter" role="progressbar" aria-label="Lettere viste" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
-          ${next
-            ? `<a class="btn block" href="#/alfabeto/lettera/${esc(next)}">${coreSeen || seen.size ? 'Continua' : 'Inizia'}: la lettera ${esc(abc.byId[next].name)} ${arHtml(abc.byId[next].ch, 'btn-ar')}</a>`
-            : `<a class="btn block" href="#/">Vai al percorso A1 ${icon('arrow')}</a>`}
+          <div class="meter" role="progressbar" aria-label="Lettere imparate" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+          ${go
+            ? `<a class="btn block" href="${go.href}">${esc(go.label)} ${icon('arrow')}</a>`
+            : nextLetter
+              ? `<a class="btn block" href="#/alfabeto/lettera/${esc(nextLetter)}">Scopri la lettera ${esc(abc.byId[nextLetter].name)} ${arHtml(abc.byId[nextLetter].ch, 'btn-ar')}</a>`
+              : `<a class="btn block" href="#/">Vai al percorso A1 ${icon('arrow')}</a>`}
         </div>
       </div>
     </header>
@@ -71,25 +94,16 @@ export async function render(el) {
       <h2 id="h-grid" class="abc-h">Tutte le lettere</h2>
       <p class="note abc-legend"><span class="lt-key"></span> vista <span class="lt-key todo"></span> da scoprire</p>
       <ul class="abc-grid" role="list">
-        ${core.map((id) => tile(abc.byId[id], seen.has(id), id === next)).join('')}
+        ${core.map((id) => tile(abc.byId[id], seen.has(id), id === nextLetter)).join('')}
       </ul>
       <h2 class="abc-h">Segni speciali</h2>
       <ul class="abc-grid" role="list">
-        ${abc.modules.at(-1).letters.map((id) => tile(abc.byId[id], seen.has(id), id === next)).join('')}
+        ${abc.modules.at(-1).letters.map((id) => tile(abc.byId[id], seen.has(id), false)).join('')}
       </ul>
     </aside>
 
     <section class="path abc-path">
       <div class="section-head"><h2>I moduli</h2><span class="note">Consigliato prima di A1</span></div>
-      <details class="panel abc-intro" ${seen.size ? '' : 'open'}>
-        <summary>Come funziona la scrittura araba</summary>
-        <ul>
-          <li>Si scrive e si legge <b>da destra a sinistra</b>.</li>
-          <li>Le lettere di una parola <b>si legano</b> tra loro, come nel corsivo. Per questo quasi ogni lettera ha <b>quattro forme</b>: da sola, all'inizio, in mezzo e alla fine.</li>
-          <li>Sei lettere, <span class="ar" lang="ar" dir="rtl">ا د ذ ر ز و</span>, <b>non si legano</b> alla lettera che viene dopo.</li>
-          <li>Si scrivono le consonanti e le vocali lunghe, <span class="ar" lang="ar" dir="rtl">ا و ي</span>. Le <b>vocali brevi</b> sono piccoli segni sopra o sotto la lettera, e di solito non si scrivono.</li>
-        </ul>
-      </details>
       <ol class="units abc-modules">
         ${rows.map(moduleRow).join('')}
       </ol>
@@ -102,23 +116,166 @@ function tile(l, seen, isNext) {
   return `<li><a class="lt${seen ? '' : ' todo'}${isNext ? ' now' : ''}" href="#/alfabeto/lettera/${esc(l.id)}" aria-label="${esc(label)}">${arHtml(l.ch)}</a></li>`;
 }
 
-function moduleRow({ m, n, state, i }) {
-  const sw = state === 'done'
+function swatchHtml(state, i) {
+  return state === 'done'
     ? `<span class="swatch"><img src="assets/marble/${DONE[i % DONE.length]}.svg" alt="" width="52" height="52"></span>`
     : state === 'current'
       ? `<span class="swatch"><img src="assets/marble/current.svg" alt="" width="52" height="52"></span>`
-      : `<span class="swatch locked abc-num">${i + 1}</span>`;
-  const first = m.letters.find((id) => !store.letterSeen(id)) || m.letters[0];
+      : `<span class="swatch locked abc-num">${i}</span>`;
+}
+
+function moduleRow({ m, st, state, i }) {
+  const sub = !st.total ? `Schede delle lettere · le lezioni arrivano presto`
+    : st.finished ? `Completato · ${esc(m.sub)}`
+      : st.quizOpen ? 'Manca solo il quiz'
+        : `${st.done} di ${st.total} ${st.total === 1 ? 'lezione' : 'lezioni'} · ${esc(m.sub)}`;
+  const href = st.total ? `#/alfabeto/modulo/${esc(m.id)}` : `#/alfabeto/lettera/${esc(m.letters[0])}`;
   return `
-    <li class="unit"><a href="#/alfabeto/lettera/${esc(first)}">
-      ${sw}
+    <li class="unit"><a href="${href}">
+      ${swatchHtml(state, i)}
       <span class="unit-text">
         <span class="unit-title">${esc(m.title)}</span><br>
-        <span class="unit-sub">${n} di ${m.letters.length} lettere · ${esc(m.sub)}</span>
+        <span class="unit-sub">${sub}</span>
       </span>
-      <span class="abc-row-ar">${arHtml(m.letters.map((id) => letterChar(id)).join(' '))}</span>
+      ${m.letters.length ? `<span class="abc-row-ar">${arHtml(m.letters.map((id) => letterChar(id)).join(' '))}</span>` : ''}
     </a></li>`;
 }
+
+// ---------- Module page ----------
+export async function renderModule(el, moduleId) {
+  const abc = await getAlphabet();
+  const m = abc.modules.find((x) => x.id === moduleId);
+  if (!m || !m.lessons) { location.hash = '#/alfabeto'; return; }
+  const st = moduleState(m);
+  const quiz = store.abcQuiz(m.id);
+  const i = abc.modules.indexOf(m);
+
+  el.innerHTML = `
+    <div class="abc-sheet">
+      <div class="abc-sheet-top">
+        <a class="icon-btn" href="#/alfabeto" aria-label="Torna all'alfabeto">${icon('back')}</a>
+        <div><p class="note">Modulo ${i}</p><h1 class="display">${esc(m.title)}</h1></div>
+      </div>
+      <div class="abc-module">
+        ${m.letters.length ? `
+        <section aria-labelledby="h-ml">
+          <h2 id="h-ml" class="abc-h">Le lettere</h2>
+          <ul class="abc-grid abc-grid-module" role="list">${m.letters.map((id) => tile(abc.byId[id], store.letterSeen(id), false)).join('')}</ul>
+        </section>` : ''}
+        <section aria-labelledby="h-ls">
+          <h2 id="h-ls" class="abc-h">Le lezioni</h2>
+          <ol class="units abc-lessons">
+            ${m.lessons.map((les, k) => {
+              const state = k < st.done ? 'done' : k === st.done ? 'current' : 'todo';
+              return `<li class="unit"><a href="#/alfabeto/lezione/${esc(m.id)}/${k}">
+                ${swatchHtml(state, k + 1)}
+                <span class="unit-text"><span class="unit-title">${esc(lessonTitle(les))}</span><br>
+                <span class="unit-sub">${state === 'done' ? 'Fatta · rifalla quando vuoi' : state === 'current' ? 'Tocca a te' : 'Da fare'}</span></span>
+                ${les.letters ? `<span class="abc-row-ar">${arHtml(les.letters.map((id) => abc.byId[id].ch).join(' '))}</span>` : ''}
+              </a></li>`;
+            }).join('')}
+          </ol>
+          ${st.hasQuiz ? (st.quizOpen
+            ? `<a class="test-row${quiz?.passed ? ' is-passed' : ''}" href="#/alfabeto/quiz/${esc(m.id)}">
+                <span class="swatch trophy">${icon('trophy')}</span>
+                <span class="unit-text"><span class="unit-title">Quiz del modulo</span><br>
+                <span class="unit-sub">${quiz?.passed ? `Superato · miglior risultato ${quiz.best}%` : `8 domande · ne servono 6 giuste${quiz ? ` · finora ${quiz.best}%` : ''}`}</span></span>
+                <span class="test-go">${quiz ? 'Riprova' : 'Inizia'} ${icon('arrow')}</span></a>`
+            : `<div class="test-row is-locked"><span class="swatch locked">${icon('lock')}</span>
+                <span class="unit-text"><span class="unit-title">Quiz del modulo</span><br><span class="unit-sub">Si apre quando finisci le lezioni</span></span></div>`) : ''}
+        </section>
+      </div>
+    </div>`;
+}
+
+const lessonTitle = (les) => (les.letters ? (les.letters.length === 1 ? 'Nuova lettera' : 'Nuove lettere') : les.title);
+
+// ---------- Lesson and quiz ----------
+export async function renderLesson(el, moduleId, li) {
+  const abc = await getAlphabet();
+  const m = abc.modules.find((x) => x.id === moduleId);
+  const n = Number(li) || 0;
+  if (!m?.lessons?.[n]) { location.hash = '#/alfabeto'; return; }
+  const { buildAbcLesson } = await import('../abc-lessons.js');
+  const { run } = await import('./lesson.js');
+  const { steps } = await import('./abc-steps.js');
+  const les = m.lessons[n];
+  run(el, {
+    queue: await buildAbcLesson(abc, moduleId, n),
+    kicker: `Alfabeto · ${lessonTitle(les)}`,
+    closeHref: `#/alfabeto/modulo/${m.id}`,
+    custom: steps,
+    finish: () => lessonDone(el, abc, m, n),
+  });
+}
+
+export async function renderQuiz(el, moduleId) {
+  const abc = await getAlphabet();
+  const m = abc.modules.find((x) => x.id === moduleId);
+  if (!m?.lessons?.length || !m.letters.length) { location.hash = '#/alfabeto'; return; }
+  const { buildAbcQuiz } = await import('../abc-lessons.js');
+  const { run } = await import('./lesson.js');
+  const { steps } = await import('./abc-steps.js');
+  run(el, {
+    queue: await buildAbcQuiz(abc, moduleId),
+    test: true,
+    kicker: `Quiz · ${m.title}`,
+    closeHref: `#/alfabeto/modulo/${m.id}`,
+    custom: steps,
+    finish: ({ right, asked }) => quizDone(el, abc, m, right, asked),
+  });
+}
+
+const QUIZ_PASS = 0.75;
+
+function lessonDone(el, abc, m, n) {
+  const les = m.lessons[n];
+  const letters = les.letters || [];
+  store.completeAbcLesson(m.id, n, letters);
+  if (letters.length) store.addCards(letters.map((id) => `${ABC_CARD}${id}`));
+  const st = moduleState(m);
+  const more = n + 1 < m.lessons.length;
+  el.innerHTML = `
+    <div class="done-screen">
+      <div class="done-swatch"><img src="assets/marble/${st.finished ? 'done-1' : 'current'}.svg" alt=""></div>
+      <h1 class="prompt">${st.finished ? 'Modulo completato!' : 'Lezione completata!'}</h1>
+      <p class="note" style="font-size:var(--text-md)">${letters.length
+        ? `${letters.length === 1 ? 'Una lettera nuova' : `${letters.length} lettere nuove`}: ${letters.map((id) => `<span class="ar" lang="ar" dir="rtl">${esc(abc.byId[id].ch)}</span>`).join(' ')}. Le trovi anche nelle carte.`
+        : 'Un passo in più verso la lettura.'}</p>
+      <div style="display:grid;gap:10px;width:100%;max-width:320px">
+        ${more ? `<a class="btn block" href="#/alfabeto/lezione/${esc(m.id)}/${n + 1}">Lezione successiva ${icon('arrow')}</a>`
+          : st.quizOpen && !st.finished ? `<a class="btn block" href="#/alfabeto/quiz/${esc(m.id)}">Fai il quiz del modulo ${icon('arrow')}</a>` : ''}
+        <a class="btn ${more || (st.quizOpen && !st.finished) ? 'ghost' : ''} block" href="#/alfabeto">Torna all'alfabeto</a>
+      </div>
+    </div>`;
+  el.querySelector('.btn')?.focus();
+}
+
+function quizDone(el, abc, m, right, asked) {
+  const pct = asked ? Math.round((right / asked) * 100) : 0;
+  const passed = asked > 0 && right / asked >= QUIZ_PASS;
+  store.recordAbcQuiz(m.id, pct, passed);
+  const i = abc.modules.indexOf(m);
+  const nextM = abc.modules[i + 1];
+  el.innerHTML = `
+    <div class="done-screen">
+      <div class="done-swatch"><img src="assets/marble/${passed ? DONE[i % DONE.length] : 'current'}.svg" alt=""></div>
+      <h1 class="prompt">${passed ? 'Modulo completato!' : 'Ci sei quasi'}</h1>
+      <p class="display test-score">${right} su ${asked}</p>
+      <p class="note" style="font-size:var(--text-md);max-width:34ch">${passed
+        ? 'Il modulo è marmorizzato. Avanti con le prossime lettere!'
+        : `Servono almeno ${Math.ceil(asked * QUIZ_PASS)} risposte giuste. Ripassa le lettere e riprova.`}</p>
+      <div style="display:grid;gap:10px;width:100%;max-width:320px">
+        ${passed && nextM?.lessons ? `<a class="btn block" href="#/alfabeto/modulo/${esc(nextM.id)}">${esc(nextM.title)} ${icon('arrow')}</a>`
+          : passed ? '' : `<a class="btn block" href="#/alfabeto/quiz/${esc(m.id)}">Riprova ${icon('arrow')}</a>`}
+        <a class="btn ghost block" href="#/alfabeto">Torna all'alfabeto</a>
+      </div>
+    </div>`;
+  el.querySelector('.btn')?.focus();
+}
+
+// Flashcard keys for letters: "alfabeto/<letterId>".
+export const ABC_CARD = 'alfabeto/';
 
 let chars = {};
 const letterChar = (id) => chars[id] || '';

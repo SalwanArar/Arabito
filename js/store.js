@@ -13,14 +13,18 @@ const blank = () => ({
   streak: { count: 0, last: null, t: 0 },
   settings: { showTr: true, t: 0 },
   tests: {},     // level -> { best: percent, passed: bool, t }
-  abc: { letters: {} }, // Alfabeto: letterId -> { seen: true, t }
+  abc: { letters: {}, lessons: {}, quiz: {} }, // Alfabeto: letterId -> { seen, t }; moduleId -> { done, t }; moduleId -> { best, passed, t }
   updatedAt: 0,
 });
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...blank(), ...JSON.parse(raw) };
+    if (raw) {
+      const s = { ...blank(), ...JSON.parse(raw) };
+      s.abc = { ...blank().abc, ...s.abc };
+      return s;
+    }
   } catch { /* private mode or corrupt data: start fresh */ }
   return blank();
 }
@@ -109,6 +113,24 @@ export function markLetterSeen(id) {
   state.abc = { ...state.abc, letters: { ...state.abc?.letters, [id]: { seen: true, t: Date.now() } } };
   save({ silent: true });
 }
+export const abcLessonsDone = (m) => state.abc?.lessons?.[m]?.done ?? 0;
+export function completeAbcLesson(m, li, letterIds = []) {
+  const now = Date.now();
+  const abc = { letters: {}, lessons: {}, quiz: {}, ...state.abc };
+  if (li + 1 > abcLessonsDone(m)) abc.lessons = { ...abc.lessons, [m]: { done: li + 1, t: now } };
+  abc.letters = { ...abc.letters };
+  for (const id of letterIds) if (!abc.letters[id]?.seen) abc.letters[id] = { seen: true, t: now };
+  state.abc = abc;
+  bumpStreak();
+  save();
+}
+export const abcQuiz = (m) => state.abc?.quiz?.[m] ?? null;
+export function recordAbcQuiz(m, pct, passed) {
+  const cur = abcQuiz(m);
+  state.abc = { ...state.abc, quiz: { ...state.abc?.quiz, [m]: { best: Math.max(pct, cur?.best ?? 0), passed: passed || !!cur?.passed, t: Date.now() } } };
+  if (passed) bumpStreak();
+  save();
+}
 
 // ---- Settings ----
 export const settings = () => state.settings;
@@ -140,6 +162,13 @@ export function merge(remote) {
   }
   const la = state.abc?.letters || {}, lb = remote.abc?.letters || {};
   for (const k of new Set([...Object.keys(la), ...Object.keys(lb)])) out.abc.letters[k] = newer(la[k], lb[k]);
+  const sa = state.abc?.lessons || {}, sb = remote.abc?.lessons || {};
+  for (const k of new Set([...Object.keys(sa), ...Object.keys(sb)])) out.abc.lessons[k] = (sa[k]?.done ?? 0) >= (sb[k]?.done ?? 0) ? sa[k] : sb[k];
+  const qa = state.abc?.quiz || {}, qb = remote.abc?.quiz || {};
+  for (const k of new Set([...Object.keys(qa), ...Object.keys(qb)])) {
+    const a = qa[k], b = qb[k];
+    out.abc.quiz[k] = a && b ? { best: Math.max(a.best, b.best), passed: a.passed || b.passed, t: Math.max(a.t, b.t) } : a || b;
+  }
   out.streak = newer(state.streak, remote.streak);
   out.settings = newer(state.settings, remote.settings);
   const changed = same(out, state) === false;

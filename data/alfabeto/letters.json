@@ -5,7 +5,13 @@
    "title": "Come funziona",
    "ar": "",
    "sub": "Destra a sinistra, forme, vocali",
-   "letters": []
+   "letters": [],
+   "lessons": [
+    {
+     "title": "Da destra a sinistra",
+     "kind": "intro"
+    }
+   ]
   },
   {
    "id": "m1",
@@ -17,6 +23,35 @@
     "tha",
     "nun",
     "ya"
+   ],
+   "lessons": [
+    {
+     "title": "ب ت ث",
+     "letters": [
+      "ba",
+      "ta",
+      "tha"
+     ]
+    },
+    {
+     "title": "ن ي",
+     "letters": [
+      "nun",
+      "ya"
+     ]
+    },
+    {
+     "title": "Le vocali brevi",
+     "signs": [
+      "fatha",
+      "kasra",
+      "damma"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
    ]
   },
   {
@@ -26,6 +61,21 @@
    "letters": [
     "alif",
     "waw"
+   ],
+   "lessons": [
+    {
+     "title": "ا و",
+     "letters": [
+      "alif",
+      "waw"
+     ]
+    },
+    {
+     "title": "Sukun e vocali lunghe",
+     "signs": [
+      "sukun"
+     ]
+    }
    ]
   },
   {
@@ -37,6 +87,26 @@
     "dhal",
     "ra",
     "zay"
+   ],
+   "lessons": [
+    {
+     "title": "د ذ",
+     "letters": [
+      "dal",
+      "dhal"
+     ]
+    },
+    {
+     "title": "ر ز",
+     "letters": [
+      "ra",
+      "zay"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
    ]
   },
   {
@@ -47,6 +117,25 @@
     "jim",
     "7a",
     "kha"
+   ],
+   "lessons": [
+    {
+     "title": "ج ح",
+     "letters": [
+      "jim",
+      "7a"
+     ]
+    },
+    {
+     "title": "خ",
+     "letters": [
+      "kha"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
    ]
   },
   {
@@ -58,6 +147,26 @@
     "shin",
     "sad",
     "dad"
+   ],
+   "lessons": [
+    {
+     "title": "س ش",
+     "letters": [
+      "sin",
+      "shin"
+     ]
+    },
+    {
+     "title": "ص ض",
+     "letters": [
+      "sad",
+      "dad"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
    ]
   },
   {
@@ -69,6 +178,26 @@
     "zza",
     "3ayn",
     "ghayn"
+   ],
+   "lessons": [
+    {
+     "title": "ط ظ",
+     "letters": [
+      "tta",
+      "zza"
+     ]
+    },
+    {
+     "title": "ع غ",
+     "letters": [
+      "3ayn",
+      "ghayn"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
    ]
   },
   {
@@ -82,6 +211,33 @@
     "lam",
     "mim",
     "ha"
+   ],
+   "lessons": [
+    {
+     "title": "ف ق",
+     "letters": [
+      "fa",
+      "qaf"
+     ]
+    },
+    {
+     "title": "ك ل",
+     "letters": [
+      "kaf",
+      "lam"
+     ]
+    },
+    {
+     "title": "م ه",
+     "letters": [
+      "mim",
+      "ha"
+     ]
+    },
+    {
+     "title": "Ripasso",
+     "kind": "review"
+    }
    ]
   },
   {
@@ -115,7 +271,8 @@
      "id": "shay"
     }
    ],
-   "note": "All'inizio della parola porta quasi sempre una hamza: أ (a, u) oppure إ (i)."
+   "note": "All'inizio della parola porta quasi sempre una hamza: أ (a, u) oppure إ (i).",
+   "key": "a lunga"
   },
   {
    "id": "ba",
@@ -133,7 +290,8 @@
      "unit": "a1-u09",
      "id": "bet"
     }
-   ]
+   ],
+   "key": "b"
   },
   {
    "id": "ta",
@@ -151,7 +309,8 @@
      "unit": "a1-u09",
      "id": "takht"
     }
-   ]
+   ],
+   "key": "t"
   },
   {
    "id": "tha",
@@ -167,7 +326,8 @@
      "tr": "talj",
      "it": "neve"
     }
-   ]
+   ],
+   "key": "th"
   },
   {
    "id": "jim",
@@ -186,7 +346,8 @@
      "unit": "a1-u11",
      "id": "jdid"
     }
-   ]
+   ],
+   "key": "j"
   },
   {
    "id": "7a",
@@ -205,7 +366,8 @@
      "unit": "a1-u11",
      "id": "7ilu"
     }
-   ]
+   ],
+   "key": "7"
   },
   {
    "id": "kha",
@@ -223,7 +385,8 @@
      "unit": "a1-u04",
      "id": "akhi"
     }
-   ]
+   ],
+   "key": "kh"
   },
   {
    "id": "dal",
@@ -241,7 +404,8 @@
      "unit": "a1-u03",
      "id": "n1"
     }
-   ]
+   ],
+   "key": "d"
   },
   {
    "id": "dhal",
@@ -257,7 +421,8 @@
      "tr": "dahab",
      "it": "oro"
     }
-   ]
+   ],
+   "key": "dh"
   },
   {
    "id": "ra",
@@ -275,7 +440,8 @@
      "unit": "a1-u06",
      "id": "rkhis"
     }
-   ]
+   ],
+   "key": "r"
   },
   {
    "id": "zay",
@@ -293,7 +459,8 @@
      "unit": "a1-u11",
      "id": "zahri"
     }
-   ]
+   ],
+   "key": "z"
   },
   {
    "id": "sin",
@@ -311,7 +478,8 @@
      "unit": "a1-u03",
      "id": "n6"
     }
-   ]
+   ],
+   "key": "s"
   },
   {
    "id": "shin",
@@ -329,7 +497,8 @@
      "unit": "a1-u12",
      "id": "shu"
     }
-   ]
+   ],
+   "key": "sh"
   },
   {
    "id": "sad",
@@ -348,7 +517,8 @@
      "unit": "a1-u11",
      "id": "asfar"
     }
-   ]
+   ],
+   "key": "s enfatica"
   },
   {
    "id": "dad",
@@ -367,7 +537,8 @@
      "unit": "a1-u11",
      "id": "akhdar"
     }
-   ]
+   ],
+   "key": "d enfatica"
   },
   {
    "id": "tta",
@@ -385,7 +556,8 @@
      "unit": "a1-u09",
      "id": "tawle"
     }
-   ]
+   ],
+   "key": "t enfatica"
   },
   {
    "id": "zza",
@@ -401,7 +573,8 @@
      "tr": "zarf",
      "it": "busta"
     }
-   ]
+   ],
+   "key": "z enfatica"
   },
   {
    "id": "3ayn",
@@ -420,7 +593,8 @@
      "unit": "a1-u04",
      "id": "ele"
     }
-   ]
+   ],
+   "key": "3"
   },
   {
    "id": "ghayn",
@@ -438,7 +612,8 @@
      "unit": "a1-u09",
      "id": "zghir"
     }
-   ]
+   ],
+   "key": "gh"
   },
   {
    "id": "fa",
@@ -456,7 +631,8 @@
      "unit": "a1-u05",
      "id": "ftur"
     }
-   ]
+   ],
+   "key": "f"
   },
   {
    "id": "qaf",
@@ -475,7 +651,8 @@
      "unit": "a1-u07",
      "id": "su2"
     }
-   ]
+   ],
+   "key": "2 (q)"
   },
   {
    "id": "kaf",
@@ -493,7 +670,8 @@
      "unit": "a1-u09",
      "id": "kbir"
     }
-   ]
+   ],
+   "key": "k"
   },
   {
    "id": "lam",
@@ -511,7 +689,8 @@
      "unit": "a1-u06",
      "id": "lira"
     }
-   ]
+   ],
+   "key": "l"
   },
   {
    "id": "mim",
@@ -529,7 +708,8 @@
      "unit": "a1-u01",
      "id": "marhaba"
     }
-   ]
+   ],
+   "key": "m"
   },
   {
    "id": "nun",
@@ -547,7 +727,8 @@
      "unit": "a1-u07",
      "id": "hon"
     }
-   ]
+   ],
+   "key": "n"
   },
   {
    "id": "ha",
@@ -566,7 +747,8 @@
      "unit": "a1-u11",
      "id": "hiyye"
     }
-   ]
+   ],
+   "key": "h"
   },
   {
    "id": "waw",
@@ -584,7 +766,8 @@
      "unit": "a1-u07",
      "id": "su2"
     }
-   ]
+   ],
+   "key": "w, u lunga"
   },
   {
    "id": "ya",
@@ -602,7 +785,8 @@
      "unit": "a1-u09",
      "id": "bet"
     }
-   ]
+   ],
+   "key": "y, i lunga"
   },
   {
    "id": "ta-marbuta",
@@ -748,5 +932,81 @@
   "ha",
   "waw",
   "ya"
+ ],
+ "families": [
+  [
+   "ba",
+   "ta",
+   "tha",
+   "nun",
+   "ya"
+  ],
+  [
+   "jim",
+   "7a",
+   "kha"
+  ],
+  [
+   "dal",
+   "dhal"
+  ],
+  [
+   "ra",
+   "zay"
+  ],
+  [
+   "sin",
+   "shin"
+  ],
+  [
+   "sad",
+   "dad"
+  ],
+  [
+   "tta",
+   "zza"
+  ],
+  [
+   "3ayn",
+   "ghayn"
+  ],
+  [
+   "fa",
+   "qaf"
+  ]
+ ],
+ "signs": [
+  {
+   "id": "fatha",
+   "ch": "َ",
+   "name": "fatha",
+   "sound": "a breve",
+   "tr": "a",
+   "where": "un trattino sopra la lettera"
+  },
+  {
+   "id": "kasra",
+   "ch": "ِ",
+   "name": "kasra",
+   "sound": "i breve",
+   "tr": "i",
+   "where": "un trattino sotto la lettera"
+  },
+  {
+   "id": "damma",
+   "ch": "ُ",
+   "name": "damma",
+   "sound": "u breve",
+   "tr": "u",
+   "where": "un piccolo و sopra la lettera"
+  },
+  {
+   "id": "sukun",
+   "ch": "ْ",
+   "name": "sukun",
+   "sound": "nessuna vocale: la consonante si ferma",
+   "tr": "",
+   "where": "un cerchietto sopra la lettera"
+  }
  ]
 }

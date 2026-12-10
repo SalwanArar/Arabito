@@ -33,7 +33,7 @@ export async function renderTest(el, level) {
   });
 }
 
-function run(el, { queue, kicker, test = false, finish: onFinish }) {
+export function run(el, { queue, kicker, test = false, finish: onFinish, closeHref = '#/', custom = {} }) {
   let pos = 0;
   let answered = false;
   let deviceVoiceNoted = false;
@@ -48,7 +48,7 @@ function run(el, { queue, kicker, test = false, finish: onFinish }) {
     const done = Math.min(pos, total);
     el.innerHTML = `
       <div class="lesson-top">
-        <a class="icon-btn" href="#/" aria-label="${test ? 'Chiudi il test' : 'Chiudi la lezione'}">${icon('close')}</a>
+        <a class="icon-btn" href="${closeHref}" aria-label="${test ? 'Chiudi il test' : 'Chiudi la lezione'}">${icon('close')}</a>
         <div class="progress" role="progressbar" aria-label="Avanzamento" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(done / total) * 100}%"></span></div>
         <div class="progress-count">${done}/${total}</div>
       </div>
@@ -122,6 +122,7 @@ function run(el, { queue, kicker, test = false, finish: onFinish }) {
   function step() {
     if (pos >= queue.length) { el.innerHTML = ''; return onFinish({ right, asked }); }
     const s = queue[pos];
+    if (custom[s.type]) return custom[s.type](s, ctx);
     if (s.type === 'speak') return speakStep(s);
     if (s.type === 'intro') return intro(s);
     if (s.type === 'listen') return listen(s);
@@ -306,6 +307,13 @@ function run(el, { queue, kicker, test = false, finish: onFinish }) {
     el.querySelector('[data-skip-speak]').addEventListener('click', () => { speak.pauseSpeaking(); next(); });
     cleanup = speak.wire(el, s.unitId, s.item, { onRecorded: () => { go.disabled = false; } });
   }
+
+  // Helpers handed to step renderers that live in other modules (Alfabeto).
+  const ctx = {
+    el, shell, feedback, miss, mark, next, audioButtons, wireAudio,
+    answer: () => { if (answered) return false; answered = true; return true; },
+    get answered() { return answered; },
+  };
 
   step();
 }
