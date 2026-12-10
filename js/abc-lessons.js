@@ -90,9 +90,22 @@ function buildQ(w, known, abc) {
   return { type: 'abc-build', word: w, letters, tiles, unitId: w.unitId };
 }
 
-function readQ(w, words) {
+function readQ(w, words, withMarks = false) {
   const wrong = sample(words.filter((x) => x.item.tr !== w.item.tr), 3).map((x) => x.item.tr);
-  return { type: 'abc-read', word: w, options: shuffle([w.item.tr, ...wrong]), answer: w.item.tr, unitId: w.unitId };
+  const show = withMarks ? w.item.ar.replace(/[؟?]/g, '') : w.word;
+  return { type: 'abc-read', word: w, show, options: shuffle([w.item.tr, ...wrong]), answer: w.item.tr, unitId: w.unitId };
+}
+
+// Hear a word, pick how it is written.
+function hearQ(w, words) {
+  const wrong = sample(words.filter((x) => x.word !== w.word && Math.abs(x.word.length - w.word.length) <= 2), 3);
+  return { type: 'abc-hear', word: w, options: shuffle([w, ...wrong]).map((x) => x.word), answer: w.word, unitId: w.unitId };
+}
+
+// The article: is the l of ال heard (moon letter) or does the next letter double (sun letter)?
+function sunQ(w) {
+  const moon = /^el\b/.test(w.item.tr);
+  return { type: 'abc-sun', word: w, options: ['Sì, si sente', 'No, la lettera dopo raddoppia'], answer: moon ? 'Sì, si sente' : 'No, la lettera dopo raddoppia', unitId: w.unitId };
 }
 
 function syllableQ(abc, l, signs) {
@@ -104,7 +117,8 @@ function syllableQ(abc, l, signs) {
 
 // Words that use only taught letters; prefer those with a new letter in them.
 async function usableWords(abc, known, fresh = []) {
-  const chars = new Set(known.map((id) => abc.byId[id].ch));
+  const chars = new Set(known.flatMap((id) => [...abc.byId[id].ch]));
+  if (known.includes('hamza')) for (const c of 'أإؤئآ') chars.add(c);
   const all = (await a1Words()).filter((w) => [...w.word].every((c) => chars.has(c)));
   const freshCh = fresh.map((id) => abc.byId[id].ch);
   const withNew = all.filter((w) => freshCh.some((c) => w.word.includes(c)));
@@ -131,6 +145,15 @@ export async function buildAbcLesson(abc, moduleId, li) {
   if (les.signs) {
     const signs = les.signs.map((id) => abc.signs.find((s) => s.id === id));
     const steps = signs.map((s) => ({ type: 'abc-sign', sign: s, letters: known.slice(0, 3).map((id) => abc.byId[id]) }));
+    if (les.signs.includes('shadda')) {
+      const words = await a1Words();
+      const marked = shuffle(words.filter((w) => w.item.ar.includes('\u0651')));
+      for (const w of marked.slice(0, 3)) steps.push(readQ(w, words, true));
+      const tan = words.find((w) => w.item.ar.includes('\u064B'));
+      if (tan) steps.push(readQ(tan, words, true));
+      steps.push({ type: 'abc-check', prompt: 'Cosa fa la shadda?', options: ['Raddoppia la consonante', 'Allunga la vocale', 'Toglie la vocale'], answer: 'Raddoppia la consonante', explain: 'سكّر = sukkar: la k si sente due volte.' });
+      return steps;
+    }
     if (les.signs.includes('sukun')) {
       steps.push({ type: 'abc-info', title: 'Le vocali lunghe', html: longVowelsHtml() });
       const { all } = await usableWords(abc, known);
@@ -145,6 +168,7 @@ export async function buildAbcLesson(abc, moduleId, li) {
   }
 
   if (les.kind === 'review') return reviewSteps(abc, m.letters, known, 0.6);
+  if (les.kind === 'reading') return readingSteps(abc, les);
 
   const fresh = les.letters.map((id) => abc.byId[id]);
   const steps = [];
@@ -153,9 +177,14 @@ export async function buildAbcLesson(abc, moduleId, li) {
     steps.push(soundQ(abc, l, known));
     steps.push({ type: 'abc-trace', letter: l, form: 'iso', mode: 'guide' });
   }
+  if (les.info) steps.push(...INFO[les.info]());
   const { all, preferred } = await usableWords(abc, known, les.letters);
   const practice = [];
   const many = fresh.length > 2;
+  if (les.info === 'article') {
+    const words = await a1Words();
+    for (const w of shuffle(words.filter((x) => x.word.startsWith('ال'))).slice(0, 4)) practice.push(sunQ(w));
+  }
   for (const [k, l] of fresh.entries()) {
     const q = shuffle([formQ(abc, l, known), familyQ(abc, l, known), firstQ(abc, l, known, await a1Words())].filter(Boolean));
     practice.push(...q.slice(0, many ? 1 : 2));
@@ -188,6 +217,38 @@ async function reviewSteps(abc, moduleLetters, known, share = 1, withWriting = t
     if (ws[4] || ws[0]) steps.push({ type: 'abc-trace', word: ws[4] || ws[0], mode: 'guide', unitId: (ws[4] || ws[0]).unitId });
   }
   return shuffle(steps);
+}
+
+// Module 9: read real words from a group of A1 units.
+async function readingSteps(abc, les) {
+  const words = await a1Words();
+  const pool = shuffle(words.filter((w) => les.units.includes(w.unitId) && w.word.length >= 2));
+  const steps = [];
+  for (const w of pool.slice(0, 3)) steps.push(readQ(w, words));
+  for (const w of pool.slice(3, 6)) steps.push(hearQ(w, words));
+  if (pool[6]) steps.push(buildQ(pool[6], abc.sequence, abc));
+  if (pool[7]) steps.push({ type: 'abc-trace', word: pool[7], mode: 'guide', unitId: pool[7].unitId });
+  const ex = pool.find((w) => w.item.ar.length < 8) || pool[0];
+  const out = shuffle(steps);
+  if (ex) out.push({ type: 'speak', item: ex.item, unitId: ex.unitId });
+  return out;
+}
+
+// Final alphabet test: 20 questions over every letter, writing included.
+export async function buildAbcTest(abc) {
+  const all = abc.sequence;
+  const ls = all.map((id) => abc.byId[id]);
+  const words = await a1Words();
+  const steps = [];
+  for (const l of sample(ls.filter((l) => abc.order.includes(l.id)), 6)) steps.push(soundQ(abc, l, abc.order));
+  for (const l of shuffle(ls)) { if (steps.length >= 9) break; const q = familyQ(abc, l, all); if (q) steps.push(q); }
+  for (const l of sample(ls.filter((l) => l.joins), 3)) steps.push(formQ(abc, l, abc.order));
+  const ws = shuffle(words.filter((w) => w.word.length >= 3 && w.word.length <= 6));
+  for (const w of ws.slice(0, 3)) steps.push(hearQ(w, words));
+  for (const w of ws.slice(3, 5)) steps.push(readQ(w, words));
+  steps.push(buildQ(ws[5], all, abc));
+  for (const l of sample(ls.filter((l) => abc.order.includes(l.id)), 2)) steps.push({ type: 'abc-trace', letter: l, form: 'iso', mode: 'free' });
+  return shuffle(steps).slice(0, 20);
 }
 
 // Module quiz: 8 questions on the module's letters, nothing comes back.
@@ -236,3 +297,17 @@ function longVowelsHtml() {
     <div class="abc-demo" aria-hidden="true"><span class="ar">بَا بُو بِي</span></div>
     <p class="note">ba, bu, bi lunghe. Nelle parole vere il sukun e le vocali brevi di solito non si scrivono: باب = <i>bab</i>, porta.</p>`;
 }
+
+// ---- Extra explanations inside letter lessons ----
+const INFO = {
+  hamza: () => [{ type: 'abc-info', title: 'Dove sta la hamza', html: `
+    <p>La hamza è un piccolo colpo di gola. Da sola si scrive <span class="ar">ء</span>, ma di solito sta sopra o sotto un'altra lettera, che le fa da «sedia»:</p>
+    <div class="abc-demo" aria-hidden="true"><span class="ar">أ إ ؤ ئ</span></div>
+    <p><span class="ar">أ</span> all'inizio con a o u: <span class="ar">أنا</span> = <i>ana</i>, io. <span class="ar">إ</span> all'inizio con i: <span class="ar">إمّي</span> = <i>immi</i>, mia madre.</p>
+    <p class="note">A Damasco la hamza in mezzo alla parola spesso sparisce o diventa una y.</p>` }],
+  article: () => [{ type: 'abc-info', title: "L'articolo ال", html: `
+    <p><span class="ar">ال</span> vuol dire «il, la, lo» e si attacca alla parola. Davanti a metà delle lettere la <b>l si sente</b> (lettere «lunari»), davanti alle altre <b>sparisce</b> e la lettera dopo si raddoppia (lettere «solari»).</p>
+    <div class="abc-demo" aria-hidden="true"><span class="ar">اليوم</span><span class="abc-demo-arrow">·</span><span class="ar">الصبح</span></div>
+    <p class="note"><span class="ar">اليوم</span> = <i>el yom</i>, oggi: la l si sente. <span class="ar">الصبح</span> = <i>es sube7</i>, la mattina: la l sparisce.</p>
+    <p>Lettere solari: <span class="ar">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span></p>` }],
+};

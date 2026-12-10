@@ -254,6 +254,8 @@ def process(mask, meta, ov):
     for a, b in ov.get('merge', []):
         strokes[a] = strokes[a] + strokes[b]
     strokes = [s for i, s in enumerate(strokes) if i not in {b for _, b in ov.get('merge', [])}]
+    if 'strokes' in ov:  # hand-written paths in em units, for shapes the walk gets wrong
+        strokes = ov['strokes']
     dots = sorted(dots, key=lambda d: -d['x'])
     dot_em = [[round((d['x'] - 20) / size, 4), round((d['y'] - base) / size, 4), round(d['r'] / size, 4)] for d in dots]
     return {

@@ -10,7 +10,7 @@ export function render(el) {
   const letters = store.lettersSeen().filter((id) => !['ta-marbuta', 'alif-maqsura', 'hamza', 'lam-alif', 'al'].includes(id)).length;
 
   el.innerHTML = `
-    <div class="page-head"><h1>Profilo</h1><p>${lessons} ${lessons === 1 ? 'lezione completata' : 'lezioni completate'} · ${learned} ${learned === 1 ? 'parola' : 'parole'} · <a href="#/alfabeto">Alfabeto: ${letters} di 28 lettere</a></p></div>
+    <div class="page-head"><h1>Profilo</h1><p>${lessons} ${lessons === 1 ? 'lezione completata' : 'lezioni completate'} · ${learned} ${learned === 1 ? 'parola' : 'parole'} · <a href="#/alfabeto">Alfabeto: ${letters} di 28 lettere${store.abcQuiz('test')?.passed ? ', test superato' : ''}</a></p></div>
     <div class="page-body profile-grid">
       <section class="panel" aria-labelledby="h-show">
         <h2 id="h-show">Lettura</h2>

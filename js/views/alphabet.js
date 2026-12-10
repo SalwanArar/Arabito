@@ -51,7 +51,24 @@ function nextStep(abc) {
     if (st.done < st.total) return { m, href: `#/alfabeto/lezione/${m.id}/${st.done}`, label: `${st.done ? 'Continua' : 'Inizia'}: ${lessonTitle(m.lessons[st.done])}` };
     return { m, href: `#/alfabeto/quiz/${m.id}`, label: `Quiz: ${m.title}` };
   }
+  if (!store.abcQuiz('test')?.passed) return { m: null, href: '#/alfabeto/test', label: "Il test dell'alfabeto" };
   return null;
+}
+const allModulesDone = (abc) => abc.modules.every((m) => !m.lessons?.length || moduleState(m).finished);
+
+function testRow(abc) {
+  const open = allModulesDone(abc);
+  const res = store.abcQuiz('test');
+  const sub = res?.passed ? `Superato · miglior risultato ${res.best}%`
+    : open ? `20 domande, scrittura compresa · serve l'80%${res ? ` · finora ${res.best}%` : ''}`
+      : 'Si apre quando finisci tutti i moduli';
+  const body = `
+    <span class="swatch ${open || res ? 'trophy' : 'locked'}">${icon(open || res ? 'trophy' : 'lock')}</span>
+    <span class="unit-text"><span class="unit-title">Test dell'alfabeto</span><br><span class="unit-sub">${esc(sub)}</span></span>
+    ${open ? `<span class="test-go">${res ? 'Riprova' : 'Inizia'} ${icon('arrow')}</span>` : ''}`;
+  return open
+    ? `<a class="test-row abc-test-row${res?.passed ? ' is-passed' : ''}" href="#/alfabeto/test">${body}</a>`
+    : `<div class="test-row abc-test-row is-locked">${body}</div>`;
 }
 
 // ---------- Alfabeto home ----------
@@ -79,7 +96,7 @@ export async function render(el) {
       <img src="assets/marble/header.svg" alt="" width="780" height="520">
       <div class="label">
         <div class="label-inner">
-          <div class="label-meta"><span>${go ? `Modulo ${abc.modules.indexOf(go.m)} · ${esc(go.m.title)}` : 'Tutti i moduli'}</span><span>${coreSeen} di ${core.length} lettere</span></div>
+          <div class="label-meta"><span>${go?.m ? `Modulo ${abc.modules.indexOf(go.m)} · ${esc(go.m.title)}` : store.abcQuiz('test')?.passed ? 'Alfabeto completato' : 'Tutti i moduli'}</span><span>${coreSeen} di ${core.length} lettere</span></div>
           <div class="label-title"><h1 class="display">Alfabeto</h1>${arHtml('أ ب ت')}</div>
           <div class="meter" role="progressbar" aria-label="Lettere imparate" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
           ${go
@@ -99,7 +116,7 @@ export async function render(el) {
       </ul>
       <h2 class="abc-h">Segni speciali</h2>
       <ul class="abc-grid" role="list">
-        ${abc.modules.at(-1).letters.map((id) => tile(abc.byId[id], seen.has(id), false)).join('')}
+        ${abc.modules.find((m) => m.id === 'm8').letters.map((id) => tile(abc.byId[id], seen.has(id), false)).join('')}
       </ul>
     </aside>
 
@@ -108,6 +125,7 @@ export async function render(el) {
       <ol class="units abc-modules">
         ${rows.map(moduleRow).join('')}
       </ol>
+      ${testRow(abc)}
     </section>
     </div>`;
 }
@@ -228,6 +246,41 @@ export async function renderQuiz(el, moduleId) {
 }
 
 const QUIZ_PASS = 0.75;
+const TEST_PASS = 0.8;
+
+export async function renderAbcTest(el) {
+  const abc = await getAlphabet();
+  if (!allModulesDone(abc)) { location.hash = '#/alfabeto'; return; }
+  const { buildAbcTest } = await import('../abc-lessons.js');
+  const { run } = await import('./lesson.js');
+  const { steps } = await import('./abc-steps.js');
+  run(el, {
+    queue: await buildAbcTest(abc),
+    test: true,
+    kicker: "Test dell'alfabeto",
+    closeHref: '#/alfabeto',
+    custom: steps,
+    finish: ({ right, asked }) => {
+      const pct = asked ? Math.round((right / asked) * 100) : 0;
+      const passed = asked > 0 && right / asked >= TEST_PASS;
+      store.recordAbcQuiz('test', pct, passed);
+      el.innerHTML = `
+        <div class="done-screen">
+          <div class="done-swatch"><img src="assets/marble/${passed ? 'done-3' : 'current'}.svg" alt=""></div>
+          <h1 class="prompt">${passed ? 'Sai leggere e scrivere in arabo!' : 'Ci sei quasi'}</h1>
+          <p class="display test-score">${right} su ${asked}</p>
+          <p class="note" style="font-size:var(--text-md);max-width:34ch">${passed
+            ? "Hai superato il test dell'alfabeto. Adesso le parole dell'A1 ti aspettano."
+            : `Servono almeno ${Math.ceil(asked * TEST_PASS)} risposte giuste. Ripassa le carte e riprova quando vuoi.`}</p>
+          <div style="display:grid;gap:10px;width:100%;max-width:320px">
+            ${passed ? `<a class="btn block" href="#/">Vai al percorso A1 ${icon('arrow')}</a>` : `<a class="btn block" href="#/alfabeto/test">Riprova ${icon('arrow')}</a>`}
+            <a class="btn ghost block" href="#/alfabeto">Torna all'alfabeto</a>
+          </div>
+        </div>`;
+      el.querySelector('.btn')?.focus();
+    },
+  });
+}
 
 function lessonDone(el, abc, m, n) {
   const les = m.lessons[n];
@@ -355,12 +408,12 @@ export async function renderLetter(el, id) {
         </ul>
       </section>` : ''}
 
-      ${abc.order.includes(l.id) ? `
+      ${abc.order.includes(l.id) || l.forms ? `
       <section class="abc-write" aria-labelledby="h-write">
         <h2 id="h-write" class="abc-h">Esercitati a scrivere</h2>
-        <div class="trace-modes abc-write-forms" role="group" aria-label="Forma">
+        ${forms.length > 1 ? `<div class="trace-modes abc-write-forms" role="group" aria-label="Forma">
           ${(forms.length === 4 ? FORM_KEYS : ['iso', 'fin']).map((k, i) => `<button type="button" data-form="${k}" aria-pressed="${i === 0}" aria-label="Forma ${FORM_NAMES[k]}">${arHtml(forms[i])}</button>`).join('')}
-        </div>
+        </div>` : ''}
         <div class="trace-modes" role="group" aria-label="Aiuto">
           <button type="button" data-mode="guide" aria-pressed="true">Traccia</button>
           <button type="button" data-mode="start" aria-pressed="false">Solo il punto</button>

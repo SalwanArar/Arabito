@@ -21,6 +21,12 @@ for (const id of abc.order) {
     : [['iso', l.ch], ['fin', ZWJ + l.ch]];
   for (const [f, text] of forms) jobs.push({ key: `${id}.${f}`, text });
 }
+// Special signs (ة ى ء لا ال): only the shapes listed in their own forms.
+for (const l of abc.letters) {
+  if (abc.order.includes(l.id) || !l.forms) continue;
+  jobs.push({ key: `${l.id}.iso`, text: l.ch });
+  if (l.forms.length > 1) jobs.push({ key: `${l.id}.fin`, text: ZWJ + l.ch });
+}
 if (wordsPath) for (const w of JSON.parse(readFileSync(wordsPath))) jobs.push({ key: `w.${w}`, text: w });
 
 const font = readFileSync(fontPath).toString('base64');
