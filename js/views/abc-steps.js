@@ -61,7 +61,9 @@ export async function traceStep(s, ctx) {
 
 
 const FORM_LABELS = { 4: ['isolata', 'iniziale', 'centrale', 'finale'], 2: ['isolata', 'finale'] };
-const arSpan = (s) => `<span class="ar" lang="ar" dir="rtl">${esc(s)}</span>`;
+// Arabic exactly as written: vowel marks are the point here, so the
+// 'hide vowels' setting does not apply.
+const arSpan = (s, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl" translate="no">${esc(s)}</span>`;
 const nameAudio = (l) => audio.play('alfabeto', { id: l.id, ar: l.nameAr });
 
 function choices(ctx, s, { onDone }) {
@@ -159,7 +161,7 @@ export const steps = {
     const { item } = s.word;
     ctx.shell(`
       <h1 class="prompt">Leggi la parola</h1>
-      <div class="card">${arHtml(s.show || s.word.word, 'big')}</div>
+      <div class="card">${s.show ? arSpan(s.show, 'big') : arHtml(s.word.word, 'big')}</div>
       ${textOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => {
       audio.play(s.unitId, item).catch(() => {});
@@ -180,6 +182,25 @@ export const steps = {
     choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.word.word)} · <i>${esc(item.tr)}</i> · ${esc(item.it)}`) });
   },
 
+  // Same letters, different vowel marks: pick the one that matches.
+  'abc-vowels'(s, ctx) {
+    const { item } = s.word;
+    ctx.shell(`
+      <h1 class="prompt">${s.hear ? 'Ascolta e scegli le vocali giuste' : `Quale si legge «${esc(item.tr.replace(/[?؟]/g, ''))}»?`}</h1>
+      <div class="card">${s.hear ? ctx.audioButtons() : `<span class="it">${esc(item.it)}</span>`}</div>
+      <div class="options single" role="radiogroup" aria-label="Risposte">
+        ${s.options.map((o) => `<button class="option abc-word-option abc-vowel-option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${arSpan(o)}</button>`).join('')}
+      </div>`);
+    if (s.hear) {
+      ctx.wireAudio((slow) => audio.play(s.unitId, item, { slow }));
+      audio.play(s.unitId, item).catch(() => {});
+    }
+    choices(ctx, s, { onDone: (ok) => {
+      if (!s.hear) audio.play(s.unitId, item).catch(() => {});
+      ctx.feedback(ok, `${arSpan(s.answer)} · <i>${esc(item.tr)}</i> · ${esc(item.it)}`);
+    } });
+  },
+
   'abc-sun'(s, ctx) {
     const { item } = s.word;
     ctx.shell(`
@@ -195,7 +216,7 @@ export const steps = {
   'abc-syllable'(s, ctx) {
     ctx.shell(`
       <h1 class="prompt">Come si legge?</h1>
-      <div class="card">${arHtml(s.text, 'big abc-syl')}</div>
+      <div class="card">${arSpan(s.text, 'big abc-syl')}</div>
       ${textOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.text)} = <i>${esc(s.answer)}</i>: ${esc(s.letter.name)} con la ${esc(s.sign.name)}.`) });
   },
@@ -205,7 +226,7 @@ export const steps = {
     ctx.shell(`
       <h1 class="prompt">Nuovo segno: ${esc(sign.name)}</h1>
       <div class="card">
-        ${arHtml(ex[0].ch + sign.ch, 'big abc-syl')}
+        ${arSpan(ex[0].ch + sign.ch, 'big abc-syl')}
         <div class="it">${esc(sign.sound)}</div>
         <p class="note">Si scrive con ${esc(sign.where)}.</p>
         <ul class="abc-syl-row" role="list">

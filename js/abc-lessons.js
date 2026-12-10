@@ -115,6 +115,69 @@ function syllableQ(abc, l, signs) {
   return { type: 'abc-syllable', letter: l, sign: s, text: l.ch + s.ch, options: shuffle(opts), answer: base + s.tr };
 }
 
+// ---- Vowel marks (harakat) practice: module "Leggi con le vocali" ----
+const SHORT = ['\u064E', '\u0650', '\u064F']; // fatha, kasra, damma
+const shortCount = (ar) => [...ar].filter((c) => SHORT.includes(c)).length;
+
+// Wrong versions of a vowelled word: the same letters with one or two short
+// vowels swapped, so only the marks tell them apart.
+export function vowelVariants(ar, n = 3) {
+  const chars = [...ar];
+  const at = chars.map((c, i) => (SHORT.includes(c) ? i : -1)).filter((i) => i >= 0);
+  const out = new Set();
+  for (let tries = 0; out.size < n && tries < 60; tries++) {
+    const v = chars.slice();
+    for (const i of sample(at, at.length > 2 && Math.random() < 0.5 ? 2 : 1)) {
+      v[i] = sample(SHORT.filter((c) => c !== chars[i]), 1)[0];
+    }
+    const w = v.join('');
+    if (w !== ar) out.add(w);
+  }
+  return [...out];
+}
+
+const clean = (ar) => ar.replace(/[؟?]/g, '').trim();
+function vowelsQ(w, withAudio) {
+  const right = clean(w.item.ar);
+  const wrong = vowelVariants(right);
+  if (wrong.length < 2) return null;
+  return { type: 'abc-vowels', word: w, hear: withAudio, options: shuffle([right, ...wrong]), answer: right, unitId: w.unitId };
+}
+
+async function harakatSteps(abc, kind) {
+  const words = await a1Words();
+  const marked = shuffle(words.filter((w) => shortCount(w.item.ar) >= 2));
+  const steps = [];
+  if (kind === 'harakat-syl') {
+    const signs = ['fatha', 'kasra', 'damma', 'sukun'].map((id) => abc.signs.find((x) => x.id === id));
+    steps.push({ type: 'abc-info', title: 'Le vocali sulle lettere', html: `
+      <p>Ogni consonante può avere sopra o sotto un segno: <b>fatha</b> (a), <b>kasra</b> (i), <b>damma</b> (u), oppure il <b>sukun</b>, che la lascia senza vocale.</p>
+      <div class="abc-demo" aria-hidden="true"><span class="ar">بَ بِ بُ بْ</span></div>
+      <p class="note">ba, bi, bu, b. A Damasco la kasra spesso suona come una e, e la damma come una o.</p>` });
+    const ls = abc.order.map((id) => abc.byId[id]).filter((l) => l.joins && l.key);
+    for (const l of sample(ls, 10)) steps.push(syllableQ(abc, l, signs));
+    return steps;
+  }
+  if (kind === 'harakat-read') {
+    for (const w of marked.slice(0, 6)) { const q = vowelsQ(w, false); if (q) steps.push(q); }
+    for (const w of marked.slice(6, 9)) steps.push(readQ(w, words, true));
+    return shuffle(steps);
+  }
+  if (kind === 'harakat-hear') {
+    for (const w of marked.slice(0, 8)) { const q = vowelsQ(w, true); if (q) steps.push(q); }
+    const ex = marked.find((w) => w.item.ar.length < 10);
+    if (ex) steps.push({ type: 'speak', item: ex.item, unitId: ex.unitId });
+    return steps;
+  }
+  // Mixed review: syllables, reading and listening.
+  const signs = ['fatha', 'kasra', 'damma', 'sukun', 'shadda'].map((id) => abc.signs.find((x) => x.id === id)).filter((x) => x.tr || x.id === 'sukun');
+  const ls = abc.order.map((id) => abc.byId[id]).filter((l) => l.joins && l.key);
+  for (const l of sample(ls, 3)) steps.push(syllableQ(abc, l, signs));
+  for (const [k, w] of marked.slice(0, 6).entries()) { const q = vowelsQ(w, k % 2 === 1); if (q) steps.push(q); }
+  for (const w of marked.slice(6, 8)) steps.push(readQ(w, words, true));
+  return shuffle(steps);
+}
+
 // Words that use only taught letters; prefer those with a new letter in them.
 async function usableWords(abc, known, fresh = []) {
   const chars = new Set(known.flatMap((id) => [...abc.byId[id].ch]));
@@ -167,6 +230,7 @@ export async function buildAbcLesson(abc, moduleId, li) {
     return steps;
   }
 
+  if (les.kind?.startsWith('harakat')) return harakatSteps(abc, les.kind);
   if (les.kind === 'review') return reviewSteps(abc, m.letters, known, 0.6);
   if (les.kind === 'reading') return readingSteps(abc, les);
 

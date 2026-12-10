@@ -512,3 +512,4 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 .trace-demo { transition: opacity 500ms; } .trace-demo.trace-fade { opacity: 0; }
 .abc-word-option { justify-content: center !important; } .abc-word-option .ar { font-size: 2rem; }
 .abc-test-row { margin: var(--s4) var(--s5) 0; } @media (min-width: 1000px) { .abc-test-row { margin: var(--s4) 0 0; } }
+.abc-vowel-option .ar { font-size: 2.4rem; line-height: 1.9; }

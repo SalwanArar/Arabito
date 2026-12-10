@@ -324,6 +324,30 @@
      ]
     }
    ]
+  },
+  {
+   "id": "m10",
+   "title": "Leggi con le vocali",
+   "sub": "Pratica le حَرَكات: a, i, u e sukun",
+   "letters": [],
+   "lessons": [
+    {
+     "title": "Sillabe con le vocali",
+     "kind": "harakat-syl"
+    },
+    {
+     "title": "Leggi le vocali",
+     "kind": "harakat-read"
+    },
+    {
+     "title": "Ascolta e scegli",
+     "kind": "harakat-hear"
+    },
+    {
+     "title": "Ripasso delle vocali",
+     "kind": "harakat-mix"
+    }
+   ]
   }
  ],
  "letters": [
