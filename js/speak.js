@@ -13,6 +13,9 @@ export const speakingPaused = () => (store.settings().speakOffUntil ?? 0) > Date
 export const pauseSpeaking = () => store.setSetting('speakOffUntil', Date.now() + 60 * 60 * 1000);
 
 const MAX_MS = 6000;
+// Automatic scoring is off: on a real voice it could not tell right words
+// from wrong ones (see js/match.js and #/calibra). Comparison is by ear.
+const SCORE = false;
 
 export async function record() {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -153,7 +156,7 @@ export function wire(root, unitId, item, { onRecorded = () => {} } = {}) {
     } catch {
       status.textContent = 'Registrazione fatta. Ascoltala e confrontala con Amina.';
     }
-    showVerdict(root.querySelector('.verdict'), await match.score(src, blob, await cohort(unitId, item)).catch((e) => { console.error('match', e); return { level: 'error' }; }));
+    if (SCORE) showVerdict(root.querySelector('.verdict'), await match.score(src, blob, await cohort(unitId, item)).catch((e) => { console.error('match', e); return { level: 'error' }; }));
     // Play Amina, then the learner, so the two can be heard one after the other.
     play(src);
     player.onended = () => { if (mine) play(mine); };

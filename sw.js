@@ -1,7 +1,7 @@
 // Offline support. App files are cached on install and always checked
 // against the network first; audio, images and fonts are cached the first
 // time they are used. Bump VERSION when shipping changes.
-const VERSION = 'arabito-v15';
+const VERSION = 'arabito-v16';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css',
