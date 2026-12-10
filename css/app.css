@@ -387,6 +387,7 @@ textarea, input[type="text"], input[type="email"] { width: 100%; font: inherit; 
 .abc-grid .lt:hover { border-color: var(--indigo-2); }
 .abc-grid .lt:active { transform: scale(0.95); }
 .abc-intro { margin: 0 var(--s5) var(--s3); }
+.abc-intro:not([open]) { gap: 0; }
 .abc-intro summary { font-weight: 600; cursor: pointer; min-height: 28px; }
 .abc-intro ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: var(--text-sm); color: var(--ink-soft); }
 .abc-intro .ar, .abc-tip .ar, .abc-syr .ar { font-size: 1.25em; }
