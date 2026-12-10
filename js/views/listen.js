@@ -12,7 +12,7 @@ export const modeSwitch = (mode) => `
   </nav>`;
 
 export async function render(el) {
-  const keys = Object.keys(store.get().cards);
+  const keys = Object.keys(store.get().cards).filter((k) => !k.startsWith('alfabeto/'));
   const all = (await Promise.all(keys.map(async (k) => {
     const [u, id] = k.split('/');
     const unit = await getUnit(u);

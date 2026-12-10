@@ -1,4 +1,4 @@
-// Hash router: #/ home, #/lezione/<unit>/<lesson>, #/alfabeto, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/profilo
+// Hash router: #/ home, #/lezione/<unit>/<lesson>, #/alfabeto, #/alfabeto/modulo|lezione|quiz/..., #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/profilo
 import * as home from './views/home.js';
 import * as lesson from './views/lesson.js';
 import * as cards from './views/cards.js';
@@ -15,6 +15,10 @@ const routes = [
   [/^#\/lezione\/([\w-]+)\/(\d+)$/, (m) => lesson.render(view, m[1], m[2]), null],
   [/^#\/test\/(a1|a2|b1|b2|c1)$/i, (m) => lesson.renderTest(view, m[1].toUpperCase()), null],
   [/^#\/alfabeto\/lettera\/([\w-]+)$/, (m) => alphabet.renderLetter(view, m[1]), 'abc'],
+  [/^#\/alfabeto\/modulo\/(\w+)$/, (m) => alphabet.renderModule(view, m[1]), 'abc'],
+  [/^#\/alfabeto\/lezione\/(\w+)\/(\d+)$/, (m) => alphabet.renderLesson(view, m[1], m[2]), null],
+  [/^#\/alfabeto\/quiz\/(\w+)$/, (m) => alphabet.renderQuiz(view, m[1]), null],
+  [/^#\/tratti$/, () => alphabet.renderStrokeReview(view), 'abc'],
   [/^#\/alfabeto$/, () => alphabet.render(view), 'abc'],
   [/^#\/calibra$/, () => calibrate.render(view), 'listen'],
   [/^#\/parla$/, () => practice.render(view), 'listen'],

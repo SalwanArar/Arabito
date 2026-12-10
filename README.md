@@ -22,7 +22,7 @@ Then open http://localhost:8000. (Opening `index.html` directly from disk won't 
 index.html            App shell and icon set
 css/tokens.css        Colours, type and spacing (see DESIGN.md)
 css/app.css           Layout and components
-js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/alfabeto, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/parla, #/profilo)
+js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/alfabeto, #/alfabeto/modulo/<m>, #/alfabeto/lezione/<m>/<n>, #/alfabeto/quiz/<m>, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/parla, #/profilo)
 js/store.js           Progress saved on the device, merge logic for backup codes
 js/exercises.js       Builds each lesson's steps from the unit data
 js/audio.js           Plays audio/<unit>/<item>.mp3, falls back to the device voice
@@ -41,7 +41,17 @@ Transliteration uses the chat alphabet Syrians write with (Arabizi): `2` for ء 
 
 ## Alfabeto
 
-The Alfabeto tab teaches the letters outside the A1 to C1 levels. `data/alfabeto/letters.json` lists the modules (letters grouped by shape) and every letter with its sound, Syrian note, forms and example words. Example words point to A1 items (`unit` and `id`), so they reuse the A1 audio; words written inline (`ar`, `tr`, `it`) have no clip yet. A letter's name plays `audio/alfabeto/<id>.mp3` when it exists, otherwise the device voice. Opening a letter's page marks it as seen; this is saved with the rest of the progress and travels with the backup code.
+The Alfabeto tab teaches the letters outside the A1 to C1 levels. `data/alfabeto/letters.json` lists the modules (letters grouped by shape) and every letter with its sound, Syrian note, forms and example words. Example words point to A1 items (`unit` and `id`), so they reuse the A1 audio; words written inline (`ar`, `tr`, `it`) have no clip yet. A letter's name plays `audio/alfabeto/<id>.mp3` when it exists, otherwise the device voice. Each module has `lessons`: a lesson teaches new `letters`, new vowel `signs`, or is an `intro` or `review`. `js/abc-lessons.js` turns them into steps (letter, sound, family by dots, joined form, first letter of a heard word, read a word, write a word by tapping letters, syllables with vowel signs, say it) and builds the 8-question module quiz (6 right to pass). Words come from A1 and are used only once all their letters have been taught. `js/views/abc-steps.js` draws those steps inside the lesson runner of `lesson.js`.
+
+Opening a letter's page or finishing its lesson marks it as seen. Lessons done, quiz results and seen letters are saved with the rest of the progress (`abc` in `store.js`) and travel with the backup code. Finished letters become flashcards with keys `alfabeto/<letterId>`; Carte shows them in a random form, and the listening and speaking drills skip them.
+
+## Writing practice (tracing)
+
+Learners trace letters and words with a finger, pen or mouse (`js/trace.js`). Each letter form and each one-word A1 item has stroke paths in `data/alfabeto/strokes.json` and `strokes-words.json`. They are generated, not drawn by hand: `tools/strokes/build.sh` renders every form with Noto Naskh Arabic in a headless browser (so the browser does the joining), thins each shape to its centre line with scikit-image, follows the line into strokes starting from the right, and keeps dots apart. The pad shows the guide, a demo that writes itself, and three levels of help: Traccia (full guide), Solo il punto (only where to start), Da solo (blank). The check runs on the device and is lenient on shape but strict on where the first stroke starts, its direction, and writing the body before the dots.
+
+Stroke order comes from the font's shapes, so some forms may start or turn the wrong way. The hidden page `#/tratti` shows every form writing itself; fix wrong ones in `tools/strokes/overrides.json` and rebuild.
+
+Tracing appears in Alfabeto lessons, on every letter page (Esercitati a scrivere, any form, any help level), and as one "Traccia la parola" step in each A1 lesson. That step can be turned off in Profilo.
 
 ## Adding content
 

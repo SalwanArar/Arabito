@@ -14,11 +14,38 @@ export async function render(el, unitId, lessonIndex) {
   const unit = await getUnit(unitId);
   const li = Number(lessonIndex) || 0;
   if (!unit || !unit.lessons[li]) { location.hash = '#/'; return; }
+  const queue = buildLesson(unit, li);
+  const custom = {};
+  // One "write the word" step per lesson, unless turned off in Profilo.
+  if (store.settings().writeA1 !== false && !unit.lessons[li].letters) {
+    const step = await writeStep(unit, unit.lessons[li]).catch(() => null);
+    if (step) {
+      const at = queue.findIndex((x) => x.type === 'speak');
+      queue.splice(at < 0 ? queue.length : at, 0, step);
+      custom['abc-trace'] = (await import('./abc-steps.js')).traceStep;
+    }
+  }
   run(el, {
-    queue: buildLesson(unit, li),
+    custom,
+    queue,
     kicker: `${unit.title} · ${unit.lessons[li].title}`,
     finish: () => lessonDone(el, unit, li),
   });
+}
+
+// Pick the shortest one-word item of the lesson that has stroke data.
+async function writeStep(unit, lesson) {
+  const { hasWord } = await import('../trace.js');
+  const bare = (ar) => ar.replace(/[\u064B-\u0652\u0670؟?]/g, '').trim();
+  const items = lesson.items.map((id) => unit.byId[id]).filter((it) => it && !bare(it.ar).includes(' '));
+  items.sort((a, b) => bare(a.ar).length - bare(b.ar).length);
+  for (const it of items) {
+    const word = bare(it.ar);
+    if (word.length >= 2 && await hasWord(word)) {
+      return { type: 'abc-trace', word: { word, item: it, unitId: unit.id }, mode: 'guide', unitId: unit.id };
+    }
+  }
+  return null;
 }
 
 export async function renderTest(el, level) {
@@ -33,7 +60,7 @@ export async function renderTest(el, level) {
   });
 }
 
-function run(el, { queue, kicker, test = false, finish: onFinish }) {
+export function run(el, { queue, kicker, test = false, finish: onFinish, closeHref = '#/', custom = {} }) {
   let pos = 0;
   let answered = false;
   let deviceVoiceNoted = false;
@@ -48,7 +75,7 @@ function run(el, { queue, kicker, test = false, finish: onFinish }) {
     const done = Math.min(pos, total);
     el.innerHTML = `
       <div class="lesson-top">
-        <a class="icon-btn" href="#/" aria-label="${test ? 'Chiudi il test' : 'Chiudi la lezione'}">${icon('close')}</a>
+        <a class="icon-btn" href="${closeHref}" aria-label="${test ? 'Chiudi il test' : 'Chiudi la lezione'}">${icon('close')}</a>
         <div class="progress" role="progressbar" aria-label="Avanzamento" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(done / total) * 100}%"></span></div>
         <div class="progress-count">${done}/${total}</div>
       </div>
@@ -122,6 +149,7 @@ function run(el, { queue, kicker, test = false, finish: onFinish }) {
   function step() {
     if (pos >= queue.length) { el.innerHTML = ''; return onFinish({ right, asked }); }
     const s = queue[pos];
+    if (custom[s.type]) return custom[s.type](s, ctx);
     if (s.type === 'speak') return speakStep(s);
     if (s.type === 'intro') return intro(s);
     if (s.type === 'listen') return listen(s);
@@ -306,6 +334,13 @@ function run(el, { queue, kicker, test = false, finish: onFinish }) {
     el.querySelector('[data-skip-speak]').addEventListener('click', () => { speak.pauseSpeaking(); next(); });
     cleanup = speak.wire(el, s.unitId, s.item, { onRecorded: () => { go.disabled = false; } });
   }
+
+  // Helpers handed to step renderers that live in other modules (Alfabeto).
+  const ctx = {
+    el, shell, feedback, miss, mark, next, audioButtons, wireAudio,
+    answer: () => { if (answered) return false; answered = true; return true; },
+    get answered() { return answered; },
+  };
 
   step();
 }
