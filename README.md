@@ -22,7 +22,7 @@ Then open http://localhost:8000. (Opening `index.html` directly from disk won't 
 index.html            App shell and icon set
 css/tokens.css        Colours, type and spacing (see DESIGN.md)
 css/app.css           Layout and components
-js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/carte, #/ascolto, #/parla, #/profilo)
+js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/alfabeto, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/parla, #/profilo)
 js/store.js           Progress saved on the device, merge logic for backup codes
 js/exercises.js       Builds each lesson's steps from the unit data
 js/audio.js           Plays audio/<unit>/<item>.mp3, falls back to the device voice
@@ -30,6 +30,7 @@ js/speak.js           Records the learner and draws their voice next to the mode
 js/match.js           On-device comparison of a recording with the model clip
 js/views/             One file per screen
 data/a1/              Course outline and one JSON file per unit
+data/alfabeto/        Letters and modules of the Alfabeto section
 audio/                One MP3 per word and sentence (voice: Amina, see Credits)
 sw.js                 Offline cache
 ```
@@ -37,6 +38,10 @@ sw.js                 Offline cache
 ## Transliteration
 
 Transliteration uses the chat alphabet Syrians write with (Arabizi): `2` for ء and the Syrian ق (glottal stop), `3` for ع, `7` for ح, `kh` for خ, `gh` for غ, `sh` for ش. Long vowels are written as plain vowels: مرحبا = mar7aba, قهوة = 2ahwe, دقيقة = d2i2a.
+
+## Alfabeto
+
+The Alfabeto tab teaches the letters outside the A1 to C1 levels. `data/alfabeto/letters.json` lists the modules (letters grouped by shape) and every letter with its sound, Syrian note, forms and example words. Example words point to A1 items (`unit` and `id`), so they reuse the A1 audio; words written inline (`ar`, `tr`, `it`) have no clip yet. A letter's name plays `audio/alfabeto/<id>.mp3` when it exists, otherwise the device voice. Opening a letter's page marks it as seen; this is saved with the rest of the progress and travels with the backup code.
 
 ## Adding content
 

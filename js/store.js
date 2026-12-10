@@ -13,6 +13,7 @@ const blank = () => ({
   streak: { count: 0, last: null, t: 0 },
   settings: { showTr: true, t: 0 },
   tests: {},     // level -> { best: percent, passed: bool, t }
+  abc: { letters: {} }, // Alfabeto: letterId -> { seen: true, t }
   updatedAt: 0,
 });
 
@@ -100,6 +101,15 @@ export function recordTest(level, pct, passed) {
   save();
 }
 
+// ---- Alfabeto (the alphabet section, outside the levels) ----
+export const lettersSeen = () => Object.keys(state.abc?.letters || {}).filter((k) => state.abc.letters[k]?.seen);
+export const letterSeen = (id) => !!state.abc?.letters?.[id]?.seen;
+export function markLetterSeen(id) {
+  if (letterSeen(id)) return;
+  state.abc = { ...state.abc, letters: { ...state.abc?.letters, [id]: { seen: true, t: Date.now() } } };
+  save({ silent: true });
+}
+
 // ---- Settings ----
 export const settings = () => state.settings;
 export function setSetting(name, value) {
@@ -128,6 +138,8 @@ export function merge(remote) {
     const a = state.tests?.[k], b = remote.tests?.[k];
     out.tests[k] = a && b ? { best: Math.max(a.best, b.best), passed: a.passed || b.passed, t: Math.max(a.t, b.t) } : a || b;
   }
+  const la = state.abc?.letters || {}, lb = remote.abc?.letters || {};
+  for (const k of new Set([...Object.keys(la), ...Object.keys(lb)])) out.abc.letters[k] = newer(la[k], lb[k]);
   out.streak = newer(state.streak, remote.streak);
   out.settings = newer(state.settings, remote.settings);
   const changed = same(out, state) === false;

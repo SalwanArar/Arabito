@@ -1,0 +1,752 @@
+{
+ "modules": [
+  {
+   "id": "m0",
+   "title": "Come funziona",
+   "ar": "",
+   "sub": "Destra a sinistra, forme, vocali",
+   "letters": []
+  },
+  {
+   "id": "m1",
+   "title": "La famiglia dei punti",
+   "sub": "Stesso corpo, punti diversi",
+   "letters": [
+    "ba",
+    "ta",
+    "tha",
+    "nun",
+    "ya"
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Le vocali lunghe",
+   "sub": "a, u e i lunghe",
+   "letters": [
+    "alif",
+    "waw"
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Le lettere che non si legano",
+   "sub": "Non si attaccano alla lettera dopo",
+   "letters": [
+    "dal",
+    "dhal",
+    "ra",
+    "zay"
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "La famiglia di ج",
+   "sub": "Una coppa aperta, con o senza punto",
+   "letters": [
+    "jim",
+    "7a",
+    "kha"
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Denti e code",
+   "sub": "Tre dentini o un occhiello",
+   "letters": [
+    "sin",
+    "shin",
+    "sad",
+    "dad"
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Lettere alte e occhi",
+   "sub": "Un'asta alta, un occhio aperto",
+   "letters": [
+    "tta",
+    "zza",
+    "3ayn",
+    "ghayn"
+   ]
+  },
+  {
+   "id": "m7",
+   "title": "Le ultime lettere",
+   "sub": "Le sei lettere che mancano",
+   "letters": [
+    "fa",
+    "qaf",
+    "kaf",
+    "lam",
+    "mim",
+    "ha"
+   ]
+  },
+  {
+   "id": "m8",
+   "title": "Segni speciali",
+   "sub": "Fine parola, hamza, lam-alif, articolo",
+   "letters": [
+    "ta-marbuta",
+    "alif-maqsura",
+    "hamza",
+    "lam-alif",
+    "al"
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "id": "alif",
+   "ch": "ا",
+   "name": "alif",
+   "nameAr": "ألف",
+   "sound": "a lunga",
+   "joins": false,
+   "examples": [
+    {
+     "unit": "a1-u09",
+     "id": "bab"
+    },
+    {
+     "unit": "a1-u05",
+     "id": "shay"
+    }
+   ],
+   "note": "All'inizio della parola porta quasi sempre una hamza: أ (a, u) oppure إ (i)."
+  },
+  {
+   "id": "ba",
+   "ch": "ب",
+   "name": "ba",
+   "nameAr": "باء",
+   "sound": "b, come in «bello»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u09",
+     "id": "bab"
+    },
+    {
+     "unit": "a1-u09",
+     "id": "bet"
+    }
+   ]
+  },
+  {
+   "id": "ta",
+   "ch": "ت",
+   "name": "ta",
+   "nameAr": "تاء",
+   "sound": "t, come in «tavolo»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u03",
+     "id": "n2"
+    },
+    {
+     "unit": "a1-u09",
+     "id": "takht"
+    }
+   ]
+  },
+  {
+   "id": "tha",
+   "ch": "ث",
+   "name": "tha",
+   "nameAr": "ثاء",
+   "sound": "th, come in inglese «think»",
+   "joins": true,
+   "syr": "A Damasco di solito si dice t, a volte s: ثلج (neve) = talj.",
+   "examples": [
+    {
+     "ar": "ثلج",
+     "tr": "talj",
+     "it": "neve"
+    }
+   ]
+  },
+  {
+   "id": "jim",
+   "ch": "ج",
+   "name": "jim",
+   "nameAr": "جيم",
+   "sound": "j, come la g di «garage»",
+   "joins": true,
+   "syr": "In arabo standard si dice spesso come la g di «gelato»; a Damasco è morbida, come in «garage».",
+   "examples": [
+    {
+     "unit": "a1-u04",
+     "id": "jozi"
+    },
+    {
+     "unit": "a1-u11",
+     "id": "jdid"
+    }
+   ]
+  },
+  {
+   "id": "7a",
+   "ch": "ح",
+   "name": "7a",
+   "nameAr": "حاء",
+   "sound": "7: una h forte, soffiata dalla gola",
+   "joins": true,
+   "tip": "Come quando appanni un vetro con il fiato, ma più stretto in gola.",
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "halib"
+    },
+    {
+     "unit": "a1-u11",
+     "id": "7ilu"
+    }
+   ]
+  },
+  {
+   "id": "kha",
+   "ch": "خ",
+   "name": "kha",
+   "nameAr": "خاء",
+   "sound": "kh, come la j spagnola",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "khebez"
+    },
+    {
+     "unit": "a1-u04",
+     "id": "akhi"
+    }
+   ]
+  },
+  {
+   "id": "dal",
+   "ch": "د",
+   "name": "dal",
+   "nameAr": "دال",
+   "sound": "d, come in «dado»",
+   "joins": false,
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "doghri"
+    },
+    {
+     "unit": "a1-u03",
+     "id": "n1"
+    }
+   ]
+  },
+  {
+   "id": "dhal",
+   "ch": "ذ",
+   "name": "dhal",
+   "nameAr": "ذال",
+   "sound": "th, come in inglese «this»",
+   "joins": false,
+   "syr": "A Damasco di solito si dice d, a volte z: ذهب (oro) = dahab.",
+   "examples": [
+    {
+     "ar": "ذهب",
+     "tr": "dahab",
+     "it": "oro"
+    }
+   ]
+  },
+  {
+   "id": "ra",
+   "ch": "ر",
+   "name": "ra",
+   "nameAr": "راء",
+   "sound": "r arrotata, come in italiano",
+   "joins": false,
+   "examples": [
+    {
+     "unit": "a1-u06",
+     "id": "lira"
+    },
+    {
+     "unit": "a1-u06",
+     "id": "rkhis"
+    }
+   ]
+  },
+  {
+   "id": "zay",
+   "ch": "ز",
+   "name": "zay",
+   "nameAr": "زاي",
+   "sound": "z, come la s di «rosa»",
+   "joins": false,
+   "examples": [
+    {
+     "unit": "a1-u09",
+     "id": "zghir"
+    },
+    {
+     "unit": "a1-u11",
+     "id": "zahri"
+    }
+   ]
+  },
+  {
+   "id": "sin",
+   "ch": "س",
+   "name": "sin",
+   "nameAr": "سين",
+   "sound": "s, come in «sole»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "su2"
+    },
+    {
+     "unit": "a1-u03",
+     "id": "n6"
+    }
+   ]
+  },
+  {
+   "id": "shin",
+   "ch": "ش",
+   "name": "shin",
+   "nameAr": "شين",
+   "sound": "sh, come «sc» in «scena»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "shay"
+    },
+    {
+     "unit": "a1-u12",
+     "id": "shu"
+    }
+   ]
+  },
+  {
+   "id": "sad",
+   "ch": "ص",
+   "name": "sad",
+   "nameAr": "صاد",
+   "sound": "s enfatica, più profonda",
+   "joins": true,
+   "tip": "Si dice come s, ma con la lingua bassa e la bocca più piena: le vocali vicine diventano più scure.",
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "asir"
+    },
+    {
+     "unit": "a1-u11",
+     "id": "asfar"
+    }
+   ]
+  },
+  {
+   "id": "dad",
+   "ch": "ض",
+   "name": "dad",
+   "nameAr": "ضاد",
+   "sound": "d enfatica, più profonda",
+   "joins": true,
+   "syr": "A Damasco ض e ظ spesso si confondono: ضهر (mezzogiorno) si dice duhr.",
+   "examples": [
+    {
+     "unit": "a1-u11",
+     "id": "abyad"
+    },
+    {
+     "unit": "a1-u11",
+     "id": "akhdar"
+    }
+   ]
+  },
+  {
+   "id": "tta",
+   "ch": "ط",
+   "name": "ta enfatica",
+   "nameAr": "طاء",
+   "sound": "t enfatica, più profonda",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u11",
+     "id": "tawil"
+    },
+    {
+     "unit": "a1-u09",
+     "id": "tawle"
+    }
+   ]
+  },
+  {
+   "id": "zza",
+   "ch": "ظ",
+   "name": "za enfatica",
+   "nameAr": "ظاء",
+   "sound": "th enfatica, come ذ ma più profonda",
+   "joins": true,
+   "syr": "A Damasco di solito si dice z enfatica, a volte d: ظرف (busta) = zarf.",
+   "examples": [
+    {
+     "ar": "ظرف",
+     "tr": "zarf",
+     "it": "busta"
+    }
+   ]
+  },
+  {
+   "id": "3ayn",
+   "ch": "ع",
+   "name": "3ayn",
+   "nameAr": "عين",
+   "sound": "3: un suono di gola, senza equivalente in italiano",
+   "joins": true,
+   "tip": "Stringi la gola come per trattenere un colpo di tosse e lascia uscire una a.",
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "asir"
+    },
+    {
+     "unit": "a1-u04",
+     "id": "ele"
+    }
+   ]
+  },
+  {
+   "id": "ghayn",
+   "ch": "غ",
+   "name": "ghayn",
+   "nameAr": "غين",
+   "sound": "gh, come una r francese",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u06",
+     "id": "ghali"
+    },
+    {
+     "unit": "a1-u09",
+     "id": "zghir"
+    }
+   ]
+  },
+  {
+   "id": "fa",
+   "ch": "ف",
+   "name": "fa",
+   "nameAr": "فاء",
+   "sound": "f, come in «fiore»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "fi"
+    },
+    {
+     "unit": "a1-u05",
+     "id": "ftur"
+    }
+   ]
+  },
+  {
+   "id": "qaf",
+   "ch": "ق",
+   "name": "qaf",
+   "nameAr": "قاف",
+   "sound": "2: a Damasco quasi sempre un colpo di glottide",
+   "joins": true,
+   "syr": "In arabo standard è una q profonda, in gola. A Damasco si dice come un piccolo colpo di gola, scritto 2: قهوة = 2ahwe.",
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "ahwe"
+    },
+    {
+     "unit": "a1-u07",
+     "id": "su2"
+    }
+   ]
+  },
+  {
+   "id": "kaf",
+   "ch": "ك",
+   "name": "kaf",
+   "nameAr": "كاف",
+   "sound": "k, come in «casa»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "kif"
+    },
+    {
+     "unit": "a1-u09",
+     "id": "kbir"
+    }
+   ]
+  },
+  {
+   "id": "lam",
+   "ch": "ل",
+   "name": "lam",
+   "nameAr": "لام",
+   "sound": "l, come in «luna»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u11",
+     "id": "lon"
+    },
+    {
+     "unit": "a1-u06",
+     "id": "lira"
+    }
+   ]
+  },
+  {
+   "id": "mim",
+   "ch": "م",
+   "name": "mim",
+   "nameAr": "ميم",
+   "sound": "m, come in «mare»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "mayy"
+    },
+    {
+     "unit": "a1-u01",
+     "id": "marhaba"
+    }
+   ]
+  },
+  {
+   "id": "nun",
+   "ch": "ن",
+   "name": "nun",
+   "nameAr": "نون",
+   "sound": "n, come in «nave»",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u02",
+     "id": "ana"
+    },
+    {
+     "unit": "a1-u07",
+     "id": "hon"
+    }
+   ]
+  },
+  {
+   "id": "ha",
+   "ch": "ه",
+   "name": "ha",
+   "nameAr": "هاء",
+   "sound": "h leggera, aspirata",
+   "joins": true,
+   "tip": "L'italiano non la pronuncia mai: soffia piano, come in inglese «house».",
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "hon"
+    },
+    {
+     "unit": "a1-u11",
+     "id": "hiyye"
+    }
+   ]
+  },
+  {
+   "id": "waw",
+   "ch": "و",
+   "name": "waw",
+   "nameAr": "واو",
+   "sound": "w oppure u lunga",
+   "joins": false,
+   "examples": [
+    {
+     "unit": "a1-u11",
+     "id": "lon"
+    },
+    {
+     "unit": "a1-u07",
+     "id": "su2"
+    }
+   ]
+  },
+  {
+   "id": "ya",
+   "ch": "ي",
+   "name": "ya",
+   "nameAr": "ياء",
+   "sound": "y oppure i lunga",
+   "joins": true,
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "fi"
+    },
+    {
+     "unit": "a1-u09",
+     "id": "bet"
+    }
+   ]
+  },
+  {
+   "id": "ta-marbuta",
+   "ch": "ة",
+   "name": "ta marbuta",
+   "nameAr": "تاء مربوطة",
+   "sound": "a oppure e alla fine della parola (spesso femminile)",
+   "joins": false,
+   "forms": [
+    "ة",
+    "ـة"
+   ],
+   "note": "Si trova solo alla fine della parola. Ha i due punti di ت ma la forma chiusa di ه.",
+   "examples": [
+    {
+     "unit": "a1-u05",
+     "id": "ahwe"
+    },
+    {
+     "unit": "a1-u03",
+     "id": "n5"
+    }
+   ]
+  },
+  {
+   "id": "alif-maqsura",
+   "ch": "ى",
+   "name": "alif maqsura",
+   "nameAr": "ألف مقصورة",
+   "sound": "a lunga, alla fine della parola",
+   "joins": false,
+   "forms": [
+    "ى",
+    "ـى"
+   ],
+   "note": "È una ي senza punti. Si legge come ا e si trova solo alla fine della parola.",
+   "examples": [
+    {
+     "unit": "a1-u07",
+     "id": "mashfa"
+    },
+    {
+     "unit": "a1-u12",
+     "id": "emta"
+    }
+   ]
+  },
+  {
+   "id": "hamza",
+   "ch": "ء",
+   "name": "hamza",
+   "nameAr": "همزة",
+   "sound": "2: un piccolo colpo di glottide",
+   "joins": false,
+   "forms": [
+    "ء"
+   ],
+   "note": "Spesso sta sopra o sotto un'altra lettera: أ إ ؤ ئ. Da sola si trova di solito alla fine della parola.",
+   "examples": [
+    {
+     "unit": "a1-u02",
+     "id": "ana"
+    },
+    {
+     "unit": "a1-u04",
+     "id": "immi"
+    }
+   ],
+   "alt": [
+    "أ",
+    "إ",
+    "ؤ",
+    "ئ"
+   ]
+  },
+  {
+   "id": "lam-alif",
+   "ch": "لا",
+   "name": "lam-alif",
+   "nameAr": "لام ألف",
+   "sound": "la: quando ل è seguita da ا si scrivono così, insieme",
+   "joins": false,
+   "forms": [
+    "لا",
+    "ـلا"
+   ],
+   "examples": [
+    {
+     "unit": "a1-u02",
+     "id": "la"
+    }
+   ]
+  },
+  {
+   "id": "al",
+   "ch": "ال",
+   "name": "l'articolo",
+   "nameAr": "أل",
+   "sound": "el: «il, la, lo»",
+   "joins": false,
+   "forms": [
+    "ال"
+   ],
+   "note": "Si attacca alla parola: البيت = el bet (la casa). Davanti a lettere come ش س ت د ر ز la l non si sente e la lettera raddoppia: السوق = es su2 (il mercato).",
+   "examples": [
+    {
+     "unit": "a1-u08",
+     "id": "sube7"
+    },
+    {
+     "unit": "a1-u10",
+     "id": "duhr"
+    }
+   ]
+  }
+ ],
+ "order": [
+  "alif",
+  "ba",
+  "ta",
+  "tha",
+  "jim",
+  "7a",
+  "kha",
+  "dal",
+  "dhal",
+  "ra",
+  "zay",
+  "sin",
+  "shin",
+  "sad",
+  "dad",
+  "tta",
+  "zza",
+  "3ayn",
+  "ghayn",
+  "fa",
+  "qaf",
+  "kaf",
+  "lam",
+  "mim",
+  "nun",
+  "ha",
+  "waw",
+  "ya"
+ ]
+}
