@@ -4,6 +4,7 @@
 import { getCourse, getUnit, LEVELS } from '../data.js';
 import * as store from '../store.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+import { getAlphabet } from './alphabet.js';
 
 const DONE = ['done-1', 'done-2', 'done-3'];
 
@@ -30,6 +31,20 @@ export async function render(el) {
 
   const unitsDone = rows.filter((r) => r.state === 'done').length;
 
+  // Until the first alphabet module is seen, suggest starting there.
+  let hint = '';
+  if (!store.settings().abcHintOff) {
+    const abc = await getAlphabet().catch(() => null);
+    const first = abc?.modules.find((m) => m.letters.length);
+    if (first && !first.letters.every((id) => store.letterSeen(id))) {
+      hint = `<aside class="abc-hint" aria-label="Alfabeto">
+        ${arHtml('أ ب')}
+        <a href="#/alfabeto"><b>Prima di iniziare: impara a leggere e scrivere</b><span>L'alfabeto, lettera per lettera</span></a>
+        <button class="icon-btn" type="button" data-hint-off aria-label="Nascondi questo suggerimento">${icon('close')}</button>
+      </aside>`;
+    }
+  }
+
   el.innerHTML = `
     <div class="home">
     <header class="cover">
@@ -49,6 +64,7 @@ export async function render(el) {
     </aside>
 
     <section class="path">
+    ${hint}
     <div class="section-head">
       <h1>Il tuo percorso</h1>
       <div class="levels" role="group" aria-label="Livello">
@@ -67,6 +83,11 @@ export async function render(el) {
     </section>
     </div>
   `;
+
+  el.querySelector('[data-hint-off]')?.addEventListener('click', (e) => {
+    store.setSetting('abcHintOff', true);
+    e.currentTarget.closest('.abc-hint').remove();
+  });
 
   el.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => {
     const l = b.dataset.level;
