@@ -4,6 +4,61 @@ import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { forms } from '../abc-lessons.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+import { createPad, letterGlyph, wordGlyph, FORM_NAMES } from '../trace.js';
+
+const MODE_PILLS = [['guide', 'Traccia'], ['start', 'Solo il punto'], ['free', 'Da solo']];
+export const modePills = (mode) => `<div class="trace-modes" aria-hidden="true">${MODE_PILLS.map(([m, t]) => `<span${m === mode ? ' class="on"' : ''}>${t}</span>`).join('')}</div>`;
+
+// One tracing step, shared by Alfabeto lessons and A1 lessons.
+export async function traceStep(s, ctx) {
+  const g = s.word ? await wordGlyph(s.word.word) : await letterGlyph(s.letter.id, s.form);
+  if (!g) { ctx.next(); return; }
+  const what = s.word ? 'la parola' : `la lettera ${esc(s.letter.name)}`;
+  const title = s.mode === 'guide' ? `Traccia ${what}` : s.mode === 'start' ? `Scrivi ${what} dal punto rosa` : `Scrivi ${what} da solo`;
+  const shown = s.word ? s.word.word : s.form === 'iso' ? s.letter.ch : (s.form === 'ini' ? s.letter.ch + '\u200D' : s.form === 'med' ? '\u200D' + s.letter.ch + '\u200D' : '\u200D' + s.letter.ch);
+  ctx.shell(`
+    ${modePills(s.mode)}
+    <h1 class="prompt">${title}</h1>
+    <p class="trace-what">${s.word ? `<b>${esc(s.word.item.it)}</b> ${trHtml(s.word.item.tr)}` : `forma ${esc(FORM_NAMES[s.form])}`}
+      ${s.mode === 'free' ? '' : `<span class="ar trace-model" lang="ar" dir="rtl">${esc(shown)}</span>`}</p>
+    <div class="trace-box"></div>
+    <p class="trace-hint" role="status"></p>
+    <div class="trace-tools">
+      <button class="btn ghost" type="button" data-demo>${icon('play')}Guarda</button>
+      <button class="btn ghost" type="button" data-clear>${icon('x')}Cancella</button>
+    </div>`,
+  `<div class="lesson-foot"><button class="btn block" type="button" data-check disabled>Controlla</button></div>`);
+  const host = ctx.el.querySelector('.trace-box');
+  const hint = ctx.el.querySelector('.trace-hint');
+  const checkBtn = ctx.el.querySelector('[data-check]');
+  const pad = createPad(host, g, { mode: s.mode, word: Boolean(s.word), label: `Pagina per scrivere ${s.word ? s.word.word : s.letter.name}` });
+  host.addEventListener('trace:change', () => { checkBtn.disabled = !pad.strokes().length; });
+  ctx.el.querySelector('[data-demo]').addEventListener('click', () => pad.demo());
+  ctx.el.querySelector('[data-clear]').addEventListener('click', () => { pad.clear(); hint.textContent = ''; });
+  if (s.mode !== 'free') pad.demo();
+  let tries = 0;
+  checkBtn.addEventListener('click', () => {
+    if (ctx.answered) return;
+    const res = pad.check();
+    if (res.ok) {
+      ctx.answer();
+      if (s.letter) store.markLetterTraced(s.letter.id);
+      if (s.word) audio.play(s.word.unitId, s.word.item).catch(() => {});
+      ctx.feedback(true, esc(res.msg));
+      return;
+    }
+    tries += 1;
+    pad.reveal();
+    if (tries >= 2) {
+      ctx.answer();
+      ctx.miss(s);
+      ctx.feedback(false, `${esc(res.msg)} Guarda di nuovo come si scrive: la ritrovi più avanti.`);
+      return;
+    }
+    hint.textContent = `${res.msg} Cancella e riprova.`;
+  });
+}
+
 
 const FORM_LABELS = { 4: ['isolata', 'iniziale', 'centrale', 'finale'], 2: ['isolata', 'finale'] };
 const arSpan = (s) => `<span class="ar" lang="ar" dir="rtl">${esc(s)}</span>`;
@@ -30,6 +85,8 @@ const textOptions = (s) => `
   </div>`;
 
 export const steps = {
+  'abc-trace': traceStep,
+
   'abc-info'(s, ctx) {
     ctx.shell(`
       <h1 class="prompt">${esc(s.title)}</h1>

@@ -6,6 +6,7 @@ import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { letterForms } from '../exercises.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+import { createPad, letterGlyph, FORM_KEYS, FORM_NAMES } from '../trace.js';
 
 const DONE = ['done-1', 'done-2', 'done-3'];
 const ZWJ = '‍';
@@ -353,6 +354,26 @@ export async function renderLetter(el, id) {
             </li>`).join('')}
         </ul>
       </section>` : ''}
+
+      ${abc.order.includes(l.id) ? `
+      <section class="abc-write" aria-labelledby="h-write">
+        <h2 id="h-write" class="abc-h">Esercitati a scrivere</h2>
+        <div class="trace-modes abc-write-forms" role="group" aria-label="Forma">
+          ${(forms.length === 4 ? FORM_KEYS : ['iso', 'fin']).map((k, i) => `<button type="button" data-form="${k}" aria-pressed="${i === 0}" aria-label="Forma ${FORM_NAMES[k]}">${arHtml(forms[i])}</button>`).join('')}
+        </div>
+        <div class="trace-modes" role="group" aria-label="Aiuto">
+          <button type="button" data-mode="guide" aria-pressed="true">Traccia</button>
+          <button type="button" data-mode="start" aria-pressed="false">Solo il punto</button>
+          <button type="button" data-mode="free" aria-pressed="false">Da solo</button>
+        </div>
+        <div class="trace-box"></div>
+        <p class="trace-hint" role="status"></p>
+        <div class="trace-tools">
+          <button class="btn ghost" type="button" data-demo>${icon('play')}Guarda</button>
+          <button class="btn ghost" type="button" data-clear>${icon('x')}Cancella</button>
+          <button class="btn" type="button" data-check-write>Controlla</button>
+        </div>
+      </section>` : ''}
       </div>
       </div>
 
@@ -362,6 +383,8 @@ export async function renderLetter(el, id) {
       </nav>
     </div>`;
 
+  wireWriting(el, l);
+
   const voice = el.querySelector('.abc-voice');
   const said = (how) => { voice.textContent = how === 'device' ? 'Voce del dispositivo (arabo standard): la registrazione arriverà presto.' : ''; };
   el.querySelector('[data-name]').addEventListener('click', () => audio.play('alfabeto', { id: l.id, ar: l.nameAr }).then(said).catch(() => {}));
@@ -369,6 +392,65 @@ export async function renderLetter(el, id) {
     const { item, unitId } = examples[Number(b.dataset.ex)];
     audio.play(unitId, item).then(said).catch(() => {});
   }));
+}
+
+// Hidden review page (#/tratti): every letter form with its stroke order,
+// so a native writer can check directions. Tap a form to watch it.
+export async function renderStrokeReview(el) {
+  const abc = await getAlphabet();
+  const keys = [];
+  for (const id of abc.order) {
+    const l = abc.byId[id];
+    for (const f of l.joins ? FORM_KEYS : ['iso', 'fin']) keys.push([l, f]);
+  }
+  el.innerHTML = `
+    <div class="page-head"><h1>Ordine dei tratti</h1><p>Tocca una forma per vedere come si scrive. Segnala quelle sbagliate con il loro nome (per esempio «ba.med»).</p></div>
+    <div class="trace-review">${keys.map(([l, f]) => `<figure><div class="trace-box" data-k="${esc(l.id)}.${f}"></div><figcaption><span>${esc(l.name)} · ${FORM_NAMES[f]}</span><code>${esc(l.id)}.${f}</code></figcaption></figure>`).join('')}</div>`;
+  for (const box of el.querySelectorAll('[data-k]')) {
+    const [id, f] = box.dataset.k.split('.');
+    const g = await letterGlyph(id, f);
+    if (!g) continue;
+    const pad = createPad(box, g, { mode: 'guide', label: box.dataset.k });
+    box.querySelector('svg').style.pointerEvents = 'none';
+    box.addEventListener('click', () => pad.demo());
+  }
+}
+
+// Writing practice on the letter page: any form, three levels of help.
+function wireWriting(el, l) {
+  const box = el.querySelector('.abc-write .trace-box');
+  if (!box) return;
+  const hint = el.querySelector('.abc-write .trace-hint');
+  let form = 'iso', mode = 'guide', pad = null;
+  const build = async () => {
+    const g = await letterGlyph(l.id, form);
+    if (!g || !box.isConnected) return;
+    pad?.destroy();
+    hint.textContent = ''; hint.className = 'trace-hint';
+    pad = createPad(box, g, { mode, label: `Pagina per scrivere ${l.name}, forma ${FORM_NAMES[form]}` });
+    if (mode !== 'free') pad.demo();
+  };
+  el.querySelectorAll('[data-form]').forEach((b) => b.addEventListener('click', () => {
+    form = b.dataset.form;
+    el.querySelectorAll('[data-form]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    build();
+  }));
+  el.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    el.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    build();
+  }));
+  el.querySelector('.abc-write [data-demo]').addEventListener('click', () => pad?.demo());
+  el.querySelector('.abc-write [data-clear]').addEventListener('click', () => { pad?.clear(); hint.textContent = ''; });
+  el.querySelector('[data-check-write]').addEventListener('click', () => {
+    if (!pad) return;
+    const res = pad.check();
+    hint.className = `trace-hint${res.ok ? ' ok' : ''}`;
+    hint.textContent = res.ok ? `${res.msg} ${mode === 'free' ? '' : 'Prova ora con meno aiuto.'}` : `${res.msg} Cancella e riprova.`;
+    if (res.ok) store.markLetterTraced(l.id);
+    else pad.reveal();
+  });
+  build();
 }
 
 // Wrap Arabic runs inside Italian text so they render right to left.

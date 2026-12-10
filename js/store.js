@@ -113,6 +113,13 @@ export function markLetterSeen(id) {
   state.abc = { ...state.abc, letters: { ...state.abc?.letters, [id]: { seen: true, t: Date.now() } } };
   save({ silent: true });
 }
+export function markLetterTraced(id) {
+  const cur = state.abc?.letters?.[id];
+  if (cur?.traced) return;
+  state.abc = { ...state.abc, letters: { ...state.abc?.letters, [id]: { seen: true, traced: true, t: Date.now() } } };
+  save({ silent: true });
+}
+export const letterTraced = (id) => !!state.abc?.letters?.[id]?.traced;
 export const abcLessonsDone = (m) => state.abc?.lessons?.[m]?.done ?? 0;
 export function completeAbcLesson(m, li, letterIds = []) {
   const now = Date.now();

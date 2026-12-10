@@ -18,6 +18,7 @@ const routes = [
   [/^#\/alfabeto\/modulo\/(\w+)$/, (m) => alphabet.renderModule(view, m[1]), 'abc'],
   [/^#\/alfabeto\/lezione\/(\w+)\/(\d+)$/, (m) => alphabet.renderLesson(view, m[1], m[2]), null],
   [/^#\/alfabeto\/quiz\/(\w+)$/, (m) => alphabet.renderQuiz(view, m[1]), null],
+  [/^#\/tratti$/, () => alphabet.renderStrokeReview(view), 'abc'],
   [/^#\/alfabeto$/, () => alphabet.render(view), 'abc'],
   [/^#\/calibra$/, () => calibrate.render(view), 'listen'],
   [/^#\/parla$/, () => practice.render(view), 'listen'],

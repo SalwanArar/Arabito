@@ -151,12 +151,18 @@ export async function buildAbcLesson(abc, moduleId, li) {
   for (const l of fresh) {
     steps.push({ type: 'abc-letter', letter: l });
     steps.push(soundQ(abc, l, known));
+    steps.push({ type: 'abc-trace', letter: l, form: 'iso', mode: 'guide' });
   }
   const { all, preferred } = await usableWords(abc, known, les.letters);
   const practice = [];
-  for (const l of fresh) {
-    const q = [formQ(abc, l, known), familyQ(abc, l, known), firstQ(abc, l, known, await a1Words())].filter(Boolean);
-    practice.push(...q);
+  const many = fresh.length > 2;
+  for (const [k, l] of fresh.entries()) {
+    const q = shuffle([formQ(abc, l, known), familyQ(abc, l, known), firstQ(abc, l, known, await a1Words())].filter(Boolean));
+    practice.push(...q.slice(0, many ? 1 : 2));
+    // Write a joined form too, or the isolated one from memory.
+    const joined = l.joins ? ['ini', 'med', 'fin'][k % 3] : 'fin';
+    practice.push({ type: 'abc-trace', letter: l, form: joined, mode: 'guide' });
+    if (!many && k === 0) practice.push({ type: 'abc-trace', letter: l, form: 'iso', mode: 'start' });
   }
   const ws = shuffle(preferred);
   if (ws[0]) practice.push(buildQ(ws[0], known, abc));
@@ -167,7 +173,7 @@ export async function buildAbcLesson(abc, moduleId, li) {
   return steps;
 }
 
-async function reviewSteps(abc, moduleLetters, known, share = 1) {
+async function reviewSteps(abc, moduleLetters, known, share = 1, withWriting = true) {
   const ls = moduleLetters.map((id) => abc.byId[id]);
   const steps = [];
   for (const l of sample(ls, Math.max(2, Math.round(ls.length * share)))) steps.push(soundQ(abc, l, known));
@@ -177,6 +183,10 @@ async function reviewSteps(abc, moduleLetters, known, share = 1) {
   const ws = shuffle(preferred);
   for (const w of ws.slice(0, 2)) steps.push(buildQ(w, known, abc));
   if (all.length >= 4) for (const w of ws.slice(2, 4)) steps.push(readQ(w, all));
+  if (withWriting) {
+    for (const l of sample(ls, 2)) steps.push({ type: 'abc-trace', letter: l, form: 'iso', mode: 'free' });
+    if (ws[4] || ws[0]) steps.push({ type: 'abc-trace', word: ws[4] || ws[0], mode: 'guide', unitId: (ws[4] || ws[0]).unitId });
+  }
   return shuffle(steps);
 }
 
@@ -185,7 +195,7 @@ export async function buildAbcQuiz(abc, moduleId) {
   const m = abc.modules.find((x) => x.id === moduleId);
   const last = m.lessons.length - 1;
   const known = lettersUpTo(abc, moduleId, last);
-  const steps = await reviewSteps(abc, m.letters, known, 1);
+  const steps = await reviewSteps(abc, m.letters, known, 1, false);
   for (const l of m.letters.map((id) => abc.byId[id])) {
     const q = firstQ(abc, l, known, await a1Words());
     if (q) steps.push(q);

@@ -1,17 +1,17 @@
 // Offline support. App files are cached on install and always checked
 // against the network first; audio, images and fonts are cached the first
 // time they are used. Bump VERSION when shipping changes.
-const VERSION = 'arabito-v18';
+const VERSION = 'arabito-v19';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css',
   'js/main.js', 'js/util.js', 'js/data.js', 'js/store.js', 'js/audio.js', 'js/exercises.js',
   'js/speak.js', 'js/match.js',
-  'js/views/home.js', 'js/views/lesson.js', 'js/views/cards.js', 'js/views/listen.js', 'js/views/profile.js', 'js/views/practice.js', 'js/views/alphabet.js', 'js/views/abc-steps.js', 'js/abc-lessons.js',
+  'js/views/home.js', 'js/views/lesson.js', 'js/views/cards.js', 'js/views/listen.js', 'js/views/profile.js', 'js/views/practice.js', 'js/views/alphabet.js', 'js/views/abc-steps.js', 'js/abc-lessons.js', 'js/trace.js',
   'assets/marble/header.svg', 'assets/marble/current.svg',
   'assets/marble/done-1.svg', 'assets/marble/done-2.svg', 'assets/marble/done-3.svg',
   'assets/icons/icon.svg', 'assets/icons/icon-192.png',
-  'data/a1/course.json', 'data/alfabeto/letters.json',
+  'data/a1/course.json', 'data/alfabeto/letters.json', 'data/alfabeto/strokes.json',
 ];
 
 self.addEventListener('install', (e) => {

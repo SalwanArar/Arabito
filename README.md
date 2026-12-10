@@ -45,6 +45,14 @@ The Alfabeto tab teaches the letters outside the A1 to C1 levels. `data/alfabeto
 
 Opening a letter's page or finishing its lesson marks it as seen. Lessons done, quiz results and seen letters are saved with the rest of the progress (`abc` in `store.js`) and travel with the backup code. Finished letters become flashcards with keys `alfabeto/<letterId>`; Carte shows them in a random form, and the listening and speaking drills skip them.
 
+## Writing practice (tracing)
+
+Learners trace letters and words with a finger, pen or mouse (`js/trace.js`). Each letter form and each one-word A1 item has stroke paths in `data/alfabeto/strokes.json` and `strokes-words.json`. They are generated, not drawn by hand: `tools/strokes/build.sh` renders every form with Noto Naskh Arabic in a headless browser (so the browser does the joining), thins each shape to its centre line with scikit-image, follows the line into strokes starting from the right, and keeps dots apart. The pad shows the guide, a demo that writes itself, and three levels of help: Traccia (full guide), Solo il punto (only where to start), Da solo (blank). The check runs on the device and is lenient on shape but strict on where the first stroke starts, its direction, and writing the body before the dots.
+
+Stroke order comes from the font's shapes, so some forms may start or turn the wrong way. The hidden page `#/tratti` shows every form writing itself; fix wrong ones in `tools/strokes/overrides.json` and rebuild.
+
+Tracing appears in Alfabeto lessons, on every letter page (Esercitati a scrivere, any form, any help level), and as one "Traccia la parola" step in each A1 lesson. That step can be turned off in Profilo.
+
 ## Adding content
 
 Each unit file in `data/<level>/` has `items` (words and phrases with `ar`, `tr`, `it`), `sentences` (Arabic split into words for the build-the-sentence exercise) and `lessons` (which items and sentences each lesson uses). Add the unit to `course.json` with its `file`.
