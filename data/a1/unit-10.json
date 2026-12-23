@@ -1,110 +1,129 @@
 {
   "id": "a1-u10",
   "title": "Tutti i giorni",
+  "title_nl": "Elke dag",
   "status": "draft: to be checked by a native speaker",
   "intro": "Al presente si mette b- davanti al verbo: bishrab = bevo, bru7 = vado. Per «tu» si usa bt-: btishrab? (a un uomo), btishrabi? (a una donna).",
+  "intro_nl": "In de tegenwoordige tijd zet je b- voor het werkwoord: bishrab = ik drink, bru7 = ik ga. Voor «jij» gebruik je bt-: btishrab? (tegen een man), btishrabi? (tegen een vrouw).",
   "items": [
     {
       "id": "bishrab",
       "ar": "بِشْرَب",
       "tr": "bishrab",
-      "it": "bevo"
+      "it": "bevo",
+      "nl": "ik drink"
     },
     {
       "id": "bakol",
       "ar": "باكُل",
       "tr": "bakol",
-      "it": "mangio"
+      "it": "mangio",
+      "nl": "ik eet"
     },
     {
       "id": "bru7",
       "ar": "بْرُوح",
       "tr": "bru7",
-      "it": "vado"
+      "it": "vado",
+      "nl": "ik ga"
     },
     {
       "id": "b7ki",
       "ar": "بِحْكِي",
       "tr": "b7ki",
-      "it": "parlo"
+      "it": "parlo",
+      "nl": "ik praat"
     },
     {
       "id": "bishtighil",
       "ar": "بِشْتِغِل",
       "tr": "bishtighil",
-      "it": "lavoro"
+      "it": "lavoro",
+      "nl": "ik werk"
     },
     {
       "id": "bnam",
       "ar": "بْنام",
       "tr": "bnam",
-      "it": "dormo"
+      "it": "dormo",
+      "nl": "ik slaap"
     },
     {
       "id": "bfi2",
       "ar": "بْفِيق",
       "tr": "bfi2",
-      "it": "mi sveglio"
+      "it": "mi sveglio",
+      "nl": "ik word wakker"
     },
     {
       "id": "bidrus",
       "ar": "بِدْرُس",
       "tr": "bidrus",
-      "it": "studio"
+      "it": "studio",
+      "nl": "ik studeer"
     },
     {
       "id": "btishrab",
       "ar": "بْتِشْرَب؟",
       "tr": "btishrab?",
-      "it": "bevi? (a un uomo)"
+      "it": "bevi? (a un uomo)",
+      "nl": "drink je? (tegen een man)"
     },
     {
       "id": "btishrabi",
       "ar": "بْتِشْرَبِي؟",
       "tr": "btishrabi?",
-      "it": "bevi? (a una donna)"
+      "it": "bevi? (a una donna)",
+      "nl": "drink je? (tegen een vrouw)"
     },
     {
       "id": "bti7ki",
       "ar": "بْتِحْكِي؟",
       "tr": "bti7ki?",
-      "it": "parli? (a un uomo)"
+      "it": "parli? (a un uomo)",
+      "nl": "praat je? (tegen een man)"
     },
     {
       "id": "3arabi",
       "ar": "عَرَبِي",
       "tr": "3arabi",
-      "it": "arabo (la lingua)"
+      "it": "arabo (la lingua)",
+      "nl": "Arabisch (de taal)"
     },
     {
       "id": "tilyani",
       "ar": "طِلْيانِي",
       "tr": "tilyani",
-      "it": "italiano (la lingua)"
+      "it": "italiano (la lingua)",
+      "nl": "Italiaans (de taal)"
     },
     {
       "id": "shway",
       "ar": "شْوَيّ",
       "tr": "shway",
-      "it": "un po'"
+      "it": "un po'",
+      "nl": "een beetje"
     },
     {
       "id": "kill-yom",
       "ar": "كِلّ يُوم",
       "tr": "kill yom",
-      "it": "ogni giorno"
+      "it": "ogni giorno",
+      "nl": "elke dag"
     },
     {
       "id": "shighil",
       "ar": "شِغِل",
       "tr": "shighil",
-      "it": "lavoro (il posto)"
+      "it": "lavoro (il posto)",
+      "nl": "het werk (de plek)"
     },
     {
       "id": "duhr",
       "ar": "الضُّهْر",
       "tr": "ed duhr",
-      "it": "mezzogiorno"
+      "it": "mezzogiorno",
+      "nl": "twaalf uur 's middags"
     }
   ],
   "sentences": [
@@ -116,7 +135,8 @@
         "شْوَيّ"
       ],
       "tr": "b7ki 3arabi shway",
-      "it": "Parlo un po' di arabo"
+      "it": "Parlo un po' di arabo",
+      "nl": "Ik spreek een beetje Arabisch"
     },
     {
       "id": "s2",
@@ -125,7 +145,8 @@
         "طِلْيانِي؟"
       ],
       "tr": "bti7ki tilyani?",
-      "it": "Parli italiano? (a un uomo)"
+      "it": "Parli italiano? (a un uomo)",
+      "nl": "Spreek je Italiaans? (tegen een man)"
     },
     {
       "id": "s3",
@@ -136,7 +157,8 @@
         "قَهْوِة"
       ],
       "tr": "kill yom bishrab 2ahwe",
-      "it": "Ogni giorno bevo un caffè"
+      "it": "Ogni giorno bevo un caffè",
+      "nl": "Elke dag drink ik koffie"
     },
     {
       "id": "s4",
@@ -146,12 +168,14 @@
         "الصُّبِح"
       ],
       "tr": "bru7 3ash shighil es sube7",
-      "it": "Vado al lavoro la mattina"
+      "it": "Vado al lavoro la mattina",
+      "nl": "Ik ga 's ochtends naar het werk"
     }
   ],
   "lessons": [
     {
       "title": "Bevo e mangio",
+      "title_nl": "Ik drink en ik eet",
       "items": [
         "bishrab",
         "bakol",
@@ -165,6 +189,7 @@
     },
     {
       "title": "Parlo arabo",
+      "title_nl": "Ik spreek Arabisch",
       "items": [
         "b7ki",
         "bti7ki",
@@ -179,6 +204,7 @@
     },
     {
       "title": "La mia giornata",
+      "title_nl": "Mijn dag",
       "items": [
         "bfi2",
         "bru7",
@@ -192,6 +218,7 @@
     },
     {
       "title": "La sera",
+      "title_nl": "'s Avonds",
       "items": [
         "bidrus",
         "bnam",
@@ -200,6 +227,7 @@
     },
     {
       "title": "Le lettere ض ء",
+      "title_nl": "De letters ض ء",
       "items": [],
       "letters": [
         "ض",
@@ -212,17 +240,21 @@
       "ch": "ض",
       "name": "dad",
       "sound": "d enfatica, più profonda",
+      "sound_nl": "d (emfatisch), voller en dieper",
       "example": "duhr",
       "joins": true,
-      "note": "A Damasco ض e ظ spesso si confondono: ضُهْر si dice duhr."
+      "note": "A Damasco ض e ظ spesso si confondono: ضُهْر si dice duhr.",
+      "note_nl": "In Damascus lopen ض en ظ vaak door elkaar: ضُهْر klinkt als duhr."
     },
     {
       "ch": "ء",
       "name": "hamza",
       "sound": "2: un piccolo colpo di glottide",
+      "sound_nl": "2: een korte stop in de keel, zoals in «be-amen»",
       "example": "",
       "joins": false,
-      "note": "La hamza spesso sta sopra o sotto un'altra lettera: أ إ ؤ ئ."
+      "note": "La hamza spesso sta sopra o sotto un'altra lettera: أ إ ؤ ئ.",
+      "note_nl": "De hamza staat vaak boven of onder een andere letter: أ إ ؤ ئ."
     }
   ]
 }

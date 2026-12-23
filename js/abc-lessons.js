@@ -3,6 +3,8 @@
 // once every letter in them has been taught.
 import { getCourse, getUnit } from './data.js';
 import { shuffle, sample } from './util.js';
+import { t, pick } from './i18n.js';
+import { readingGuide } from './reading-guide.js';
 
 const MARKS = /[ً-ْٰ؟?]/g;
 const bare = (ar) => ar.replace(MARKS, '').trim();
@@ -42,7 +44,7 @@ export function lettersUpTo(abc, moduleId, li) {
 }
 
 const familyOf = (abc, id) => abc.families.find((f) => f.includes(id)) || [id];
-const FORM_NAMES = ['isolata', 'iniziale', 'centrale', 'finale'];
+const FORM_NAMES = [t('isolata'), t('iniziale'), t('centrale'), t('finale')];
 
 export function forms(l) {
   const T = 'ـ';
@@ -70,7 +72,7 @@ function formQ(abc, l, known) {
   if (f.length < 2) return null;
   const k = 1 + Math.floor(Math.random() * (f.length - 1));
   const others = sample(known.filter((id) => id !== l.id), 3).map((id) => abc.byId[id]);
-  return { type: 'abc-form', letter: l, form: f[k], formName: f.length === 4 ? FORM_NAMES[k] : 'finale', options: shuffle([l, ...others]), answer: l.id };
+  return { type: 'abc-form', letter: l, form: f[k], formName: f.length === 4 ? FORM_NAMES[k] : FORM_NAMES[3], options: shuffle([l, ...others]), answer: l.id };
 }
 
 // Hear a word (real clip) and pick the letter it starts with.
@@ -105,7 +107,8 @@ function hearQ(w, words) {
 // The article: is the l of ال heard (moon letter) or does the next letter double (sun letter)?
 function sunQ(w) {
   const moon = /^el\b/.test(w.item.tr);
-  return { type: 'abc-sun', word: w, options: ['Sì, si sente', 'No, la lettera dopo raddoppia'], answer: moon ? 'Sì, si sente' : 'No, la lettera dopo raddoppia', unitId: w.unitId };
+  const yes = t('Sì, si sente'), no = t('No, la lettera dopo raddoppia');
+  return { type: 'abc-sun', word: w, options: [yes, no], answer: moon ? yes : no, unitId: w.unitId };
 }
 
 function syllableQ(abc, l, signs) {
@@ -150,10 +153,13 @@ async function harakatSteps(abc, kind) {
   const steps = [];
   if (kind === 'harakat-syl') {
     const signs = ['fatha', 'kasra', 'damma', 'sukun'].map((id) => abc.signs.find((x) => x.id === id));
-    steps.push({ type: 'abc-info', title: 'Le vocali sulle lettere', html: `
+    steps.push({ type: 'abc-info', title: t('Le vocali sulle lettere'), html: pick({ it: `
       <p>Ogni consonante può avere sopra o sotto un segno: <b>fatha</b> (a), <b>kasra</b> (i), <b>damma</b> (u), oppure il <b>sukun</b>, che la lascia senza vocale.</p>
       <div class="abc-demo" aria-hidden="true"><span class="ar">بَ بِ بُ بْ</span></div>
-      <p class="note">ba, bi, bu, b. A Damasco la kasra spesso suona come una e, e la damma come una o.</p>` });
+      <p class="note">ba, bi, bu, b. A Damasco la kasra spesso suona come una e, e la damma come una o.</p>`, nl: `
+      <p>Bij elke medeklinker kan boven of onder een teken staan: <b>fatha</b> (a), <b>kasra</b> (i), <b>damma</b> (u, dus oe), of de <b>sukun</b>, die zegt dat er geen klinker volgt.</p>
+      <div class="abc-demo" aria-hidden="true"><span class="ar">بَ بِ بُ بْ</span></div>
+      <p class="note">ba, bi, bu, b. In Damascus klinkt de kasra vaak als een e en de damma als een o.</p>` }) });
     const ls = abc.order.map((id) => abc.byId[id]).filter((l) => l.joins && l.key);
     for (const l of sample(ls, 10)) steps.push(syllableQ(abc, l, signs));
     return steps;
@@ -214,11 +220,11 @@ export async function buildAbcLesson(abc, moduleId, li) {
       for (const w of marked.slice(0, 3)) steps.push(readQ(w, words, true));
       const tan = words.find((w) => w.item.ar.includes('\u064B'));
       if (tan) steps.push(readQ(tan, words, true));
-      steps.push({ type: 'abc-check', prompt: 'Cosa fa la shadda?', options: ['Raddoppia la consonante', 'Allunga la vocale', 'Toglie la vocale'], answer: 'Raddoppia la consonante', explain: 'سكّر = sukkar: la k si sente due volte.' });
+      steps.push({ type: 'abc-check', prompt: t('Cosa fa la shadda?'), options: [t('Raddoppia la consonante'), t('Allunga la vocale'), t('Toglie la vocale')], answer: t('Raddoppia la consonante'), explain: t('سكّر = sukkar: la k si sente due volte.') });
       return steps;
     }
     if (les.signs.includes('sukun')) {
-      steps.push({ type: 'abc-info', title: 'Le vocali lunghe', html: longVowelsHtml() });
+      steps.push({ type: 'abc-info', title: t('Le vocali lunghe'), html: longVowelsHtml() });
       const { all } = await usableWords(abc, known);
       const ws = shuffle(all).slice(0, 4);
       for (const w of ws.slice(0, 2)) steps.push(readQ(w, all));
@@ -330,48 +336,76 @@ export async function buildAbcQuiz(abc, moduleId) {
 
 // ---- Module 0: how Arabic writing works ----
 function introSteps() {
+  const guide = readingGuide();
   return [
-    { type: 'abc-info', title: 'Da destra a sinistra', html: `
+    { type: 'abc-info', title: t('Da destra a sinistra'), html: pick({ it: `
       <p>L'arabo si scrive e si legge <b>da destra a sinistra</b>. Anche il libro si apre «al contrario».</p>
       <div class="abc-demo" aria-hidden="true"><span class="ar">مرحبا</span><span class="abc-demo-arrow">←</span></div>
-      <p class="note">مرحبا = <i>mar7aba</i>, ciao. La prima lettera è a destra.</p>` },
-    { type: 'abc-info', title: 'Le lettere si legano', html: `
+      <p class="note">مرحبا = <i>mar7aba</i>, ciao. La prima lettera è a destra.</p>`, nl: `
+      <p>Arabisch schrijf en lees je <b>van rechts naar links</b>. Ook een boek sla je dus «andersom» open.</p>
+      <div class="abc-demo" aria-hidden="true"><span class="ar">مرحبا</span><span class="abc-demo-arrow">←</span></div>
+      <p class="note">مرحبا = <i>mar7aba</i>, hallo. De eerste letter staat rechts.</p>` }) },
+    { type: 'abc-info', title: t('Le lettere si legano'), html: pick({ it: `
       <p>Come nel corsivo, le lettere di una parola si <b>legano</b> tra loro. Per questo cambiano un po' forma.</p>
       <div class="abc-demo" aria-hidden="true"><span class="ar abc-split">ب ي ت</span><span class="abc-demo-arrow">→</span><span class="ar">بيت</span></div>
-      <p class="note">ب + ي + ت = بيت, <i>bet</i>, casa.</p>` },
-    { type: 'abc-info', title: 'Quattro forme', html: `
+      <p class="note">ب + ي + ت = بيت, <i>bet</i>, casa.</p>`, nl: `
+      <p>Net als bij schoonschrift zitten de letters van een woord <b>aan elkaar vast</b>. Daardoor verandert hun vorm een beetje.</p>
+      <div class="abc-demo" aria-hidden="true"><span class="ar abc-split">ب ي ت</span><span class="abc-demo-arrow">→</span><span class="ar">بيت</span></div>
+      <p class="note">ب + ي + ت = بيت, <i>bet</i>, huis.</p>` }) },
+    { type: 'abc-info', title: t('Quattro forme'), html: pick({ it: `
       <p>Quasi ogni lettera ha <b>quattro forme</b>: da sola, all'inizio, in mezzo e alla fine della parola. Il corpo resta lo stesso: cambia solo il pezzo che la lega alle altre.</p>
       <ul class="abc-forms abc-forms-mini" role="list" aria-hidden="true"><li><span class="ar">ب</span><small>isolata</small></li><li><span class="ar">بـ</span><small>iniziale</small></li><li><span class="ar">ـبـ</span><small>centrale</small></li><li><span class="ar">ـب</span><small>finale</small></li></ul>
-      <p>Sei lettere, <span class="ar">ا د ذ ر ز و</span>, non si legano a quella dopo: la parola continua staccata.</p>` },
-    { type: 'abc-info', title: 'I punti contano', html: `
+      <p>Sei lettere, <span class="ar">ا د ذ ر ز و</span>, non si legano a quella dopo: la parola continua staccata.</p>`, nl: `
+      <p>Bijna elke letter heeft <b>vier vormen</b>: los, aan het begin, in het midden en aan het eind van een woord. De basis blijft gelijk: alleen het stukje dat de letter met de andere verbindt, verandert.</p>
+      <ul class="abc-forms abc-forms-mini" role="list" aria-hidden="true"><li><span class="ar">ب</span><small>los</small></li><li><span class="ar">بـ</span><small>begin</small></li><li><span class="ar">ـبـ</span><small>midden</small></li><li><span class="ar">ـب</span><small>eind</small></li></ul>
+      <p>Zes letters, <span class="ar">ا د ذ ر ز و</span>, zitten nooit vast aan de volgende letter: daar gaat het woord los verder.</p>` }) },
+    { type: 'abc-info', title: t('I punti contano'), html: pick({ it: `
       <p>Molte lettere hanno lo <b>stesso corpo</b> e si distinguono solo per i punti: quanti sono e se stanno sopra o sotto.</p>
       <div class="abc-demo" aria-hidden="true"><span class="ar">ب ت ث</span></div>
-      <p class="note">Un punto sotto: b. Due sopra: t. Tre sopra: th.</p>` },
-    { type: 'abc-info', title: 'E le vocali?', html: `
+      <p class="note">Un punto sotto: b. Due sopra: t. Tre sopra: th.</p>`, nl: `
+      <p>Veel letters hebben <b>dezelfde basis</b> en verschillen alleen door de punten: hoeveel het er zijn, en of ze boven of onder staan.</p>
+      <div class="abc-demo" aria-hidden="true"><span class="ar">ب ت ث</span></div>
+      <p class="note">Eén punt onder: b. Twee boven: t. Drie boven: th.</p>` }) },
+    { type: 'abc-info', title: t('E le vocali?'), html: pick({ it: `
       <p>Si scrivono le consonanti e le vocali lunghe. Le <b>vocali brevi</b> sono piccoli segni sopra o sotto la lettera, e di solito non si scrivono: si imparano con la parola.</p>
       <div class="abc-demo" aria-hidden="true"><span class="ar">بَ بِ بُ</span></div>
-      <p class="note">ba, bi, bu. Li vedrai nel primo modulo.</p>` },
-    { type: 'abc-check', prompt: 'Da che parte inizia una parola araba?', options: ['Da destra', 'Da sinistra'], answer: 'Da destra', explain: 'Si legge da destra a sinistra.' },
+      <p class="note">ba, bi, bu. Li vedrai nel primo modulo.</p>`, nl: `
+      <p>Medeklinkers en lange klinkers schrijf je op. <b>Korte klinkers</b> zijn kleine tekens boven of onder de letter, en meestal laat men ze weg: je leert ze samen met het woord.</p>
+      <div class="abc-demo" aria-hidden="true"><span class="ar">بَ بِ بُ</span></div>
+      <p class="note">ba, bi, bu. Je ziet ze in de eerste module.</p>` }) },
+    { type: 'abc-check', prompt: t('Da che parte inizia una parola araba?'), options: [t('Da destra'), t('Da sinistra')], answer: t('Da destra'), explain: t('Si legge da destra a sinistra.') },
+    ...(guide ? [{ type: 'abc-info', ...guide }] : []),
   ];
 }
 
 function longVowelsHtml() {
-  return `
+  return pick({ it: `
     <p>Le vocali lunghe si scrivono con una lettera: <span class="ar">ا</span> per a, <span class="ar">و</span> per u, <span class="ar">ي</span> per i.</p>
     <div class="abc-demo" aria-hidden="true"><span class="ar">بَا بُو بِي</span></div>
-    <p class="note">ba, bu, bi lunghe. Nelle parole vere il sukun e le vocali brevi di solito non si scrivono: باب = <i>bab</i>, porta.</p>`;
+    <p class="note">ba, bu, bi lunghe. Nelle parole vere il sukun e le vocali brevi di solito non si scrivono: باب = <i>bab</i>, porta.</p>`, nl: `
+    <p>Lange klinkers schrijf je met een letter: <span class="ar">ا</span> voor aa, <span class="ar">و</span> voor oe, <span class="ar">ي</span> voor ie.</p>
+    <div class="abc-demo" aria-hidden="true"><span class="ar">بَا بُو بِي</span></div>
+    <p class="note">Lange ba, bu en bi. In echte woorden laat men de sukun en de korte klinkers meestal weg: باب = <i>bab</i>, deur.</p>` });
 }
 
 // ---- Extra explanations inside letter lessons ----
 const INFO = {
-  hamza: () => [{ type: 'abc-info', title: 'Dove sta la hamza', html: `
+  hamza: () => [{ type: 'abc-info', title: t('Dove sta la hamza'), html: pick({ it: `
     <p>La hamza è un piccolo colpo di gola. Da sola si scrive <span class="ar">ء</span>, ma di solito sta sopra o sotto un'altra lettera, che le fa da «sedia»:</p>
     <div class="abc-demo" aria-hidden="true"><span class="ar">أ إ ؤ ئ</span></div>
     <p><span class="ar">أ</span> all'inizio con a o u: <span class="ar">أنا</span> = <i>ana</i>, io. <span class="ar">إ</span> all'inizio con i: <span class="ar">إمّي</span> = <i>immi</i>, mia madre.</p>
-    <p class="note">A Damasco la hamza in mezzo alla parola spesso sparisce o diventa una y.</p>` }],
-  article: () => [{ type: 'abc-info', title: "L'articolo ال", html: `
+    <p class="note">A Damasco la hamza in mezzo alla parola spesso sparisce o diventa una y.</p>`, nl: `
+    <p>De hamza is een korte stop in de keel, zoals in «be-amen». Los schrijf je <span class="ar">ء</span>, maar meestal staat hij boven of onder een andere letter, zijn «stoel»:</p>
+    <div class="abc-demo" aria-hidden="true"><span class="ar">أ إ ؤ ئ</span></div>
+    <p><span class="ar">أ</span> aan het begin met a of u: <span class="ar">أنا</span> = <i>ana</i>, ik. <span class="ar">إ</span> aan het begin met i: <span class="ar">إمّي</span> = <i>immi</i>, mijn moeder.</p>
+    <p class="note">In Damascus valt de hamza midden in een woord vaak weg, of hij wordt een y (Nederlandse j).</p>` }) }],
+  article: () => [{ type: 'abc-info', title: t("L'articolo ال"), html: pick({ it: `
     <p><span class="ar">ال</span> vuol dire «il, la, lo» e si attacca alla parola. Davanti a metà delle lettere la <b>l si sente</b> (lettere «lunari»), davanti alle altre <b>sparisce</b> e la lettera dopo si raddoppia (lettere «solari»).</p>
     <div class="abc-demo" aria-hidden="true"><span class="ar">اليوم</span><span class="abc-demo-arrow">·</span><span class="ar">الصبح</span></div>
     <p class="note"><span class="ar">اليوم</span> = <i>el yom</i>, oggi: la l si sente. <span class="ar">الصبح</span> = <i>es sube7</i>, la mattina: la l sparisce.</p>
-    <p>Lettere solari: <span class="ar">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span></p>` }],
+    <p>Lettere solari: <span class="ar">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span></p>`, nl: `
+    <p><span class="ar">ال</span> betekent «de» of «het» en zit vast aan het woord. Voor de helft van de letters <b>hoor je de l</b> («maanletters»), voor de andere <b>valt hij weg</b> en wordt de volgende letter dubbel («zonletters»).</p>
+    <div class="abc-demo" aria-hidden="true"><span class="ar">اليوم</span><span class="abc-demo-arrow">·</span><span class="ar">الصبح</span></div>
+    <p class="note"><span class="ar">اليوم</span> = <i>el yom</i>, vandaag: je hoort de l. <span class="ar">الصبح</span> = <i>es sube7</i>, de ochtend: de l valt weg.</p>
+    <p>Zonletters: <span class="ar">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span></p>` }) }],
 };

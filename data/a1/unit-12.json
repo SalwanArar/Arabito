@@ -1,86 +1,101 @@
 {
   "id": "a1-u12",
   "title": "Domande",
+  "title_nl": "Vragen stellen",
   "status": "draft: to be checked by a native speaker",
   "intro": "Le parole per fare domande stanno quasi sempre all'inizio della frase: shu (cosa), min (chi), lesh (perché), emta (quando), kif (come), wen (dove).",
+  "intro_nl": "Vraagwoorden staan bijna altijd aan het begin van de zin: shu (wat), min (wie), lesh (waarom), emta (wanneer), kif (hoe), wen (waar).",
   "items": [
     {
       "id": "shu",
       "ar": "شُو؟",
       "tr": "shu?",
-      "it": "cosa?"
+      "it": "cosa?",
+      "nl": "wat?"
     },
     {
       "id": "min",
       "ar": "مِين؟",
       "tr": "min?",
-      "it": "chi?"
+      "it": "chi?",
+      "nl": "wie?"
     },
     {
       "id": "lesh",
       "ar": "لِيش؟",
       "tr": "lesh?",
-      "it": "perché?"
+      "it": "perché?",
+      "nl": "waarom?"
     },
     {
       "id": "emta",
       "ar": "إِيمْتى؟",
       "tr": "emta?",
-      "it": "quando?"
+      "it": "quando?",
+      "nl": "wanneer?"
     },
     {
       "id": "ayya",
       "ar": "أَيّا؟",
       "tr": "ayya?",
-      "it": "quale?"
+      "it": "quale?",
+      "nl": "welke?"
     },
     {
       "id": "la2anno",
       "ar": "لَأَنُّو",
       "tr": "la2anno",
-      "it": "perché (nella risposta)"
+      "it": "perché (nella risposta)",
+      "nl": "omdat"
     },
     {
       "id": "ma-ba3ref",
       "ar": "ما بَعْرِف",
       "tr": "ma ba3ref",
-      "it": "non lo so"
+      "it": "non lo so",
+      "nl": "ik weet het niet"
     },
     {
       "id": "ma-fhemt",
       "ar": "ما فْهِمْت",
       "tr": "ma fhemt",
-      "it": "non ho capito"
+      "it": "non ho capito",
+      "nl": "ik heb het niet begrepen"
     },
     {
       "id": "3id",
       "ar": "عِيد",
       "tr": "3id",
-      "it": "ripeti (a un uomo)"
+      "it": "ripeti (a un uomo)",
+      "nl": "herhaal (tegen een man)"
     },
     {
       "id": "shway-shway",
       "ar": "شْوَيّ شْوَيّ",
       "tr": "shway shway",
-      "it": "piano piano"
+      "it": "piano piano",
+      "nl": "rustig aan, langzaam"
     },
     {
       "id": "shu-ya3ni",
       "ar": "شُو يَعْنِي؟",
       "tr": "shu ya3ni?",
-      "it": "cosa vuol dire?"
+      "it": "cosa vuol dire?",
+      "nl": "wat betekent het?"
     },
     {
       "id": "ma-fi-mushkle",
       "ar": "ما فِي مُشْكْلِة",
       "tr": "ma fi mushkle",
-      "it": "nessun problema"
+      "it": "nessun problema",
+      "nl": "geen probleem"
     },
     {
       "id": "akid",
       "ar": "أَكِيد",
       "tr": "akid",
-      "it": "certo"
+      "it": "certo",
+      "nl": "natuurlijk, zeker"
     }
   ],
   "sentences": [
@@ -92,7 +107,8 @@
         "هاد؟"
       ],
       "tr": "shu ya3ni hada?",
-      "it": "Cosa vuol dire questo?"
+      "it": "Cosa vuol dire questo?",
+      "nl": "Wat betekent dit?"
     },
     {
       "id": "s2",
@@ -104,7 +120,8 @@
         "مَعْرُوف"
       ],
       "tr": "ma fhemt, 3id 3mol ma3ruf",
-      "it": "Non ho capito, ripeti per favore (a un uomo)"
+      "it": "Non ho capito, ripeti per favore (a un uomo)",
+      "nl": "Ik heb het niet begrepen, herhaal alsjeblieft (tegen een man)"
     },
     {
       "id": "s3",
@@ -114,7 +131,8 @@
         "تَعْبان"
       ],
       "tr": "lesh? la2anno ta3ban",
-      "it": "Perché? Perché sono stanco"
+      "it": "Perché? Perché sono stanco",
+      "nl": "Waarom? Omdat ik moe ben"
     },
     {
       "id": "s4",
@@ -123,12 +141,14 @@
         "هاد؟"
       ],
       "tr": "min hada?",
-      "it": "Chi è questo?"
+      "it": "Chi è questo?",
+      "nl": "Wie is dit?"
     }
   ],
   "lessons": [
     {
       "title": "Cosa e chi?",
+      "title_nl": "Wat en wie?",
       "items": [
         "shu",
         "min",
@@ -140,6 +160,7 @@
     },
     {
       "title": "Perché e quando?",
+      "title_nl": "Waarom en wanneer?",
       "items": [
         "lesh",
         "la2anno",
@@ -151,6 +172,7 @@
     },
     {
       "title": "Non ho capito",
+      "title_nl": "Ik begrijp het niet",
       "items": [
         "ma-ba3ref",
         "ma-fhemt",
@@ -165,6 +187,7 @@
     },
     {
       "title": "Nessun problema",
+      "title_nl": "Geen probleem",
       "items": [
         "ma-fi-mushkle",
         "akid",
@@ -173,6 +196,7 @@
     },
     {
       "title": "Le lettere ال",
+      "title_nl": "De letters ال",
       "items": [],
       "letters": [
         "ال"
@@ -183,10 +207,13 @@
     {
       "ch": "ال",
       "name": "L'articolo",
+      "name_nl": "Het lidwoord",
       "sound": "el: «il, la, lo»",
+      "sound_nl": "el: «de» of «het»",
       "example": "",
       "joins": false,
       "note": "Si attacca alla parola: البيت = el bet (la casa). Davanti a lettere come ش س ت د ر ز la l non si sente e la lettera raddoppia: السوق = es su2 (il mercato), الشام = esh sham (Damasco).",
+      "note_nl": "Zit vast aan het woord: البيت = el bet (het huis). Voor letters als ش س ت د ر ز hoor je de l niet en wordt de letter dubbel: السوق = es su2 (de markt), الشام = esh sham (Damascus).",
       "forms": [
         "ال"
       ]

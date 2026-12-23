@@ -31,9 +31,14 @@ export const arText = (s) => (showVowels ? String(s ?? '') : plain(s));
 export const arHtml = (text, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl" translate="no">${esc(arText(text))}</span>`;
 export const trHtml = (text, cls = '') => `<span class="tr ${cls}" lang="ar-Latn" translate="no">${esc(text)}</span>`;
 
-// Pick n distractors whose Italian meaning doesn't start like the answer's
+// Pick n distractors whose meaning doesn't start like the answer's
 // or like each other's ("Ciao, salve" vs "Ciao (risposta)" would be unfair).
-const head = (it) => String(it).toLowerCase().replace(/[^\p{L}\s]/gu, ' ').trim().split(/\s+/)[0];
+// Dutch meanings often open with an article, «ik» or «mijn»: compare the word after it.
+const OPENERS = new Set(['de', 'het', 'een', 'ik', 'mijn']);
+const head = (it) => {
+  const words = String(it).toLowerCase().replace(/[^\p{L}\s]/gu, ' ').trim().split(/\s+/);
+  return words.length > 1 && OPENERS.has(words[0]) ? words[1] : words[0];
+};
 export function distractors(pool, item, n) {
   const seen = new Set([head(item.it)]);
   const out = [];

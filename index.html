@@ -16,19 +16,20 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <a class="skip" href="#main">Vai al contenuto</a>
+  <a class="skip" href="#main" data-t>Vai al contenuto</a>
   <div class="app">
     <main id="main" class="view" tabindex="-1" aria-live="polite">
-      <p class="loading">Caricamento…</p>
+      <p class="loading" data-t>Caricamento…</p>
     </main>
-    <nav class="tabbar" aria-label="Principale">
-      <a class="side-brand" href="#/" aria-label="Arabito, vai al percorso"><span class="wordmark" translate="no">Arabito</span><span class="side-tag">Arabo siriano<br>per italiani</span></a>
-      <a href="#/" data-tab="home"><svg aria-hidden="true"><use href="#i-path"/></svg>Percorso</a>
-      <a href="#/alfabeto" data-tab="abc"><svg aria-hidden="true"><use href="#i-nib"/></svg>Alfabeto</a>
-      <a href="#/carte" data-tab="cards"><svg aria-hidden="true"><use href="#i-cards"/></svg>Carte</a>
-      <a href="#/ascolto" data-tab="listen"><svg aria-hidden="true"><use href="#i-headphones"/></svg>Pratica</a>
-      <a href="#/profilo" data-tab="profile"><svg aria-hidden="true"><use href="#i-user"/></svg>Profilo</a>
-      <p class="side-foot">Gratuito e open source.<br>Dialetto di Damasco.</p>
+    <nav class="tabbar" aria-label="Principale" data-t-label>
+      <a class="side-brand" href="#/" aria-label="Arabito, vai al percorso" data-t-label><span class="wordmark" translate="no">Arabito</span><span class="side-tag" data-t>Arabo siriano<br>per italiani</span></a>
+      <a href="#/" data-tab="home"><svg aria-hidden="true"><use href="#i-path"/></svg><span data-t>Percorso</span></a>
+      <a href="#/alfabeto" data-tab="abc"><svg aria-hidden="true"><use href="#i-nib"/></svg><span data-t>Alfabeto</span></a>
+      <a href="#/carte" data-tab="cards"><svg aria-hidden="true"><use href="#i-cards"/></svg><span data-t>Carte</span></a>
+      <a href="#/ascolto" data-tab="listen"><svg aria-hidden="true"><use href="#i-headphones"/></svg><span data-t>Pratica</span></a>
+      <a href="#/profilo" data-tab="profile"><svg aria-hidden="true"><use href="#i-user"/></svg><span data-t>Profilo</span></a>
+      <div class="side-lang"></div>
+      <p class="side-foot" data-t>Gratuito e open source.<br>Dialetto di Damasco.</p>
     </nav>
   </div>
 

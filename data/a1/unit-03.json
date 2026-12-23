@@ -1,14 +1,17 @@
 {
   "id": "a1-u03",
   "title": "I numeri da 1 a 10",
+  "title_nl": "Getallen van 1 tot 10",
   "status": "draft: to be checked by a native speaker",
   "intro": "I numeri siriani sono un po' diversi da quelli dell'arabo standard: per esempio «due» si dice tnen e «tre» tlete.",
+  "intro_nl": "Syrische getallen verschillen een beetje van het standaard-Arabisch: «twee» is bijvoorbeeld tnen en «drie» tlete.",
   "items": [
     {
       "id": "n1",
       "ar": "واحَد",
       "tr": "wa7ad",
       "it": "uno",
+      "nl": "één",
       "digit": "١"
     },
     {
@@ -16,6 +19,7 @@
       "ar": "تْنِين",
       "tr": "tnen",
       "it": "due",
+      "nl": "twee",
       "digit": "٢"
     },
     {
@@ -23,6 +27,7 @@
       "ar": "تْلاتِة",
       "tr": "tlete",
       "it": "tre",
+      "nl": "drie",
       "digit": "٣"
     },
     {
@@ -30,6 +35,7 @@
       "ar": "أَرْبَعَة",
       "tr": "arba3a",
       "it": "quattro",
+      "nl": "vier",
       "digit": "٤"
     },
     {
@@ -37,6 +43,7 @@
       "ar": "خَمْسِة",
       "tr": "khamse",
       "it": "cinque",
+      "nl": "vijf",
       "digit": "٥"
     },
     {
@@ -44,6 +51,7 @@
       "ar": "سِتِّة",
       "tr": "sitte",
       "it": "sei",
+      "nl": "zes",
       "digit": "٦"
     },
     {
@@ -51,6 +59,7 @@
       "ar": "سَبْعَة",
       "tr": "sab3a",
       "it": "sette",
+      "nl": "zeven",
       "digit": "٧"
     },
     {
@@ -58,6 +67,7 @@
       "ar": "تْمانْيِة",
       "tr": "tmene",
       "it": "otto",
+      "nl": "acht",
       "digit": "٨"
     },
     {
@@ -65,6 +75,7 @@
       "ar": "تِسْعَة",
       "tr": "tis3a",
       "it": "nove",
+      "nl": "negen",
       "digit": "٩"
     },
     {
@@ -72,6 +83,7 @@
       "ar": "عَشَرَة",
       "tr": "3ashara",
       "it": "dieci",
+      "nl": "tien",
       "digit": "١٠"
     }
   ],
@@ -79,6 +91,7 @@
   "lessons": [
     {
       "title": "Da 1 a 3",
+      "title_nl": "Van 1 tot 3",
       "items": [
         "n1",
         "n2",
@@ -87,6 +100,7 @@
     },
     {
       "title": "Da 4 a 6",
+      "title_nl": "Van 4 tot 6",
       "items": [
         "n4",
         "n5",
@@ -95,6 +109,7 @@
     },
     {
       "title": "Da 7 a 10",
+      "title_nl": "Van 7 tot 10",
       "items": [
         "n7",
         "n8",
@@ -104,6 +119,7 @@
     },
     {
       "title": "Tutti insieme",
+      "title_nl": "Alles samen",
       "items": [
         "n1",
         "n2",
@@ -119,6 +135,7 @@
     },
     {
       "title": "Le lettere و ت ي",
+      "title_nl": "De letters و ت ي",
       "items": [],
       "letters": [
         "و",
@@ -132,6 +149,7 @@
       "ch": "و",
       "name": "waw",
       "sound": "w oppure u lunga",
+      "sound_nl": "w of lange oe",
       "example": "n1",
       "joins": false
     },
@@ -146,6 +164,7 @@
       "ch": "ي",
       "name": "ya",
       "sound": "y oppure i lunga",
+      "sound_nl": "y (Nederlandse j) of lange ie",
       "example": "n2",
       "joins": true
     }

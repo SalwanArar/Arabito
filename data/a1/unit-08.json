@@ -1,116 +1,137 @@
 {
   "id": "a1-u08",
   "title": "Il tempo",
+  "title_nl": "De tijd",
   "status": "draft: to be checked by a native speaker",
   "intro": "Per l'ora si dice es sa3a + il numero: es sa3a tlete = sono le tre. In Siria il fine settimana è il venerdì, e spesso anche il sabato.",
+  "intro_nl": "Voor de tijd zeg je es sa3a + het getal: es sa3a tlete = het is drie uur. In Syrië is het weekend op vrijdag, en vaak ook op zaterdag.",
   "items": [
     {
       "id": "el-yom",
       "ar": "الْيُوم",
       "tr": "el yom",
-      "it": "oggi"
+      "it": "oggi",
+      "nl": "vandaag"
     },
     {
       "id": "bukra",
       "ar": "بُكْرا",
       "tr": "bukra",
-      "it": "domani"
+      "it": "domani",
+      "nl": "morgen"
     },
     {
       "id": "mbare7",
       "ar": "مْبارِح",
       "tr": "mbare7",
-      "it": "ieri"
+      "it": "ieri",
+      "nl": "gisteren"
     },
     {
       "id": "halla2",
       "ar": "هَلَّق",
       "tr": "halla2",
-      "it": "adesso"
+      "it": "adesso",
+      "nl": "nu"
     },
     {
       "id": "sa3a",
       "ar": "ساعَة",
       "tr": "sa3a",
-      "it": "ora, orologio"
+      "it": "ora, orologio",
+      "nl": "uur, klok"
     },
     {
       "id": "addesh-sa3a",
       "ar": "قَدِّيش السّاعَة؟",
       "tr": "2addesh es sa3a?",
-      "it": "Che ore sono?"
+      "it": "Che ore sono?",
+      "nl": "Hoe laat is het?"
     },
     {
       "id": "w-nuss",
       "ar": "وْنُصّ",
       "tr": "w nuss",
-      "it": "e mezza"
+      "it": "e mezza",
+      "nl": "en een half (uur)",
+      "note_nl": "Let op: het halve uur telt bij het vorige uur. es sa3a tlete w nuss is «drie en een half», dus half vier."
     },
     {
       "id": "w-rub3",
       "ar": "وْرُبْع",
       "tr": "w rub3",
-      "it": "e un quarto"
+      "it": "e un quarto",
+      "nl": "en een kwart (kwart over)"
     },
     {
       "id": "d2i2a",
       "ar": "دْقِيقَة",
       "tr": "d2i2a",
-      "it": "minuto"
+      "it": "minuto",
+      "nl": "minuut"
     },
     {
       "id": "sube7",
       "ar": "الصُّبِح",
       "tr": "es sube7",
-      "it": "la mattina"
+      "it": "la mattina",
+      "nl": "de ochtend"
     },
     {
       "id": "masa",
       "ar": "الْمَسا",
       "tr": "el masa",
-      "it": "la sera"
+      "it": "la sera",
+      "nl": "de avond"
     },
     {
       "id": "tnen",
       "ar": "الاِتْنِين",
       "tr": "el tnen",
-      "it": "lunedì"
+      "it": "lunedì",
+      "nl": "maandag"
     },
     {
       "id": "talata",
       "ar": "التَّلاتا",
       "tr": "et talata",
-      "it": "martedì"
+      "it": "martedì",
+      "nl": "dinsdag"
     },
     {
       "id": "arb3a",
       "ar": "الْأَرْبْعا",
       "tr": "el arb3a",
-      "it": "mercoledì"
+      "it": "mercoledì",
+      "nl": "woensdag"
     },
     {
       "id": "khamis",
       "ar": "الْخَمِيس",
       "tr": "el khamis",
-      "it": "giovedì"
+      "it": "giovedì",
+      "nl": "donderdag"
     },
     {
       "id": "jum3a",
       "ar": "الْجُمْعَة",
       "tr": "el jum3a",
-      "it": "venerdì"
+      "it": "venerdì",
+      "nl": "vrijdag"
     },
     {
       "id": "sabt",
       "ar": "السَّبْت",
       "tr": "es sabt",
-      "it": "sabato"
+      "it": "sabato",
+      "nl": "zaterdag"
     },
     {
       "id": "a7ad",
       "ar": "الْأَحَد",
       "tr": "el a7ad",
-      "it": "domenica"
+      "it": "domenica",
+      "nl": "zondag"
     }
   ],
   "sentences": [
@@ -122,7 +143,8 @@
         "هَلَّق؟"
       ],
       "tr": "2addesh es sa3a halla2?",
-      "it": "Che ore sono adesso?"
+      "it": "Che ore sono adesso?",
+      "nl": "Hoe laat is het nu?"
     },
     {
       "id": "s2",
@@ -132,7 +154,8 @@
         "وْنُصّ"
       ],
       "tr": "es sa3a tlete w nuss",
-      "it": "Sono le tre e mezza"
+      "it": "Sono le tre e mezza",
+      "nl": "Het is half vier (drie en een half)"
     },
     {
       "id": "s3",
@@ -141,12 +164,14 @@
         "الْجُمْعَة"
       ],
       "tr": "bukra el jum3a",
-      "it": "Domani è venerdì"
+      "it": "Domani è venerdì",
+      "nl": "Morgen is het vrijdag"
     }
   ],
   "lessons": [
     {
       "title": "Oggi, domani, ieri",
+      "title_nl": "Vandaag, morgen, gisteren",
       "items": [
         "el-yom",
         "bukra",
@@ -156,6 +181,7 @@
     },
     {
       "title": "Che ore sono?",
+      "title_nl": "Hoe laat is het?",
       "items": [
         "sa3a",
         "addesh-sa3a",
@@ -170,6 +196,7 @@
     },
     {
       "title": "Mattina e sera",
+      "title_nl": "Ochtend en avond",
       "items": [
         "sube7",
         "masa",
@@ -178,6 +205,7 @@
     },
     {
       "title": "I giorni",
+      "title_nl": "De dagen",
       "items": [
         "tnen",
         "talata",
@@ -193,6 +221,7 @@
     },
     {
       "title": "Le lettere ص ة",
+      "title_nl": "De letters ص ة",
       "items": [],
       "letters": [
         "ص",
@@ -205,6 +234,7 @@
       "ch": "ص",
       "name": "sad",
       "sound": "s enfatica, più profonda",
+      "sound_nl": "s (emfatisch), voller en dieper",
       "example": "sube7",
       "joins": true
     },
@@ -212,6 +242,7 @@
       "ch": "ة",
       "name": "ta marbuta",
       "sound": "a oppure e alla fine della parola (spesso femminile)",
+      "sound_nl": "a of e aan het eind van een woord (vaak vrouwelijk)",
       "example": "sa3a",
       "joins": false
     }

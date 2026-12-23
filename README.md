@@ -1,6 +1,6 @@
 # Arabito
 
-A free, open-source web app that teaches **Syrian Arabic (Damascene dialect)** to **Italian speakers**, from A1 to C1. Learners read Arabic script with a Latin transliteration, listen to native-style audio, and practise speaking.
+A free, open-source web app that teaches **Syrian Arabic (Damascene dialect)** to **Italian and Dutch speakers**, from A1 to C1. Learners read Arabic script with a Latin transliteration, listen to native-style audio, and practise speaking.
 
 Live app: https://salwanarar.github.io/Arabito/
 
@@ -24,6 +24,9 @@ css/tokens.css        Colours, type and spacing (see DESIGN.md)
 css/app.css           Layout and components
 js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/alfabeto, #/alfabeto/modulo/<m>, #/alfabeto/lezione/<m>/<n>, #/alfabeto/quiz/<m>, #/alfabeto/test, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/parla, #/profilo)
 js/store.js           Progress saved on the device, merge logic for backup codes
+js/i18n.js            Interface language: t(), pick(), localize() and the language switch
+js/lang/nl.js         Dutch interface texts, keyed by the Italian text
+js/reading-guide.js   How to read the transcription, for Dutch speakers
 js/exercises.js       Builds each lesson's steps from the unit data
 js/audio.js           Plays audio/<unit>/<item>.mp3, falls back to the device voice
 js/speak.js           Records the learner and draws their voice next to the model clip
@@ -38,6 +41,16 @@ sw.js                 Offline cache
 ## Transliteration
 
 Transliteration uses the chat alphabet Syrians write with (Arabizi): `2` for ء and the Syrian ق (glottal stop), `3` for ع, `7` for ح, `kh` for خ, `gh` for غ, `sh` for ش. Long vowels are written as plain vowels: مرحبا = mar7aba, قهوة = 2ahwe, دقيقة = d2i2a.
+
+Dutch speakers see the same transliteration. Because it differs from Dutch spelling (`u` = oe, `y` = j, `j` = zj), they get a reading guide before the first lesson, in the Alfabeto introduction and in the profile.
+
+## Languages
+
+The app is written in Italian and translated to Dutch. The learner switches language on the home page, in the sidebar or in the profile. The choice is saved with the progress (`settings.lang`), so it travels with the backup code; progress itself does not depend on the language. A first visit follows the browser's language, and progress saved before Dutch was added stays in Italian.
+
+- **Interface texts**: wrap the Italian in `t('…')` and add the Dutch to `js/lang/nl.js`. Long explanations use `pick({ it, nl })`.
+- **Lesson data**: the Dutch sits next to the Italian. `nl` translates `it`; any other text gets a `_nl` twin (`title_nl`, `note_nl`, `sound_nl`…). A `note_nl` without a `note` is shown to Dutch speakers only.
+- **Check**: `node tools/check-i18n.mjs` lists missing or unused translations, and words of one unit that share the same meaning (they would be two right answers). Run it after changing texts.
 
 ## Alfabeto
 
@@ -55,7 +68,7 @@ Tracing appears in Alfabeto lessons, on every letter page (Esercitati a scrivere
 
 ## Adding content
 
-Each unit file in `data/<level>/` has `items` (words and phrases with `ar`, `tr`, `it`), `sentences` (Arabic split into words for the build-the-sentence exercise) and `lessons` (which items and sentences each lesson uses). Add the unit to `course.json` with its `file`.
+Each unit file in `data/<level>/` has `items` (words and phrases with `ar`, `tr`, `it`, `nl`), `sentences` (Arabic split into words for the build-the-sentence exercise) and `lessons` (which items and sentences each lesson uses). Add the unit to `course.json` with its `file`.
 
 ## Progress and privacy
 

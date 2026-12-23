@@ -5,6 +5,7 @@ import { esc, icon, arHtml, trHtml } from './util.js';
 import * as store from './store.js';
 import * as match from './match.js';
 import { getUnit } from './data.js';
+import { t } from './i18n.js';
 
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
@@ -63,18 +64,18 @@ const wave = (p) => p.map((v) => `<i style="height:${Math.max(8, Math.round(v * 
 const flat = (n = 40) => new Array(n).fill(0);
 
 const VERDICT = {
-  good: ['check', 'Molto vicino ad Amina!'],
-  ok: ['flip', 'Ci sei quasi: riascolta Amina e riprova.'],
-  bad: ['x', 'Non sembra ancora la stessa parola. Riascolta e riprova.'],
+  good: ['check', t('Molto vicino ad Amina!')],
+  ok: ['flip', t('Ci sei quasi: riascolta Amina e riprova.')],
+  bad: ['x', t('Non sembra ancora la stessa parola. Riascolta e riprova.')],
 };
 function showVerdict(el, r) {
   if (!r) { el.hidden = true; return; }
   el.hidden = false;
   el.className = `verdict ${r.level}`;
-  if (r.level === 'error') { el.className = 'verdict silent'; el.innerHTML = `${icon('x')}<span>Non riesco a valutare la registrazione su questo browser. Confronta ad orecchio.</span>`; return; }
-  if (r.level === 'silent') { el.innerHTML = `${icon('mic')}<span>Non ti ho sentito bene. Avvicinati al microfono e riprova.</span>`; return; }
+  if (r.level === 'error') { el.className = 'verdict silent'; el.innerHTML = `${icon('x')}<span>${t('Non riesco a valutare la registrazione su questo browser. Confronta ad orecchio.')}</span>`; return; }
+  if (r.level === 'silent') { el.innerHTML = `${icon('mic')}<span>${t('Non ti ho sentito bene. Avvicinati al microfono e riprova.')}</span>`; return; }
   const [ic, text] = VERDICT[r.level];
-  el.innerHTML = `${icon(ic)}<span><b>${r.pct}%</b> · ${text}</span><small title="Distanza ${r.distance}${r.rel ? ` · rapporto ${r.rel}` : ''}">Valutazione automatica in prova</small>`;
+  el.innerHTML = `${icon(ic)}<span><b>${r.pct}%</b> · ${text}</span><small title="Distanza ${r.distance}${r.rel ? ` · rapporto ${r.rel}` : ''}">${t('Valutazione automatica in prova')}</small>`;
 }
 
 // Other words of the same unit, up to 12, to compare the recording with.
@@ -92,19 +93,19 @@ export const cardHtml = (item) => `
     <div class="it">${esc(item.it)}</div>
     <div class="compare">
       <div class="wave-row" data-who="model">
-        <button class="icon-btn" type="button" data-play-model aria-label="Ascolta Amina">${icon('speaker')}</button>
+        <button class="icon-btn" type="button" data-play-model aria-label="${t('Ascolta Amina')}">${icon('speaker')}</button>
         <span class="wave-name">Amina</span>
         <div class="wave model" aria-hidden="true">${wave(flat())}</div>
       </div>
       <div class="wave-row" data-who="me">
-        <button class="icon-btn" type="button" data-play-me aria-label="Ascolta la tua voce" disabled>${icon('speaker')}</button>
-        <span class="wave-name">Tu</span>
+        <button class="icon-btn" type="button" data-play-me aria-label="${t('Ascolta la tua voce')}" disabled>${icon('speaker')}</button>
+        <span class="wave-name">${t('Tu')}</span>
         <div class="wave me" aria-hidden="true">${wave(flat())}</div>
       </div>
     </div>
     <div class="verdict" role="status" hidden></div>
-    <button class="btn rec" type="button" data-rec aria-pressed="false">${icon('mic')}<span>Registra</span></button>
-    <p class="note speak-status" role="status">Ascolta Amina, poi registrati e confronta.</p>
+    <button class="btn rec" type="button" data-rec aria-pressed="false">${icon('mic')}<span>${t('Registra')}</span></button>
+    <p class="note speak-status" role="status">${t('Ascolta Amina, poi registrati e confronta.')}</p>
   </div>`;
 
 // Wires the card. onRecorded runs after each finished recording.
@@ -123,7 +124,7 @@ export function wire(root, unitId, item, { onRecorded = () => {} } = {}) {
 
   if (!canRecord()) {
     recBtn.disabled = true;
-    status.textContent = 'Questo browser non può registrare. Ripeti la parola ad alta voce dopo Amina.';
+    status.textContent = t('Questo browser non può registrare. Ripeti la parola ad alta voce dopo Amina.');
     onRecorded();
     return () => {};
   }
@@ -134,27 +135,27 @@ export function wire(root, unitId, item, { onRecorded = () => {} } = {}) {
       player?.pause();
       session = await record();
     } catch {
-      status.textContent = 'Non riesco a usare il microfono. Controlla i permessi del browser, oppure ripeti ad alta voce e vai avanti.';
+      status.textContent = t('Non riesco a usare il microfono. Controlla i permessi del browser, oppure ripeti ad alta voce e vai avanti.');
       onRecorded();
       return;
     }
     recBtn.classList.add('is-on');
     recBtn.setAttribute('aria-pressed', 'true');
     recBtn.querySelector('span').textContent = 'Stop';
-    status.textContent = 'Sto registrando… parla ora.';
+    status.textContent = t('Sto registrando… parla ora.');
     const blob = await session.done;
     session = null;
     recBtn.classList.remove('is-on');
     recBtn.setAttribute('aria-pressed', 'false');
-    recBtn.querySelector('span').textContent = 'Registra di nuovo';
+    recBtn.querySelector('span').textContent = t('Registra di nuovo');
     if (mine) URL.revokeObjectURL(mine);
     mine = URL.createObjectURL(blob);
     meBtn.disabled = false;
     try {
       root.querySelector('.wave.me').innerHTML = wave(await peaks(blob));
-      status.textContent = 'Ascolta le due voci una dopo l\'altra. Riprova quante volte vuoi.';
+      status.textContent = t('Ascolta le due voci una dopo l\'altra. Riprova quante volte vuoi.');
     } catch {
-      status.textContent = 'Registrazione fatta. Ascoltala e confrontala con Amina.';
+      status.textContent = t('Registrazione fatta. Ascoltala e confrontala con Amina.');
     }
     if (SCORE) showVerdict(root.querySelector('.verdict'), await match.score(src, blob, await cohort(unitId, item)).catch((e) => { console.error('match', e); return { level: 'error' }; }));
     // Play Amina, then the learner, so the two can be heard one after the other.

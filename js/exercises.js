@@ -1,5 +1,6 @@
 // Builds the sequence of steps for one lesson from the unit's data.
 import { shuffle, sample, distractors, plain } from './util.js';
+import { t } from './i18n.js';
 
 export function buildLesson(unit, lessonIndex) {
   const lesson = unit.lessons[lessonIndex];
@@ -94,8 +95,9 @@ function buildLetterLesson(unit, lesson) {
   return steps;
 }
 
-const LETTER_SOUNDS = ['m', 'r (arrotata, come in italiano)', '7', 'a lunga', 'n', 's', 'w oppure u lunga', 't', 'y oppure i lunga', 'b', 'kh', 'j', '2', 'h leggera, aspirata', 'sh', 'l', '3', 'gh', 'd', 'k', 'f', 's enfatica, più profonda', 'z']
-  .map((x) => x.split(':')[0].trim());
+// Written exactly like the start of each letter's `sound` in the unit files,
+// in every language, so the right answer is never offered twice.
+const LETTER_SOUNDS = ['m', t('r (arrotata, come in italiano)'), '7', t('a lunga'), 'n', 's', t('w oppure u lunga'), 't', t('y oppure i lunga'), 'b', 'kh', 'j', '2', t('h leggera, aspirata'), 'sh', 'l', '3', 'gh', 'd', 'k', 'f', t('s enfatica, più profonda'), 'z'];
 
 // The four written forms of a letter, using the joining stroke (tatweel).
 export function letterForms(l) {

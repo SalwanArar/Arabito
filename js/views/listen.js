@@ -3,12 +3,13 @@ import { getUnit } from '../data.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { esc, icon, arHtml, trHtml, shuffle, distractors } from '../util.js';
+import { t } from '../i18n.js';
 
 // Switch between hearing (Ascolto) and speaking (Parla) practice.
 export const modeSwitch = (mode) => `
-  <nav class="seg" aria-label="Tipo di esercizio">
-    <a href="#/ascolto" ${mode === 'listen' ? 'aria-current="page"' : ''}>${icon('headphones')}Ascolta</a>
-    <a href="#/parla" ${mode === 'speak' ? 'aria-current="page"' : ''}>${icon('mic')}Parla</a>
+  <nav class="seg" aria-label="${t('Tipo di esercizio')}">
+    <a href="#/ascolto" ${mode === 'listen' ? 'aria-current="page"' : ''}>${icon('headphones')}${t('Ascolta')}</a>
+    <a href="#/parla" ${mode === 'speak' ? 'aria-current="page"' : ''}>${icon('mic')}${t('Parla')}</a>
   </nav>`;
 
 export async function render(el) {
@@ -21,9 +22,9 @@ export async function render(el) {
 
   if (all.length < 4) {
     el.innerHTML = `
-      <div class="page-head"><h1>Ascolto</h1>${modeSwitch('listen')}</div>
-      <div class="empty"><p>Qui ti alleni ad ascoltare le parole già imparate. Completa almeno una lezione per iniziare.</p>
-      <a class="btn" href="#/">Vai al percorso</a></div>`;
+      <div class="page-head"><h1>${t('Ascolto')}</h1>${modeSwitch('listen')}</div>
+      <div class="empty"><p>${t('Qui ti alleni ad ascoltare le parole già imparate. Completa almeno una lezione per iniziare.')}</p>
+      <a class="btn" href="#/">${t('Vai al percorso')}</a></div>`;
     return;
   }
 
@@ -32,22 +33,22 @@ export async function render(el) {
 
   const draw = () => {
     if (r >= rounds.length) {
-      el.innerHTML = `<div class="page-head"><h1>Ascolto</h1>${modeSwitch('listen')}</div>
-        <div class="empty"><p class="display" style="font-size:var(--text-xl);color:var(--ink)">${score} su ${rounds.length}</p>
-        <button class="btn" type="button" data-again>Ancora</button></div>`;
+      el.innerHTML = `<div class="page-head"><h1>${t('Ascolto')}</h1>${modeSwitch('listen')}</div>
+        <div class="empty"><p class="display" style="font-size:var(--text-xl);color:var(--ink)">${t('{n} su {total}', { n: score, total: rounds.length })}</p>
+        <button class="btn" type="button" data-again>${t('Ancora')}</button></div>`;
       el.querySelector('[data-again]').addEventListener('click', () => render(el));
       return;
     }
     const { unitId, item } = rounds[r];
     const options = shuffle([item, ...distractors(all.map((x) => x.item), item, 3)]);
     el.innerHTML = `
-      <div class="page-head"><h1>Ascolto</h1>${modeSwitch('listen')}<p>${r + 1} di ${rounds.length} · ascolta senza leggere</p></div>
+      <div class="page-head"><h1>${t('Ascolto')}</h1>${modeSwitch('listen')}<p>${t('{n} di {total} · ascolta senza leggere', { n: r + 1, total: rounds.length })}</p></div>
       <div class="page-body narrow">
         <div class="card">
-          <button class="btn" type="button" data-play style="min-height:64px;padding:0 28px">${icon('speaker')}Ascolta</button>
+          <button class="btn" type="button" data-play style="min-height:64px;padding:0 28px">${icon('speaker')}${t('Ascolta')}</button>
           <div class="reveal" hidden>${arHtml(item.ar, 'big')}${trHtml(item.tr)}</div>
         </div>
-        <div class="options" role="radiogroup" aria-label="Che cosa hai sentito?">
+        <div class="options" role="radiogroup" aria-label="${t('Che cosa hai sentito?')}">
           ${options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o.id)}">${esc(o.it)}</button>`).join('')}
         </div>
       </div>`;
