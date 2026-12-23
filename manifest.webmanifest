@@ -1,8 +1,7 @@
 {
-  "name": "Arabito: arabo siriano per italiani",
+  "name": "Arabito",
   "short_name": "Arabito",
-  "description": "Impara l'arabo siriano dall'italiano, dal livello A1 al C1.",
-  "lang": "it",
+  "description": "Impara l'arabo siriano dall'italiano. Leer Syrisch Arabisch vanuit het Nederlands.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,111 +1,131 @@
 {
   "id": "a1-u05",
   "title": "Al caffè",
+  "title_nl": "In het café",
   "status": "draft: to be checked by a native speaker",
   "intro": "Per chiedere qualcosa basta baddi (voglio) + la cosa. Per essere gentili si aggiunge 3mol ma3ruf a un uomo, 3meli ma3ruf a una donna.",
+  "intro_nl": "Om iets te vragen zeg je gewoon baddi (ik wil) + wat je wilt. Beleefd wordt het met 3mol ma3ruf tegen een man, 3meli ma3ruf tegen een vrouw.",
   "items": [
     {
       "id": "ahwe",
       "ar": "قَهْوِة",
       "tr": "2ahwe",
-      "it": "caffè"
+      "it": "caffè",
+      "nl": "koffie"
     },
     {
       "id": "shay",
       "ar": "شاي",
       "tr": "shay",
-      "it": "tè"
+      "it": "tè",
+      "nl": "thee"
     },
     {
       "id": "mayy",
       "ar": "مَيّ",
       "tr": "mayy",
-      "it": "acqua"
+      "it": "acqua",
+      "nl": "water"
     },
     {
       "id": "halib",
       "ar": "حَلِيب",
       "tr": "7alib",
-      "it": "latte"
+      "it": "latte",
+      "nl": "melk"
     },
     {
       "id": "asir",
       "ar": "عَصِير",
       "tr": "3asir",
-      "it": "succo"
+      "it": "succo",
+      "nl": "sap"
     },
     {
       "id": "sukkar",
       "ar": "سُكَّر",
       "tr": "sukkar",
-      "it": "zucchero"
+      "it": "zucchero",
+      "nl": "suiker"
     },
     {
       "id": "bala-sukkar",
       "ar": "بَلا سُكَّر",
       "tr": "bala sukkar",
-      "it": "senza zucchero"
+      "it": "senza zucchero",
+      "nl": "zonder suiker"
     },
     {
       "id": "khebez",
       "ar": "خِبِز",
       "tr": "khebez",
-      "it": "pane"
+      "it": "pane",
+      "nl": "brood"
     },
     {
       "id": "ftur",
       "ar": "فْطُور",
       "tr": "ftur",
-      "it": "colazione"
+      "it": "colazione",
+      "nl": "ontbijt"
     },
     {
       "id": "baddi",
       "ar": "بَدِّي",
       "tr": "baddi",
       "it": "voglio",
-      "note": "baddi è la forma più usata per dire «voglio» o «vorrei». Non cambia tra maschile e femminile."
+      "nl": "ik wil",
+      "note": "baddi è la forma più usata per dire «voglio» o «vorrei». Non cambia tra maschile e femminile.",
+      "note_nl": "baddi is de gewoonste manier om «ik wil» of «ik wil graag» te zeggen. Het is hetzelfde voor mannen en vrouwen."
     },
     {
       "id": "baddak",
       "ar": "بَدَّك؟",
       "tr": "baddak?",
-      "it": "vuoi? (a un uomo)"
+      "it": "vuoi? (a un uomo)",
+      "nl": "wil je? (tegen een man)"
     },
     {
       "id": "baddik",
       "ar": "بَدِّك؟",
       "tr": "baddik?",
-      "it": "vuoi? (a una donna)"
+      "it": "vuoi? (a una donna)",
+      "nl": "wil je? (tegen een vrouw)"
     },
     {
       "id": "mol-maruf",
       "ar": "عْمُول مَعْرُوف",
       "tr": "3mol ma3ruf",
-      "it": "per favore (a un uomo)"
+      "it": "per favore (a un uomo)",
+      "nl": "alsjeblieft (vragend, tegen een man)"
     },
     {
       "id": "meli-maruf",
       "ar": "عْمِلِي مَعْرُوف",
       "tr": "3meli ma3ruf",
-      "it": "per favore (a una donna)"
+      "it": "per favore (a una donna)",
+      "nl": "alsjeblieft (vragend, tegen een vrouw)"
     },
     {
       "id": "tfaddal",
       "ar": "تْفَضَّل",
       "tr": "tfaddal",
-      "it": "prego, ecco a te (a un uomo)"
+      "it": "prego, ecco a te (a un uomo)",
+      "nl": "ga je gang, hier is het (tegen een man)"
     },
     {
       "id": "hsab",
       "ar": "الْحْساب",
       "tr": "el 7sab",
-      "it": "il conto"
+      "it": "il conto",
+      "nl": "de rekening"
     },
     {
       "id": "sahten",
       "ar": "صَحْتِين",
       "tr": "sa7ten",
-      "it": "buon appetito, alla salute"
+      "it": "buon appetito, alla salute",
+      "nl": "eet smakelijk"
     }
   ],
   "sentences": [
@@ -118,7 +138,8 @@
         "سُكَّر"
       ],
       "tr": "baddi 2ahwe bala sukkar",
-      "it": "Vorrei un caffè senza zucchero"
+      "it": "Vorrei un caffè senza zucchero",
+      "nl": "Ik wil graag een koffie zonder suiker"
     },
     {
       "id": "s2",
@@ -128,7 +149,8 @@
         "مَعْرُوف"
       ],
       "tr": "shay, 3mol ma3ruf",
-      "it": "Un tè, per favore (a un uomo)"
+      "it": "Un tè, per favore (a un uomo)",
+      "nl": "Een thee, alsjeblieft (tegen een man)"
     },
     {
       "id": "s3",
@@ -137,7 +159,8 @@
         "بَدِّك؟"
       ],
       "tr": "shu baddik?",
-      "it": "Cosa vuoi? (a una donna)"
+      "it": "Cosa vuoi? (a una donna)",
+      "nl": "Wat wil je? (tegen een vrouw)"
     },
     {
       "id": "s4",
@@ -147,12 +170,14 @@
         "مَعْرُوف"
       ],
       "tr": "el 7sab, 3mol ma3ruf",
-      "it": "Il conto, per favore (a un uomo)"
+      "it": "Il conto, per favore (a un uomo)",
+      "nl": "De rekening, alsjeblieft (tegen een man)"
     }
   ],
   "lessons": [
     {
       "title": "Da bere",
+      "title_nl": "Iets drinken",
       "items": [
         "ahwe",
         "shay",
@@ -163,6 +188,7 @@
     },
     {
       "title": "Vorrei…",
+      "title_nl": "Ik wil graag…",
       "items": [
         "baddi",
         "sukkar",
@@ -177,6 +203,7 @@
     },
     {
       "title": "Per favore",
+      "title_nl": "Alsjeblieft",
       "items": [
         "mol-maruf",
         "meli-maruf",
@@ -188,6 +215,7 @@
     },
     {
       "title": "Colazione e conto",
+      "title_nl": "Ontbijt en rekening",
       "items": [
         "khebez",
         "ftur",
@@ -200,6 +228,7 @@
     },
     {
       "title": "Le lettere ق ه ش",
+      "title_nl": "De letters ق ه ش",
       "items": [],
       "letters": [
         "ق",
@@ -213,14 +242,17 @@
       "ch": "ق",
       "name": "qaf",
       "sound": "2: a Damasco quasi sempre un colpo di glottide",
+      "sound_nl": "2: in Damascus bijna altijd een korte stop in de keel",
       "example": "ahwe",
       "joins": true,
-      "note": "Nell'arabo standard è una q profonda; a Damasco diventa 2: قهوة = 2ahwe."
+      "note": "Nell'arabo standard è una q profonda; a Damasco diventa 2: قهوة = 2ahwe.",
+      "note_nl": "In het standaard-Arabisch is het een diepe q; in Damascus wordt het 2: قهوة = 2ahwe."
     },
     {
       "ch": "ه",
       "name": "ha",
       "sound": "h leggera, aspirata",
+      "sound_nl": "gewone h",
       "example": "ahwe",
       "joins": true
     },
@@ -228,6 +260,7 @@
       "ch": "ش",
       "name": "shin",
       "sound": "sh: come «sc» in «scena»",
+      "sound_nl": "sh: zoals sj in «sjaal»",
       "example": "shay",
       "joins": true
     }

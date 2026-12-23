@@ -1,116 +1,136 @@
 {
   "id": "a1-u09",
   "title": "A casa",
+  "title_nl": "Thuis",
   "status": "draft: to be checked by a native speaker",
   "intro": "Per dire «ho» si usa 3andi (letteralmente «presso di me»). «Hai» è 3andak a un uomo e 3andik a una donna; «non ho» è ma 3andi.",
+  "intro_nl": "Voor «ik heb» zeg je 3andi (letterlijk «bij mij»). «Jij hebt» is 3andak tegen een man en 3andik tegen een vrouw; «ik heb niet» is ma 3andi.",
   "items": [
     {
       "id": "bet",
       "ar": "بِيت",
       "tr": "bet",
-      "it": "casa"
+      "it": "casa",
+      "nl": "huis"
     },
     {
       "id": "oda",
       "ar": "أُوضَة",
       "tr": "oda",
-      "it": "stanza"
+      "it": "stanza",
+      "nl": "kamer"
     },
     {
       "id": "matbakh",
       "ar": "مَطْبَخ",
       "tr": "matbakh",
-      "it": "cucina"
+      "it": "cucina",
+      "nl": "keuken"
     },
     {
       "id": "7ammam",
       "ar": "حَمّام",
       "tr": "7ammam",
-      "it": "bagno"
+      "it": "bagno",
+      "nl": "badkamer"
     },
     {
       "id": "bab",
       "ar": "باب",
       "tr": "bab",
-      "it": "porta"
+      "it": "porta",
+      "nl": "deur"
     },
     {
       "id": "shubbak",
       "ar": "شُبّاك",
       "tr": "shubbak",
-      "it": "finestra"
+      "it": "finestra",
+      "nl": "raam"
     },
     {
       "id": "tawle",
       "ar": "طاوْلِة",
       "tr": "tawle",
-      "it": "tavolo"
+      "it": "tavolo",
+      "nl": "tafel"
     },
     {
       "id": "kirsi",
       "ar": "كُرْسِي",
       "tr": "kirsi",
-      "it": "sedia"
+      "it": "sedia",
+      "nl": "stoel"
     },
     {
       "id": "takht",
       "ar": "تَخْت",
       "tr": "takht",
-      "it": "letto"
+      "it": "letto",
+      "nl": "bed"
     },
     {
       "id": "barrad",
       "ar": "بَرّاد",
       "tr": "barrad",
-      "it": "frigorifero"
+      "it": "frigorifero",
+      "nl": "koelkast"
     },
     {
       "id": "mufta7",
       "ar": "مِفْتاح",
       "tr": "mufta7",
-      "it": "chiave"
+      "it": "chiave",
+      "nl": "sleutel"
     },
     {
       "id": "sayyara",
       "ar": "سَيّارَة",
       "tr": "sayyara",
-      "it": "macchina"
+      "it": "macchina",
+      "nl": "auto"
     },
     {
       "id": "3andi",
       "ar": "عِنْدِي",
       "tr": "3andi",
-      "it": "ho"
+      "it": "ho",
+      "nl": "ik heb"
     },
     {
       "id": "3andak",
       "ar": "عِنْدَك",
       "tr": "3andak",
-      "it": "hai (a un uomo)"
+      "it": "hai (a un uomo)",
+      "nl": "jij hebt (tegen een man)"
     },
     {
       "id": "3andik",
       "ar": "عِنْدِك",
       "tr": "3andik",
-      "it": "hai (a una donna)"
+      "it": "hai (a una donna)",
+      "nl": "jij hebt (tegen een vrouw)"
     },
     {
       "id": "ma-3andi",
       "ar": "ما عِنْدِي",
       "tr": "ma 3andi",
-      "it": "non ho"
+      "it": "non ho",
+      "nl": "ik heb geen, ik heb niet"
     },
     {
       "id": "zghir",
       "ar": "زْغِير",
       "tr": "zghir",
-      "it": "piccolo"
+      "it": "piccolo",
+      "nl": "klein"
     },
     {
       "id": "kbir",
       "ar": "كْبِير",
       "tr": "kbir",
-      "it": "grande"
+      "it": "grande",
+      "nl": "groot"
     }
   ],
   "sentences": [
@@ -122,7 +142,8 @@
         "زْغِير"
       ],
       "tr": "3andi bet zghir",
-      "it": "Ho una casa piccola"
+      "it": "Ho una casa piccola",
+      "nl": "Ik heb een klein huis"
     },
     {
       "id": "s2",
@@ -131,7 +152,8 @@
         "الْمِفْتاح؟"
       ],
       "tr": "wen el mufta7?",
-      "it": "Dov'è la chiave?"
+      "it": "Dov'è la chiave?",
+      "nl": "Waar is de sleutel?"
     },
     {
       "id": "s3",
@@ -140,7 +162,8 @@
         "بِالْمَطْبَخ"
       ],
       "tr": "el barrad bel matbakh",
-      "it": "Il frigorifero è in cucina"
+      "it": "Il frigorifero è in cucina",
+      "nl": "De koelkast staat in de keuken"
     },
     {
       "id": "s4",
@@ -150,12 +173,14 @@
         "سَيّارَة"
       ],
       "tr": "ma 3andi sayyara",
-      "it": "Non ho la macchina"
+      "it": "Non ho la macchina",
+      "nl": "Ik heb geen auto"
     }
   ],
   "lessons": [
     {
       "title": "La casa",
+      "title_nl": "Het huis",
       "items": [
         "bet",
         "oda",
@@ -170,6 +195,7 @@
     },
     {
       "title": "Porte e finestre",
+      "title_nl": "Deuren en ramen",
       "items": [
         "bab",
         "shubbak",
@@ -181,6 +207,7 @@
     },
     {
       "title": "I mobili",
+      "title_nl": "De meubels",
       "items": [
         "tawle",
         "kirsi",
@@ -193,6 +220,7 @@
     },
     {
       "title": "Ho, non ho",
+      "title_nl": "Ik heb, ik heb niet",
       "items": [
         "3andi",
         "3andak",
@@ -206,6 +234,7 @@
     },
     {
       "title": "Le lettere ط ز ذ ث",
+      "title_nl": "De letters ط ز ذ ث",
       "items": [],
       "letters": [
         "ط",
@@ -219,7 +248,9 @@
     {
       "ch": "ط",
       "name": "ta enfatica",
+      "name_nl": "emfatische ta",
       "sound": "t enfatica, più profonda",
+      "sound_nl": "t (emfatisch), voller en dieper",
       "example": "tawle",
       "joins": true
     },
@@ -227,6 +258,7 @@
       "ch": "ز",
       "name": "zay",
       "sound": "z: come la s di «rosa»",
+      "sound_nl": "z: zoals in «zon»",
       "example": "zghir",
       "joins": false
     },
@@ -234,6 +266,7 @@
       "ch": "ذ",
       "name": "dhal",
       "sound": "a Damasco di solito z o d",
+      "sound_nl": "in Damascus meestal z of d",
       "example": "",
       "joins": false
     },
@@ -241,6 +274,7 @@
       "ch": "ث",
       "name": "tha",
       "sound": "a Damasco di solito t o s",
+      "sound_nl": "in Damascus meestal t of s",
       "example": "",
       "joins": true
     }

@@ -1,81 +1,96 @@
 {
   "id": "a1-u02",
   "title": "Presentarsi",
+  "title_nl": "Jezelf voorstellen",
   "status": "draft: to be checked by a native speaker",
   "intro": "Come dire il tuo nome, chiedere quello degli altri e dire da dove vieni. Anche qui la forma cambia tra maschile e femminile.",
+  "intro_nl": "Zeggen hoe je heet, vragen hoe de ander heet en vertellen waar je vandaan komt. Ook hier verschilt de vorm voor mannen en vrouwen.",
   "items": [
     {
       "id": "ana",
       "ar": "أَنا",
       "tr": "ana",
-      "it": "io"
+      "it": "io",
+      "nl": "ik"
     },
     {
       "id": "inta",
       "ar": "إِنْتَ",
       "tr": "inta",
-      "it": "tu (a un uomo)"
+      "it": "tu (a un uomo)",
+      "nl": "jij (tegen een man)"
     },
     {
       "id": "inti",
       "ar": "إِنْتِ",
       "tr": "inti",
-      "it": "tu (a una donna)"
+      "it": "tu (a una donna)",
+      "nl": "jij (tegen een vrouw)"
     },
     {
       "id": "shu-ismak",
       "ar": "شُو اِسْمَك؟",
       "tr": "shu ismak?",
-      "it": "Come ti chiami? (a un uomo)"
+      "it": "Come ti chiami? (a un uomo)",
+      "nl": "Hoe heet je? (tegen een man)"
     },
     {
       "id": "shu-ismik",
       "ar": "شُو اِسْمِك؟",
       "tr": "shu ismik?",
-      "it": "Come ti chiami? (a una donna)"
+      "it": "Come ti chiami? (a una donna)",
+      "nl": "Hoe heet je? (tegen een vrouw)"
     },
     {
       "id": "ismi",
       "ar": "اِسْمِي",
       "tr": "ismi",
       "it": "Mi chiamo…",
-      "note": "Letteralmente «il mio nome». In dialetto non serve il verbo «essere»: ismi Tatiana = mi chiamo Tatiana."
+      "nl": "Ik heet…",
+      "note": "Letteralmente «il mio nome». In dialetto non serve il verbo «essere»: ismi Tatiana = mi chiamo Tatiana.",
+      "note_nl": "Letterlijk «mijn naam». In het dialect heb je het werkwoord «zijn» niet nodig: ismi Tatiana = ik heet Tatiana."
     },
     {
       "id": "min-wen",
       "ar": "مِن وِين إِنْتَ؟",
       "tr": "min wen inta?",
-      "it": "Di dove sei? (a un uomo)"
+      "it": "Di dove sei? (a un uomo)",
+      "nl": "Waar kom je vandaan? (tegen een man)"
     },
     {
       "id": "min-italya",
       "ar": "أَنا مِن إِيطالْيا",
       "tr": "ana min italya",
-      "it": "Sono italiano / italiana"
+      "it": "Sono italiano / italiana",
+      "nl": "Ik kom uit Italië"
     },
     {
       "id": "tsharrafna",
       "ar": "تْشَرَّفْنا",
       "tr": "tsharrafna",
-      "it": "Piacere (di conoscerti)"
+      "it": "Piacere (di conoscerti)",
+      "nl": "Aangenaam (kennis te maken)"
     },
     {
       "id": "ahla-w-sahla",
       "ar": "أَهْلا وْسَهْلا",
       "tr": "ahla w sahla",
-      "it": "Benvenuto / benvenuta"
+      "it": "Benvenuto / benvenuta",
+      "nl": "Welkom"
     },
     {
       "id": "e",
       "ar": "إِي",
       "tr": "eh",
-      "it": "sì"
+      "it": "sì",
+      "nl": "ja"
     },
     {
       "id": "la",
       "ar": "لا",
       "tr": "la",
-      "it": "no"
+      "it": "no",
+      "nl": "nee"
     }
   ],
   "sentences": [
@@ -87,7 +102,8 @@
         "وْإِنْتِ؟"
       ],
       "tr": "ismi Tatiana, w inti?",
-      "it": "Mi chiamo Tatiana, e tu? (a una donna)"
+      "it": "Mi chiamo Tatiana, e tu? (a una donna)",
+      "nl": "Ik heet Tatiana, en jij? (tegen een vrouw)"
     },
     {
       "id": "s2",
@@ -97,7 +113,8 @@
         "إِيطالْيا"
       ],
       "tr": "ana min italya",
-      "it": "Sono dall'Italia"
+      "it": "Sono dall'Italia",
+      "nl": "Ik kom uit Italië"
     },
     {
       "id": "s3",
@@ -107,12 +124,14 @@
         "تْشَرَّفْنا"
       ],
       "tr": "ahla w sahla, tsharrafna",
-      "it": "Benvenuto, piacere"
+      "it": "Benvenuto, piacere",
+      "nl": "Welkom, aangenaam"
     }
   ],
   "lessons": [
     {
       "title": "Io e tu",
+      "title_nl": "Ik en jij",
       "items": [
         "ana",
         "inta",
@@ -123,6 +142,7 @@
     },
     {
       "title": "Come ti chiami?",
+      "title_nl": "Hoe heet je?",
       "items": [
         "shu-ismak",
         "shu-ismik",
@@ -134,6 +154,7 @@
     },
     {
       "title": "Di dove sei?",
+      "title_nl": "Waar kom je vandaan?",
       "items": [
         "min-wen",
         "min-italya"
@@ -144,6 +165,7 @@
     },
     {
       "title": "Piacere!",
+      "title_nl": "Aangenaam!",
       "items": [
         "tsharrafna",
         "ahla-w-sahla"
@@ -154,6 +176,7 @@
     },
     {
       "title": "Le lettere ا ن س",
+      "title_nl": "De letters ا ن س",
       "items": [],
       "letters": [
         "ا",
@@ -167,6 +190,7 @@
       "ch": "ا",
       "name": "alif",
       "sound": "a lunga",
+      "sound_nl": "lange a",
       "example": "ana",
       "joins": false
     },

@@ -1,111 +1,131 @@
 {
   "id": "a1-u04",
   "title": "La famiglia",
+  "title_nl": "Familie",
   "status": "draft: to be checked by a native speaker",
   "intro": "Per dire «mio» si aggiunge -i alla fine della parola: akh (fratello) → akhi (mio fratello). Per «tuo» si aggiunge -ak a un uomo e -ik a una donna.",
+  "intro_nl": "Voor «mijn» zet je -i achter het woord: akh (broer) → akhi (mijn broer). Voor «jouw» zet je er -ak achter bij een man en -ik bij een vrouw.",
   "items": [
     {
       "id": "ele",
       "ar": "عِيلِة",
       "tr": "3ele",
-      "it": "famiglia"
+      "it": "famiglia",
+      "nl": "familie"
     },
     {
       "id": "immi",
       "ar": "إِمِّي",
       "tr": "immi",
-      "it": "mia madre"
+      "it": "mia madre",
+      "nl": "mijn moeder"
     },
     {
       "id": "bayyi",
       "ar": "بَيِّي",
       "tr": "bayyi",
-      "it": "mio padre"
+      "it": "mio padre",
+      "nl": "mijn vader"
     },
     {
       "id": "akhi",
       "ar": "أَخِي",
       "tr": "akhi",
-      "it": "mio fratello"
+      "it": "mio fratello",
+      "nl": "mijn broer"
     },
     {
       "id": "ukhti",
       "ar": "أُخْتِي",
       "tr": "ukhti",
-      "it": "mia sorella"
+      "it": "mia sorella",
+      "nl": "mijn zus"
     },
     {
       "id": "ibni",
       "ar": "اِبْنِي",
       "tr": "ibni",
-      "it": "mio figlio"
+      "it": "mio figlio",
+      "nl": "mijn zoon"
     },
     {
       "id": "binti",
       "ar": "بِنْتِي",
       "tr": "binti",
-      "it": "mia figlia"
+      "it": "mia figlia",
+      "nl": "mijn dochter"
     },
     {
       "id": "jozi",
       "ar": "جُوزِي",
       "tr": "jozi",
-      "it": "mio marito"
+      "it": "mio marito",
+      "nl": "mijn man"
     },
     {
       "id": "marti",
       "ar": "مَرْتِي",
       "tr": "marti",
-      "it": "mia moglie"
+      "it": "mia moglie",
+      "nl": "mijn vrouw"
     },
     {
       "id": "sitti",
       "ar": "سِتِّي",
       "tr": "sitti",
-      "it": "mia nonna"
+      "it": "mia nonna",
+      "nl": "mijn oma"
     },
     {
       "id": "jiddi",
       "ar": "جِدِّي",
       "tr": "jiddi",
-      "it": "mio nonno"
+      "it": "mio nonno",
+      "nl": "mijn opa"
     },
     {
       "id": "rfii",
       "ar": "رْفِيقِي",
       "tr": "rfi2i",
-      "it": "il mio amico"
+      "it": "il mio amico",
+      "nl": "mijn vriend"
     },
     {
       "id": "rfiiti",
       "ar": "رْفِيقْتِي",
       "tr": "rfi2ti",
-      "it": "la mia amica"
+      "it": "la mia amica",
+      "nl": "mijn vriendin"
     },
     {
       "id": "immak",
       "ar": "إِمَّك",
       "tr": "immak",
-      "it": "tua madre (parlando a un uomo)"
+      "it": "tua madre (parlando a un uomo)",
+      "nl": "jouw moeder (tegen een man)"
     },
     {
       "id": "immik",
       "ar": "إِمِّك",
       "tr": "immik",
-      "it": "tua madre (parlando a una donna)"
+      "it": "tua madre (parlando a una donna)",
+      "nl": "jouw moeder (tegen een vrouw)"
     },
     {
       "id": "hada",
       "ar": "هاد",
       "tr": "hada",
       "it": "questo (maschile)",
-      "note": "In dialetto non serve il verbo «essere»: hada akhi = questo (è) mio fratello."
+      "nl": "dit, deze (mannelijk)",
+      "note": "In dialetto non serve il verbo «essere»: hada akhi = questo (è) mio fratello.",
+      "note_nl": "In het dialect heb je het werkwoord «zijn» niet nodig: hada akhi = dit (is) mijn broer."
     },
     {
       "id": "hay",
       "ar": "هاي",
       "tr": "hay",
-      "it": "questa (femminile)"
+      "it": "questa (femminile)",
+      "nl": "dit, deze (vrouwelijk)"
     }
   ],
   "sentences": [
@@ -116,7 +136,8 @@
         "أَخِي"
       ],
       "tr": "hada akhi",
-      "it": "Questo è mio fratello"
+      "it": "Questo è mio fratello",
+      "nl": "Dit is mijn broer"
     },
     {
       "id": "s2",
@@ -125,7 +146,8 @@
         "إِمِّي"
       ],
       "tr": "hay immi",
-      "it": "Questa è mia madre"
+      "it": "Questa è mia madre",
+      "nl": "Dit is mijn moeder"
     },
     {
       "id": "s3",
@@ -135,7 +157,8 @@
         "أُخْتَك؟"
       ],
       "tr": "shu ism ukhtak?",
-      "it": "Come si chiama tua sorella? (a un uomo)"
+      "it": "Come si chiama tua sorella? (a un uomo)",
+      "nl": "Hoe heet je zus? (tegen een man)"
     },
     {
       "id": "s4",
@@ -146,12 +169,14 @@
         "اِبْنِي"
       ],
       "tr": "hay marti w hada ibni",
-      "it": "Questa è mia moglie e questo è mio figlio"
+      "it": "Questa è mia moglie e questo è mio figlio",
+      "nl": "Dit is mijn vrouw en dit is mijn zoon"
     }
   ],
   "lessons": [
     {
       "title": "Mamma e papà",
+      "title_nl": "Mama en papa",
       "items": [
         "ele",
         "immi",
@@ -165,6 +190,7 @@
     },
     {
       "title": "Fratelli e sorelle",
+      "title_nl": "Broers en zussen",
       "items": [
         "akhi",
         "ukhti",
@@ -177,6 +203,7 @@
     },
     {
       "title": "Figli e nonni",
+      "title_nl": "Kinderen en grootouders",
       "items": [
         "ibni",
         "binti",
@@ -191,6 +218,7 @@
     },
     {
       "title": "Mio e tuo",
+      "title_nl": "Mijn en jouw",
       "items": [
         "immi",
         "immak",
@@ -203,6 +231,7 @@
     },
     {
       "title": "Le lettere ب خ ج",
+      "title_nl": "De letters ب خ ج",
       "items": [],
       "letters": [
         "ب",
@@ -223,6 +252,7 @@
       "ch": "خ",
       "name": "kha",
       "sound": "kh: come la j spagnola",
+      "sound_nl": "kh: de harde ch van «lachen»",
       "example": "akhi",
       "joins": true
     },
@@ -230,6 +260,7 @@
       "ch": "ج",
       "name": "jim",
       "sound": "j: come la g di «garage»",
+      "sound_nl": "j: zoals de g in «garage»",
       "example": "jozi",
       "joins": true
     }

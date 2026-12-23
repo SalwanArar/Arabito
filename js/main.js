@@ -9,8 +9,20 @@ import * as calibrate from './views/calibrate.js';
 import * as store from './store.js';
 import { setShowVowels } from './util.js';
 
-setShowVowels(store.settings().showVowels);
 import * as alphabet from './views/alphabet.js';
+import { t, lang, langSwitch, wireLangSwitch } from './i18n.js';
+
+setShowVowels(store.settings().showVowels);
+
+// index.html is written in Italian; translate what it already shows.
+if (lang !== 'it') {
+  document.documentElement.lang = lang;
+  document.title = t(document.title);
+  const desc = document.querySelector('meta[name="description"]');
+  desc.content = t(desc.content);
+  document.querySelectorAll('[data-t]').forEach((n) => { n.innerHTML = t(n.innerHTML); });
+  document.querySelectorAll('[data-t-label]').forEach((n) => n.setAttribute('aria-label', t(n.getAttribute('aria-label'))));
+}
 
 const view = document.getElementById('main');
 const tabbar = document.querySelector('.tabbar');
@@ -33,6 +45,10 @@ const routes = [
   [/^(#\/?)?$/, () => home.render(view), 'home'],
 ];
 
+const sideLang = document.querySelector('.side-lang');
+sideLang.innerHTML = langSwitch(true);
+wireLangSwitch(sideLang);
+
 let rendering = 0;
 async function route() {
   const hash = location.hash;
@@ -48,7 +64,7 @@ async function route() {
     await run(hash.match(re) || []);
   } catch (e) {
     console.error(e);
-    if (id === rendering) view.innerHTML = '<div class="empty"><p>Qualcosa è andato storto nel caricamento. Controlla la connessione e riprova.</p><a class="btn" href="#/">Torna al percorso</a></div>';
+    if (id === rendering) view.innerHTML = `<div class="empty"><p>${t('Qualcosa è andato storto nel caricamento. Controlla la connessione e riprova.')}</p><a class="btn" href="#/">${t('Torna al percorso')}</a></div>`;
   }
   if (id === rendering) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }

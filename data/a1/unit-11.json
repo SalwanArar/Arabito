@@ -1,140 +1,164 @@
 {
   "id": "a1-u11",
   "title": "Com'è?",
+  "title_nl": "Hoe is het?",
   "status": "draft: to be checked by a native speaker",
   "intro": "Gli aggettivi vanno dopo il nome e prendono -e o -a al femminile: bet kbir (casa grande), sayyara kbire (macchina grande). I colori hanno una forma femminile tutta loro: a7mar → 7amra.",
+  "intro_nl": "Bijvoeglijke naamwoorden komen na het zelfstandig naamwoord en krijgen -e of -a bij vrouwelijke woorden: bet kbir (groot huis), sayyara kbire (grote auto). Kleuren hebben een eigen vrouwelijke vorm: a7mar → 7amra.",
   "items": [
     {
       "id": "huwwe",
       "ar": "هُوِّ",
       "tr": "huwwe",
-      "it": "lui"
+      "it": "lui",
+      "nl": "hij"
     },
     {
       "id": "hiyye",
       "ar": "هِيِّ",
       "tr": "hiyye",
-      "it": "lei"
+      "it": "lei",
+      "nl": "zij"
     },
     {
       "id": "kbire",
       "ar": "كْبِيرِة",
       "tr": "kbire",
-      "it": "grande (femminile)"
+      "it": "grande (femminile)",
+      "nl": "groot (vrouwelijk)"
     },
     {
       "id": "zghire",
       "ar": "زْغِيرِة",
       "tr": "zghire",
-      "it": "piccola"
+      "it": "piccola",
+      "nl": "klein (vrouwelijk)"
     },
     {
       "id": "7ilu",
       "ar": "حِلُو",
       "tr": "7ilu",
-      "it": "bello"
+      "it": "bello",
+      "nl": "mooi (mannelijk)"
     },
     {
       "id": "7ilwe",
       "ar": "حِلْوِة",
       "tr": "7ilwe",
-      "it": "bella"
+      "it": "bella",
+      "nl": "mooi (vrouwelijk)"
     },
     {
       "id": "tawil",
       "ar": "طَوِيل",
       "tr": "tawil",
-      "it": "alto, lungo"
+      "it": "alto, lungo",
+      "nl": "lang, hoog"
     },
     {
       "id": "2asir",
       "ar": "قَصِير",
       "tr": "2asir",
-      "it": "basso, corto"
+      "it": "basso, corto",
+      "nl": "kort, laag"
     },
     {
       "id": "jdid",
       "ar": "جْدِيد",
       "tr": "jdid",
-      "it": "nuovo"
+      "it": "nuovo",
+      "nl": "nieuw"
     },
     {
       "id": "2adim",
       "ar": "قَدِيم",
       "tr": "2adim",
-      "it": "vecchio (per le cose)"
+      "it": "vecchio (per le cose)",
+      "nl": "oud (voor dingen)"
     },
     {
       "id": "ta3ban",
       "ar": "تَعْبان",
       "tr": "ta3ban",
-      "it": "stanco"
+      "it": "stanco",
+      "nl": "moe"
     },
     {
       "id": "mabsut",
       "ar": "مَبْسُوط",
       "tr": "mabsut",
-      "it": "contento"
+      "it": "contento",
+      "nl": "blij"
     },
     {
       "id": "a7mar",
       "ar": "أَحْمَر",
       "tr": "a7mar",
-      "it": "rosso"
+      "it": "rosso",
+      "nl": "rood (mannelijk)"
     },
     {
       "id": "7amra",
       "ar": "حَمْرا",
       "tr": "7amra",
-      "it": "rossa"
+      "it": "rossa",
+      "nl": "rood (vrouwelijk)"
     },
     {
       "id": "azra2",
       "ar": "أَزْرَق",
       "tr": "azra2",
-      "it": "blu"
+      "it": "blu",
+      "nl": "blauw"
     },
     {
       "id": "akhdar",
       "ar": "أَخْضَر",
       "tr": "akhdar",
-      "it": "verde"
+      "it": "verde",
+      "nl": "groen"
     },
     {
       "id": "abyad",
       "ar": "أَبْيَض",
       "tr": "abyad",
-      "it": "bianco"
+      "it": "bianco",
+      "nl": "wit"
     },
     {
       "id": "aswad",
       "ar": "أَسْوَد",
       "tr": "aswad",
-      "it": "nero"
+      "it": "nero",
+      "nl": "zwart"
     },
     {
       "id": "asfar",
       "ar": "أَصْفَر",
       "tr": "asfar",
-      "it": "giallo"
+      "it": "giallo",
+      "nl": "geel"
     },
     {
       "id": "zahri",
       "ar": "زَهْرِي",
       "tr": "zahri",
-      "it": "rosa"
+      "it": "rosa",
+      "nl": "roze"
     },
     {
       "id": "lon",
       "ar": "لُون",
       "tr": "lon",
-      "it": "colore"
+      "it": "colore",
+      "nl": "kleur"
     },
     {
       "id": "la",
       "ar": "لا",
       "tr": "la",
-      "it": "no"
+      "it": "no",
+      "nl": "nee"
     }
   ],
   "sentences": [
@@ -145,7 +169,8 @@
         "كْبِير"
       ],
       "tr": "el bet kbir",
-      "it": "La casa è grande"
+      "it": "La casa è grande",
+      "nl": "Het huis is groot"
     },
     {
       "id": "s2",
@@ -155,7 +180,8 @@
         "كْتِير"
       ],
       "tr": "hiyye 7ilwe ktir",
-      "it": "Lei è molto bella"
+      "it": "Lei è molto bella",
+      "nl": "Zij is heel mooi"
     },
     {
       "id": "s3",
@@ -165,7 +191,8 @@
         "الْيُوم"
       ],
       "tr": "ana ta3ban el yom",
-      "it": "Oggi sono stanco"
+      "it": "Oggi sono stanco",
+      "nl": "Vandaag ben ik moe"
     },
     {
       "id": "s4",
@@ -174,12 +201,14 @@
         "حَمْرا"
       ],
       "tr": "es sayyara 7amra",
-      "it": "La macchina è rossa"
+      "it": "La macchina è rossa",
+      "nl": "De auto is rood"
     }
   ],
   "lessons": [
     {
       "title": "Lui e lei",
+      "title_nl": "Hij en zij",
       "items": [
         "huwwe",
         "hiyye",
@@ -195,6 +224,7 @@
     },
     {
       "title": "Alto o basso?",
+      "title_nl": "Lang of kort?",
       "items": [
         "tawil",
         "2asir",
@@ -204,6 +234,7 @@
     },
     {
       "title": "Come stai oggi?",
+      "title_nl": "Hoe voel je je vandaag?",
       "items": [
         "ta3ban",
         "mabsut"
@@ -214,6 +245,7 @@
     },
     {
       "title": "I colori",
+      "title_nl": "De kleuren",
       "items": [
         "lon",
         "a7mar",
@@ -231,6 +263,7 @@
     },
     {
       "title": "Le lettere ظ لا",
+      "title_nl": "De letters ظ لا",
       "items": [],
       "letters": [
         "ظ",
@@ -242,7 +275,9 @@
     {
       "ch": "ظ",
       "name": "za enfatica",
+      "name_nl": "emfatische za",
       "sound": "a Damasco di solito z enfatica o d",
+      "sound_nl": "in Damascus meestal emfatische z of d",
       "example": "",
       "joins": true
     },
@@ -250,6 +285,7 @@
       "ch": "لا",
       "name": "lam-alif",
       "sound": "la: quando ل è seguita da ا si scrivono così, insieme",
+      "sound_nl": "la: als ا op ل volgt, schrijf je ze zo, samen",
       "example": "la",
       "joins": false
     }

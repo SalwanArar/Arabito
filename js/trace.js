@@ -3,6 +3,8 @@
 // Stroke data comes from tools/strokes (Noto Naskh Arabic, thinned to centre
 // lines): data/alfabeto/strokes.json for letter forms ("ba.iso"), and
 // strokes-words.json for A1 words.
+import { t } from './i18n.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const cache = {};
 const load = (file) => {
@@ -17,7 +19,7 @@ export const wordGlyph = async (word) => (await load('strokes-words.json'))[word
 export const hasWord = async (word) => Boolean((await load('strokes-words.json'))[word]);
 
 export const FORM_KEYS = ['iso', 'ini', 'med', 'fin'];
-export const FORM_NAMES = { iso: 'isolata', ini: 'iniziale', med: 'centrale', fin: 'finale' };
+export const FORM_NAMES = { iso: t('isolata'), ini: t('iniziale'), med: t('centrale'), fin: t('finale') };
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -51,7 +53,7 @@ export function check(g, drawn, { word = false } = {}) {
   const tol = (0.07 + g.sw * 0.6) * Math.min(1, Math.max(0.55, size / 0.8));
   const step = 0.015;
   const ink = drawn.filter((s) => s.length > 0);
-  if (!ink.length) return { ok: false, why: 'empty', msg: 'Scrivi sulla pagina con il dito, la penna o il mouse.' };
+  if (!ink.length) return { ok: false, why: 'empty', msg: t('Scrivi sulla pagina con il dito, la penna o il mouse.') };
   const model = g.strokes.flatMap((s) => resample(s, step));
   const dots = g.dots.map(([x, y]) => [x, y]);
   const user = ink.flatMap((s) => (s.length > 1 ? resample(s, step) : s));
@@ -62,33 +64,33 @@ export function check(g, drawn, { word = false } = {}) {
   if (!word && g.strokes.length) {
     const first = ink.find((s) => !isDotStroke(s)) || ink[0];
     if (dots.length && isDotStroke(ink[0]) && ink.length > 1) {
-      return { ok: false, why: 'order', msg: 'Prima il corpo della lettera, poi i punti.' };
+      return { ok: false, why: 'order', msg: t('Prima il corpo della lettera, poi i punti.') };
     }
     const start = g.strokes[0][0];
     if (Math.hypot(first[0][0] - start[0], first[0][1] - start[1]) > tol * 2.2) {
-      return { ok: false, why: 'start', msg: 'Parti dal punto rosa: in arabo si scrive da destra.' };
+      return { ok: false, why: 'start', msg: t('Parti dal punto rosa: in arabo si scrive da destra.') };
     }
     // Direction: a quarter of the way along, the pen should be where the model's is.
     const m0 = g.strokes[0];
     if (length(m0) > 0.2 && length(first) > 0.1) {
       const at = (pts, f) => { const r = resample(pts, length(pts) / 40); return r[Math.round(f * (r.length - 1))]; };
       const off = [0.2, 0.35].filter((f) => { const a = at(first, f), b = at(m0, f); return Math.hypot(a[0] - b[0], a[1] - b[1]) > tol * 2.5; });
-      if (off.length === 2) return { ok: false, why: 'direction', msg: 'Segui la direzione della freccia, dal punto rosa.' };
+      if (off.length === 2) return { ok: false, why: 'direction', msg: t('Segui la direzione della freccia, dal punto rosa.') };
     }
   }
   const covered = model.filter((p) => near(p, user, tol * 1.1)).length / model.length;
   const inside = user.filter((p) => near(p, model, tol * 1.5) || near(p, dots, dotTol)).length / user.length;
   const missingDots = dots.filter((d) => !near(d, user, dotTol)).length;
   const extraDots = ink.filter(isDotStroke).filter((s) => !near(s[0], dots, dotTol) && !near(s[0], model, tol)).length;
-  if (covered < 0.75) return { ok: false, why: 'missing', msg: 'Manca un pezzo: segui tutta la traccia.', covered, inside };
-  if (inside < 0.75) return { ok: false, why: 'outside', msg: 'Sei uscito dalla forma: resta più vicino alla traccia.', covered, inside };
-  if (missingDots) return { ok: false, why: 'dots', msg: dots.length === 1 ? 'Manca il punto.' : 'Mancano dei punti.', covered, inside };
-  if (extraDots) return { ok: false, why: 'extra', msg: 'Ci sono punti in più.', covered, inside };
-  return { ok: true, msg: covered > 0.92 && inside > 0.92 ? 'Perfetto!' : 'Bene!', covered, inside };
+  if (covered < 0.75) return { ok: false, why: 'missing', msg: t('Manca un pezzo: segui tutta la traccia.'), covered, inside };
+  if (inside < 0.75) return { ok: false, why: 'outside', msg: t('Sei uscito dalla forma: resta più vicino alla traccia.'), covered, inside };
+  if (missingDots) return { ok: false, why: 'dots', msg: dots.length === 1 ? t('Manca il punto.') : t('Mancano dei punti.'), covered, inside };
+  if (extraDots) return { ok: false, why: 'extra', msg: t('Ci sono punti in più.'), covered, inside };
+  return { ok: true, msg: covered > 0.92 && inside > 0.92 ? t('Perfetto!') : t('Bene!'), covered, inside };
 }
 
 // mode: 'guide' (full trace), 'start' (only the starting dot), 'free' (blank)
-export function createPad(host, g, { mode = 'guide', label = 'Pagina per scrivere', word = false } = {}) {
+export function createPad(host, g, { mode = 'guide', label = t('Pagina per scrivere'), word = false } = {}) {
   const padX = 0.12, padY = 0.1;
   const x0 = -padX, y0 = g.top - padY, w = g.w + padX * 2, h = g.bottom - g.top + padY * 2;
   host.innerHTML = '';

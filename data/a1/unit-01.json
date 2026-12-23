@@ -1,93 +1,110 @@
 {
   "id": "a1-u01",
   "title": "Saluti",
+  "title_nl": "Begroeten",
   "status": "draft: to be checked by a native speaker",
   "intro": "In Siria ci si saluta spesso, e a ogni saluto corrisponde una risposta fissa. Molte forme cambiano se parli a un uomo o a una donna.",
+  "intro_nl": "In Syrië groet je elkaar vaak, en bij elke groet hoort een vast antwoord. Veel vormen veranderen als je tegen een man of een vrouw praat.",
   "items": [
     {
       "id": "marhaba",
       "ar": "مَرْحَبا",
       "tr": "mar7aba",
-      "it": "Ciao, salve"
+      "it": "Ciao, salve",
+      "nl": "Hallo, hoi"
     },
     {
       "id": "ahlan",
       "ar": "أَهْلا",
       "tr": "ahlan",
-      "it": "Ciao (benvenuto)"
+      "it": "Ciao (benvenuto)",
+      "nl": "Hallo (welkom)"
     },
     {
       "id": "ahlen",
       "ar": "أَهْلِين",
       "tr": "ahlen",
-      "it": "Ciao (risposta)"
+      "it": "Ciao (risposta)",
+      "nl": "Hallo (antwoord)"
     },
     {
       "id": "sabah-elkher",
       "ar": "صَباح الْخِير",
       "tr": "saba7 el kher",
-      "it": "Buongiorno"
+      "it": "Buongiorno",
+      "nl": "Goedemorgen"
     },
     {
       "id": "sabah-ennur",
       "ar": "صَباح النُّور",
       "tr": "saba7 en nur",
-      "it": "Buongiorno (risposta)"
+      "it": "Buongiorno (risposta)",
+      "nl": "Goedemorgen (antwoord)"
     },
     {
       "id": "masa-elkher",
       "ar": "مَسا الْخِير",
       "tr": "masa el kher",
-      "it": "Buonasera"
+      "it": "Buonasera",
+      "nl": "Goedenavond"
     },
     {
       "id": "kifak",
       "ar": "كِيفَك؟",
       "tr": "kifak?",
-      "it": "Come stai? (a un uomo)"
+      "it": "Come stai? (a un uomo)",
+      "nl": "Hoe gaat het? (tegen een man)"
     },
     {
       "id": "kifik",
       "ar": "كِيفِك؟",
       "tr": "kifik?",
       "it": "Come stai? (a una donna)",
-      "note": "A un uomo si dice kifak?, a una donna kifik?. È il modo più comune per dire «come stai» a Damasco."
+      "nl": "Hoe gaat het? (tegen een vrouw)",
+      "note": "A un uomo si dice kifak?, a una donna kifik?. È il modo più comune per dire «come stai» a Damasco.",
+      "note_nl": "Tegen een man zeg je kifak?, tegen een vrouw kifik?. Zo vraag je in Damascus meestal «hoe gaat het»."
     },
     {
       "id": "mnih",
       "ar": "مْنِيح",
       "tr": "mni7",
-      "it": "Bene (detto da un uomo)"
+      "it": "Bene (detto da un uomo)",
+      "nl": "Goed (gezegd door een man)"
     },
     {
       "id": "mniha",
       "ar": "مْنِيحَة",
       "tr": "mni7a",
-      "it": "Bene (detto da una donna)"
+      "it": "Bene (detto da una donna)",
+      "nl": "Goed (gezegd door een vrouw)"
     },
     {
       "id": "hamdilla",
       "ar": "الْحَمْدِ لِلّه",
       "tr": "el7amdella",
-      "it": "Grazie a Dio (cioè: bene)"
+      "it": "Grazie a Dio (cioè: bene)",
+      "nl": "God zij dank (dus: goed)"
     },
     {
       "id": "shukran",
       "ar": "شُكْراً",
       "tr": "shukran",
-      "it": "Grazie"
+      "it": "Grazie",
+      "nl": "Bedankt"
     },
     {
       "id": "yislamu",
       "ar": "يِسْلَمُو",
       "tr": "yislamu",
-      "it": "Grazie (molto usato in Siria)"
+      "it": "Grazie (molto usato in Siria)",
+      "nl": "Dank je (veel gebruikt in Syrië)"
     },
     {
       "id": "maa-salame",
       "ar": "مَع السَّلامِة",
       "tr": "ma3 es salame",
-      "it": "Arrivederci"
+      "it": "Arrivederci",
+      "nl": "Tot ziens"
     }
   ],
   "sentences": [
@@ -99,7 +116,8 @@
         "كِيفَك؟"
       ],
       "tr": "saba7 el kher, kifak?",
-      "it": "Buongiorno, come stai? (a un uomo)"
+      "it": "Buongiorno, come stai? (a un uomo)",
+      "nl": "Goedemorgen, hoe gaat het? (tegen een man)"
     },
     {
       "id": "s2",
@@ -109,7 +127,8 @@
         "لِلّه"
       ],
       "tr": "mni7, el7amdella",
-      "it": "Bene, grazie a Dio"
+      "it": "Bene, grazie a Dio",
+      "nl": "Goed, God zij dank"
     },
     {
       "id": "s3",
@@ -119,12 +138,14 @@
         "كِيفِك؟"
       ],
       "tr": "masa el kher, kifik?",
-      "it": "Buonasera, come stai? (a una donna)"
+      "it": "Buonasera, come stai? (a una donna)",
+      "nl": "Goedenavond, hoe gaat het? (tegen een vrouw)"
     }
   ],
   "lessons": [
     {
       "title": "Ciao!",
+      "title_nl": "Hallo!",
       "items": [
         "marhaba",
         "ahlan",
@@ -134,6 +155,7 @@
     },
     {
       "title": "Mattina e sera",
+      "title_nl": "Ochtend en avond",
       "items": [
         "sabah-elkher",
         "sabah-ennur",
@@ -145,6 +167,7 @@
     },
     {
       "title": "Come stai?",
+      "title_nl": "Hoe gaat het?",
       "items": [
         "kifak",
         "kifik",
@@ -159,6 +182,7 @@
     },
     {
       "title": "Grazie",
+      "title_nl": "Bedankt",
       "items": [
         "shukran",
         "yislamu",
@@ -168,6 +192,7 @@
     },
     {
       "title": "Le lettere م ر ح",
+      "title_nl": "De letters م ر ح",
       "items": [],
       "letters": [
         "م",
@@ -188,6 +213,7 @@
       "ch": "ر",
       "name": "ra",
       "sound": "r (arrotata, come in italiano)",
+      "sound_nl": "r (rollend, met de tongpunt)",
       "example": "marhaba",
       "joins": false
     },
@@ -195,6 +221,7 @@
       "ch": "ح",
       "name": "7a",
       "sound": "7: una h forte, soffiata dalla gola",
+      "sound_nl": "7: een sterke h, diep uit de keel",
       "example": "marhaba",
       "joins": true
     }

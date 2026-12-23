@@ -1,14 +1,17 @@
 {
   "id": "a1-u06",
   "title": "Numeri 11–100 e prezzi",
+  "title_nl": "Getallen 11–100 en prijzen",
   "status": "draft: to be checked by a native speaker",
   "intro": "Da 11 a 19 i numeri finiscono in -ta3sh. Per le decine si aggiunge -in: tlete (3) → tletin (30). Per 21, 22… si dice prima l'unità: wa7ad w-3ishrin (uno e venti).",
+  "intro_nl": "Van 11 tot 19 eindigen de getallen op -ta3sh. Voor de tientallen komt er -in achter: tlete (3) → tletin (30). Bij 21, 22… komt de eenheid eerst, net als in het Nederlands: wa7ad w-3ishrin (eenentwintig).",
   "items": [
     {
       "id": "n11",
       "ar": "حْدَعْش",
       "tr": "7da3sh",
       "it": "undici",
+      "nl": "elf",
       "digit": "١١"
     },
     {
@@ -16,6 +19,7 @@
       "ar": "طْنَعْش",
       "tr": "tna3sh",
       "it": "dodici",
+      "nl": "twaalf",
       "digit": "١٢"
     },
     {
@@ -23,6 +27,7 @@
       "ar": "تْلَطَّعْش",
       "tr": "tlatta3sh",
       "it": "tredici",
+      "nl": "dertien",
       "digit": "١٣"
     },
     {
@@ -30,6 +35,7 @@
       "ar": "خَمْسْطَعْش",
       "tr": "khamsta3sh",
       "it": "quindici",
+      "nl": "vijftien",
       "digit": "١٥"
     },
     {
@@ -37,6 +43,7 @@
       "ar": "عِشْرِين",
       "tr": "3ishrin",
       "it": "venti",
+      "nl": "twintig",
       "digit": "٢٠"
     },
     {
@@ -44,6 +51,7 @@
       "ar": "واحَد وْعِشْرِين",
       "tr": "wa7ad w 3ishrin",
       "it": "ventuno",
+      "nl": "eenentwintig",
       "digit": "٢١"
     },
     {
@@ -51,6 +59,7 @@
       "ar": "تْلاتِين",
       "tr": "tletin",
       "it": "trenta",
+      "nl": "dertig",
       "digit": "٣٠"
     },
     {
@@ -58,6 +67,7 @@
       "ar": "أَرْبْعِين",
       "tr": "arb3in",
       "it": "quaranta",
+      "nl": "veertig",
       "digit": "٤٠"
     },
     {
@@ -65,6 +75,7 @@
       "ar": "خَمْسِين",
       "tr": "khamsin",
       "it": "cinquanta",
+      "nl": "vijftig",
       "digit": "٥٠"
     },
     {
@@ -72,37 +83,43 @@
       "ar": "مِيِّة",
       "tr": "miyye",
       "it": "cento",
+      "nl": "honderd",
       "digit": "١٠٠"
     },
     {
       "id": "addesh",
       "ar": "قَدِّيش؟",
       "tr": "2addesh?",
-      "it": "quanto? quanto costa?"
+      "it": "quanto? quanto costa?",
+      "nl": "hoeveel? hoeveel kost het?"
     },
     {
       "id": "lira",
       "ar": "لِيرَة",
       "tr": "lira",
-      "it": "lira (la moneta siriana)"
+      "it": "lira (la moneta siriana)",
+      "nl": "lira (de Syrische munt)"
     },
     {
       "id": "ghali",
       "ar": "غالِي",
       "tr": "ghali",
-      "it": "caro"
+      "it": "caro",
+      "nl": "duur"
     },
     {
       "id": "rkhis",
       "ar": "رْخِيص",
       "tr": "rkhis",
-      "it": "economico"
+      "it": "economico",
+      "nl": "goedkoop"
     },
     {
       "id": "ktir",
       "ar": "كْتِير",
       "tr": "ktir",
-      "it": "molto, troppo"
+      "it": "molto, troppo",
+      "nl": "veel, heel, te"
     }
   ],
   "sentences": [
@@ -113,7 +130,8 @@
         "هاد؟"
       ],
       "tr": "2addesh hada?",
-      "it": "Quanto costa questo?"
+      "it": "Quanto costa questo?",
+      "nl": "Hoeveel kost dit?"
     },
     {
       "id": "s2",
@@ -122,7 +140,8 @@
         "لِيرَة"
       ],
       "tr": "khamsin lira",
-      "it": "Cinquanta lire"
+      "it": "Cinquanta lire",
+      "nl": "Vijftig lira"
     },
     {
       "id": "s3",
@@ -131,12 +150,14 @@
         "غالِي"
       ],
       "tr": "ktir ghali",
-      "it": "È troppo caro"
+      "it": "È troppo caro",
+      "nl": "Het is te duur"
     }
   ],
   "lessons": [
     {
       "title": "Da 11 a 15",
+      "title_nl": "Van 11 tot 15",
       "items": [
         "n11",
         "n12",
@@ -146,6 +167,7 @@
     },
     {
       "title": "Le decine",
+      "title_nl": "De tientallen",
       "items": [
         "n20",
         "n21",
@@ -157,6 +179,7 @@
     },
     {
       "title": "Quanto costa?",
+      "title_nl": "Hoeveel kost het?",
       "items": [
         "addesh",
         "lira",
@@ -170,6 +193,7 @@
     },
     {
       "title": "Caro o economico?",
+      "title_nl": "Duur of goedkoop?",
       "items": [
         "ghali",
         "rkhis",
@@ -181,6 +205,7 @@
     },
     {
       "title": "Le lettere ل ع غ",
+      "title_nl": "De letters ل ع غ",
       "items": [],
       "letters": [
         "ل",
@@ -201,6 +226,7 @@
       "ch": "ع",
       "name": "3ayn",
       "sound": "3: un suono di gola, senza equivalente in italiano",
+      "sound_nl": "3: een geknepen keelklank, bestaat niet in het Nederlands",
       "example": "ktir",
       "joins": true
     },
@@ -208,6 +234,7 @@
       "ch": "غ",
       "name": "ghayn",
       "sound": "gh: come una r francese",
+      "sound_nl": "gh: zoals een Franse r",
       "example": "ghali",
       "joins": true
     }

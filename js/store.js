@@ -6,12 +6,18 @@ import { today, daysBetween } from './util.js';
 const KEY = 'arabito.progress.v1';
 const listeners = new Set();
 
+// Languages the app speaks. A first visit follows the browser; progress saved
+// before Dutch existed stays Italian, whatever the browser says.
+const SPOKEN = ['it', 'nl'];
+const browserLang = () => (navigator.languages || [navigator.language || ''])
+  .map((l) => l.slice(0, 2).toLowerCase()).find((l) => SPOKEN.includes(l)) || 'it';
+
 const blank = () => ({
   v: 1,
   units: {},     // unitId -> { done: number of lessons finished, t }
   cards: {},     // "unitId/itemId" -> { box: 0..5, due: 'YYYY-MM-DD', t }
   streak: { count: 0, last: null, t: 0 },
-  settings: { showTr: true, t: 0 },
+  settings: { showTr: true, lang: browserLang(), t: 0 },
   tests: {},     // level -> { best: percent, passed: bool, t }
   abc: { letters: {}, lessons: {}, quiz: {} }, // Alfabeto: letterId -> { seen, t }; moduleId -> { done, t }; moduleId -> { best, passed, t }
   updatedAt: 0,
@@ -23,6 +29,7 @@ function load() {
     if (raw) {
       const s = { ...blank(), ...JSON.parse(raw) };
       s.abc = { ...blank().abc, ...s.abc };
+      s.settings = { lang: 'it', ...s.settings };
       return s;
     }
   } catch { /* private mode or corrupt data: start fresh */ }
@@ -177,7 +184,8 @@ export function merge(remote) {
     out.abc.quiz[k] = a && b ? { best: Math.max(a.best, b.best), passed: a.passed || b.passed, t: Math.max(a.t, b.t) } : a || b;
   }
   out.streak = newer(state.streak, remote.streak);
-  out.settings = newer(state.settings, remote.settings);
+  // Codes made before the app had languages carry none: keep this device's.
+  out.settings = { lang: state.settings.lang, ...newer(state.settings, remote.settings) };
   const changed = same(out, state) === false;
   if (changed) { state = out; save(); }
   return changed;
@@ -191,6 +199,6 @@ export function importCode(code) {
 }
 
 export function reset() {
-  state = blank();
+  state = { ...blank(), settings: { ...blank().settings, lang: state.settings.lang } };
   save();
 }

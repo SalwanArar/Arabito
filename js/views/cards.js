@@ -3,6 +3,7 @@ import { getUnit } from '../data.js';
 import * as store from '../store.js';
 import * as audio from '../audio.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+import { t } from '../i18n.js';
 import { getAlphabet } from './alphabet.js';
 import { forms } from '../abc-lessons.js';
 
@@ -26,10 +27,10 @@ export async function render(el) {
   const draw = () => {
     if (i >= cards.length) {
       el.innerHTML = `
-        <div class="page-head"><h1>Carte</h1></div>
+        <div class="page-head"><h1>${t('Carte')}</h1></div>
         <div class="empty">
-          <p>${totalKnown ? 'Nessuna carta da ripassare oggi. Torna domani!' : 'Le parole che impari nelle lezioni diventano carte da ripassare qui.'}</p>
-          <a class="btn" href="#/">${totalKnown ? 'Torna al percorso' : 'Inizia la prima lezione'}</a>
+          <p>${totalKnown ? t('Nessuna carta da ripassare oggi. Torna domani!') : t('Le parole che impari nelle lezioni diventano carte da ripassare qui.')}</p>
+          <a class="btn" href="#/">${totalKnown ? t('Torna al percorso') : t('Inizia la prima lezione')}</a>
         </div>`;
       return;
     }
@@ -39,28 +40,28 @@ export async function render(el) {
       cards[i].shown = f[Math.floor(Math.random() * f.length)];
     }
     const front = letter
-      ? `${arHtml(cards[i].shown, 'big')}${flipped ? `<span class="it">${esc(letter.name)}</span><span class="tr">${esc(letter.sound)}</span>` : `<span class="note">${icon('flip')} Tocca: che lettera è?</span>`}`
+      ? `${arHtml(cards[i].shown, 'big')}${flipped ? `<span class="it">${esc(letter.name)}</span><span class="tr">${esc(letter.sound)}</span>` : `<span class="note">${icon('flip')} ${t('Tocca: che lettera è?')}</span>`}`
       : `${arHtml(item.ar, 'big')}
-          ${flipped ? `${trHtml(item.tr)}<span class="it">${esc(item.it)}</span>` : `<span class="note">${icon('flip')} Tocca per vedere il significato</span>`}`;
+          ${flipped ? `${trHtml(item.tr)}<span class="it">${esc(item.it)}</span>` : `<span class="note">${icon('flip')} ${t('Tocca per vedere il significato')}</span>`}`;
     el.innerHTML = `
-      <div class="page-head"><h1>Carte</h1><p>${i + 1} di ${cards.length} da ripassare oggi</p></div>
+      <div class="page-head"><h1>${t('Carte')}</h1><p>${t('{n} di {total} da ripassare oggi', { n: i + 1, total: cards.length })}</p></div>
       <div class="page-body narrow ${store.settings().showTr ? '' : 'hide-tr'}">
         <button class="card flashcard" type="button" aria-pressed="${flipped}">
           ${front}
         </button>
         <div class="audio-row" style="margin:0">
-          <button class="btn ghost" type="button" data-play>${icon('speaker')}Ascolta</button>
+          <button class="btn ghost" type="button" data-play>${icon('speaker')}${t('Ascolta')}</button>
         </div>
         ${flipped ? `
           <div class="rate">
-            <button class="btn bad" type="button" data-g="0">Di nuovo</button>
-            <button class="btn ghost" type="button" data-g="1">Difficile</button>
-            <button class="btn ok" type="button" data-g="2">La sapevo</button>
+            <button class="btn bad" type="button" data-g="0">${t('Di nuovo')}</button>
+            <button class="btn ghost" type="button" data-g="1">${t('Difficile')}</button>
+            <button class="btn ok" type="button" data-g="2">${t('La sapevo')}</button>
           </div>` : ''}
       </div>`;
     el.querySelector('.flashcard').addEventListener('click', () => { flipped = !flipped; draw(); });
     el.querySelector('[data-play]').addEventListener('click', () => audio.play(unitId, item));
-    if (letter) el.querySelector('[data-play]').innerHTML = `${icon('speaker')}Il nome`;
+    if (letter) el.querySelector('[data-play]').innerHTML = `${icon('speaker')}${t('Il nome')}`;
     el.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => {
       store.rateCard(cards[i].key, Number(b.dataset.g));
       if (b.dataset.g === '0') cards.push(cards[i]);

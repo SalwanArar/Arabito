@@ -12,7 +12,7 @@ Delegated: plain HTML, CSS and modern JavaScript modules with no framework and n
 
 ## Users
 
-Italian speakers (adults) learning Syrian Arabic (Levantine, Damascene) from zero. They study in short sessions on a phone, and sometimes on a tablet or laptop, and expect to pick up on one device where they stopped on another. Open decision: whether accounts are open to anyone or the app serves a single learner.
+Italian and Dutch speakers (adults) learning Syrian Arabic (Levantine, Damascene) from zero. They study in short sessions on a phone, and sometimes on a tablet or laptop, and expect to pick up on one device where they stopped on another. Open decision: whether accounts are open to anyone or the app serves a single learner.
 
 ## Product Purpose
 
@@ -20,7 +20,7 @@ Take a learner from A1 to C1 in spoken Syrian Arabic so they can read it, unders
 
 ## Positioning
 
-Syrian dialect specifically (not MSA, not Egyptian), taught from Italian. Every word and phrase shows Arabic script and a Latin transliteration together, with native-sounding Levantine audio.
+Syrian dialect specifically (not MSA, not Egyptian), taught from Italian or Dutch. Every word and phrase shows Arabic script and a Latin transliteration together, with native-sounding Levantine audio.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ CEFR levels A1, A2, B1, B2, C1. Each level is a path of units, and each unit has
 
 ## Capabilities and Constraints
 
-- Interface and explanations in Italian. Arabic content is right-to-left and must render well next to Italian (left-to-right) text.
+- Interface and explanations in Italian and Dutch, chosen by the learner. Arabic content is right-to-left and must render well next to Italian (left-to-right) text.
 - Transliteration shown alongside Arabic script, with the option to hide it as the learner advances.
 - Audio is pre-generated with a free, open-source Levantine voice model and stored as files; clips the owner flags as wrong are re-recorded by a human.
 - Progress saved on the device; a backup code moves it between devices (no accounts, no server).
@@ -50,7 +50,7 @@ No content, audio, logo or imagery exists yet. Do not invent learner counts, tes
 1. The dialect as it is spoken in Syria comes first, even where it departs from textbook Arabic.
 2. Listening and speaking are as central as reading.
 3. Short, satisfying sessions that are easy to resume on any device.
-4. Never make an Italian speaker feel lost: every Arabic item has script, transliteration and meaning within reach.
+4. Never make a learner feel lost: every Arabic item has script, transliteration and meaning within reach.
 
 ## Accessibility & Inclusion
 

@@ -1,11 +1,13 @@
 {
   "level": "A1",
   "title": "Principiante",
+  "title_nl": "Beginner",
   "units": [
     {
       "id": "a1-u01",
       "file": "unit-01.json",
       "title": "Saluti",
+      "title_nl": "Begroeten",
       "ar": "مَرْحَبا",
       "tr": "mar7aba"
     },
@@ -13,6 +15,7 @@
       "id": "a1-u02",
       "file": "unit-02.json",
       "title": "Presentarsi",
+      "title_nl": "Jezelf voorstellen",
       "ar": "أَنا اِسْمِي",
       "tr": "ana ismi…"
     },
@@ -20,6 +23,7 @@
       "id": "a1-u03",
       "file": "unit-03.json",
       "title": "I numeri da 1 a 10",
+      "title_nl": "Getallen van 1 tot 10",
       "ar": "الْأَرْقام",
       "tr": "wa7ad, tnen, tlete"
     },
@@ -27,6 +31,7 @@
       "id": "a1-u04",
       "file": "unit-04.json",
       "title": "La famiglia",
+      "title_nl": "Familie",
       "ar": "الْعِيلِة",
       "tr": "el 3ele"
     },
@@ -34,6 +39,7 @@
       "id": "a1-u05",
       "file": "unit-05.json",
       "title": "Al caffè",
+      "title_nl": "In het café",
       "ar": "بِالْقَهْوِة",
       "tr": "bel 2ahwe"
     },
@@ -41,6 +47,7 @@
       "id": "a1-u06",
       "file": "unit-06.json",
       "title": "Numeri 11–100 e prezzi",
+      "title_nl": "Getallen 11–100 en prijzen",
       "ar": "قَدِّيش؟",
       "tr": "2addesh?"
     },
@@ -48,6 +55,7 @@
       "id": "a1-u07",
       "file": "unit-07.json",
       "title": "In città",
+      "title_nl": "In de stad",
       "ar": "وِين؟",
       "tr": "wen?"
     },
@@ -55,6 +63,7 @@
       "id": "a1-u08",
       "file": "unit-08.json",
       "title": "Il tempo",
+      "title_nl": "De tijd",
       "ar": "قَدِّيش السّاعَة؟",
       "tr": "2addesh es sa3a?"
     },
@@ -62,6 +71,7 @@
       "id": "a1-u09",
       "file": "unit-09.json",
       "title": "A casa",
+      "title_nl": "Thuis",
       "ar": "بِالْبِيت",
       "tr": "bel bet"
     },
@@ -69,6 +79,7 @@
       "id": "a1-u10",
       "file": "unit-10.json",
       "title": "Tutti i giorni",
+      "title_nl": "Elke dag",
       "ar": "كِلّ يُوم",
       "tr": "kill yom"
     },
@@ -76,6 +87,7 @@
       "id": "a1-u11",
       "file": "unit-11.json",
       "title": "Com'è?",
+      "title_nl": "Hoe is het?",
       "ar": "كِيف هُوِّ؟",
       "tr": "kif huwwe?"
     },
@@ -83,6 +95,7 @@
       "id": "a1-u12",
       "file": "unit-12.json",
       "title": "Domande",
+      "title_nl": "Vragen stellen",
       "ar": "شُو؟ مِين؟ لِيش؟",
       "tr": "shu? min? lesh?"
     }

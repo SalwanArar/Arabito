@@ -1,3 +1,5 @@
+import { localize } from './i18n.js';
+
 // Loads course and unit files. Each file is fetched once per session.
 const cache = new Map();
 
@@ -6,7 +8,7 @@ async function getJSON(path) {
     cache.set(path, fetch(path).then((r) => {
       if (!r.ok) throw new Error(`${path}: ${r.status}`);
       return r.json();
-    }));
+    }).then(localize));
   }
   return cache.get(path);
 }

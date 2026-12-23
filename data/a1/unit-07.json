@@ -1,116 +1,136 @@
 {
   "id": "a1-u07",
   "title": "In città",
+  "title_nl": "In de stad",
   "status": "draft: to be checked by a native speaker",
   "intro": "Per chiedere dove si trova qualcosa: wen + il posto. fi vuol dire «c'è», ma fi «non c'è».",
+  "intro_nl": "Vragen waar iets is: wen + de plek. fi betekent «er is», ma fi «er is geen».",
   "items": [
     {
       "id": "wen",
       "ar": "وِين؟",
       "tr": "wen?",
-      "it": "dove?"
+      "it": "dove?",
+      "nl": "waar?"
     },
     {
       "id": "hon",
       "ar": "هُون",
       "tr": "hon",
-      "it": "qui"
+      "it": "qui",
+      "nl": "hier"
     },
     {
       "id": "hnik",
       "ar": "هْنِيك",
       "tr": "hnik",
-      "it": "lì"
+      "it": "lì",
+      "nl": "daar"
     },
     {
       "id": "fi",
       "ar": "فِي",
       "tr": "fi",
-      "it": "c'è, ci sono"
+      "it": "c'è, ci sono",
+      "nl": "er is, er zijn"
     },
     {
       "id": "ma-fi",
       "ar": "ما فِي",
       "tr": "ma fi",
-      "it": "non c'è"
+      "it": "non c'è",
+      "nl": "er is geen, er is niet"
     },
     {
       "id": "share3",
       "ar": "شارِع",
       "tr": "share3",
-      "it": "strada"
+      "it": "strada",
+      "nl": "straat"
     },
     {
       "id": "su2",
       "ar": "سُوق",
       "tr": "su2",
-      "it": "mercato"
+      "it": "mercato",
+      "nl": "markt"
     },
     {
       "id": "mat3am",
       "ar": "مَطْعَم",
       "tr": "mat3am",
-      "it": "ristorante"
+      "it": "ristorante",
+      "nl": "restaurant"
     },
     {
       "id": "saydaliyye",
       "ar": "صَيْدَلِيِّة",
       "tr": "saydaliyye",
-      "it": "farmacia"
+      "it": "farmacia",
+      "nl": "apotheek"
     },
     {
       "id": "mashfa",
       "ar": "مَشْفى",
       "tr": "mashfa",
-      "it": "ospedale"
+      "it": "ospedale",
+      "nl": "ziekenhuis"
     },
     {
       "id": "ma7atta",
       "ar": "مَحَطَّة",
       "tr": "ma7atta",
-      "it": "stazione, fermata"
+      "it": "stazione, fermata",
+      "nl": "station, halte"
     },
     {
       "id": "doghri",
       "ar": "دُغْرِي",
       "tr": "doghri",
-      "it": "dritto"
+      "it": "dritto",
+      "nl": "rechtdoor"
     },
     {
       "id": "yamin",
       "ar": "يَمِين",
       "tr": "yamin",
-      "it": "a destra"
+      "it": "a destra",
+      "nl": "rechts"
     },
     {
       "id": "shmal",
       "ar": "شْمال",
       "tr": "shmal",
-      "it": "a sinistra"
+      "it": "a sinistra",
+      "nl": "links"
     },
     {
       "id": "ba3den",
       "ar": "بَعْدِين",
       "tr": "ba3den",
-      "it": "poi, dopo"
+      "it": "poi, dopo",
+      "nl": "daarna, later"
     },
     {
       "id": "2arib",
       "ar": "قَرِيب",
       "tr": "2arib",
-      "it": "vicino"
+      "it": "vicino",
+      "nl": "dichtbij"
     },
     {
       "id": "b3id",
       "ar": "بْعِيد",
       "tr": "b3id",
-      "it": "lontano"
+      "it": "lontano",
+      "nl": "ver"
     },
     {
       "id": "kif",
       "ar": "كِيف؟",
       "tr": "kif?",
-      "it": "come?"
+      "it": "come?",
+      "nl": "hoe?"
     }
   ],
   "sentences": [
@@ -121,7 +141,8 @@
         "السُّوق؟"
       ],
       "tr": "wen es su2?",
-      "it": "Dov'è il mercato?"
+      "it": "Dov'è il mercato?",
+      "nl": "Waar is de markt?"
     },
     {
       "id": "s2",
@@ -131,7 +152,8 @@
         "يَمِين"
       ],
       "tr": "doghri w ba3den yamin",
-      "it": "Dritto e poi a destra"
+      "it": "Dritto e poi a destra",
+      "nl": "Rechtdoor en daarna rechts"
     },
     {
       "id": "s3",
@@ -141,7 +163,8 @@
         "هُون؟"
       ],
       "tr": "fi saydaliyye hon?",
-      "it": "C'è una farmacia qui?"
+      "it": "C'è una farmacia qui?",
+      "nl": "Is hier een apotheek?"
     },
     {
       "id": "s4",
@@ -150,12 +173,14 @@
         "قَرِيب"
       ],
       "tr": "el mat3am 2arib",
-      "it": "Il ristorante è vicino"
+      "it": "Il ristorante è vicino",
+      "nl": "Het restaurant is dichtbij"
     }
   ],
   "lessons": [
     {
       "title": "Dove?",
+      "title_nl": "Waar?",
       "items": [
         "wen",
         "hon",
@@ -169,6 +194,7 @@
     },
     {
       "title": "Posti in città",
+      "title_nl": "Plekken in de stad",
       "items": [
         "share3",
         "su2",
@@ -183,6 +209,7 @@
     },
     {
       "title": "Destra o sinistra?",
+      "title_nl": "Rechts of links?",
       "items": [
         "doghri",
         "yamin",
@@ -196,6 +223,7 @@
     },
     {
       "title": "Vicino o lontano?",
+      "title_nl": "Dichtbij of ver?",
       "items": [
         "2arib",
         "b3id",
@@ -207,6 +235,7 @@
     },
     {
       "title": "Le lettere د ك ف",
+      "title_nl": "De letters د ك ف",
       "items": [],
       "letters": [
         "د",

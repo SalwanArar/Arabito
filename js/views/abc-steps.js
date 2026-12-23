@@ -4,34 +4,35 @@ import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { forms } from '../abc-lessons.js';
 import { esc, icon, arHtml, trHtml } from '../util.js';
+import { t } from '../i18n.js';
 import { createPad, letterGlyph, wordGlyph, FORM_NAMES } from '../trace.js';
 
-const MODE_PILLS = [['guide', 'Traccia'], ['start', 'Solo il punto'], ['free', 'Da solo']];
-export const modePills = (mode) => `<div class="trace-modes" aria-hidden="true">${MODE_PILLS.map(([m, t]) => `<span${m === mode ? ' class="on"' : ''}>${t}</span>`).join('')}</div>`;
+const MODE_PILLS = [['guide', t('Traccia')], ['start', t('Solo il punto')], ['free', t('Da solo')]];
+export const modePills = (mode) => `<div class="trace-modes" aria-hidden="true">${MODE_PILLS.map(([m, name]) => `<span${m === mode ? ' class="on"' : ''}>${name}</span>`).join('')}</div>`;
 
 // One tracing step, shared by Alfabeto lessons and A1 lessons.
 export async function traceStep(s, ctx) {
   const g = s.word ? await wordGlyph(s.word.word) : await letterGlyph(s.letter.id, s.form);
   if (!g) { ctx.next(); return; }
-  const what = s.word ? 'la parola' : `la lettera ${esc(s.letter.name)}`;
-  const title = s.mode === 'guide' ? `Traccia ${what}` : s.mode === 'start' ? `Scrivi ${what} dal punto rosa` : `Scrivi ${what} da solo`;
+  const what = s.word ? t('la parola') : t('la lettera {name}', { name: esc(s.letter.name) });
+  const title = s.mode === 'guide' ? t('Traccia {what}', { what }) : s.mode === 'start' ? t('Scrivi {what} dal punto rosa', { what }) : t('Scrivi {what} da solo', { what });
   const shown = s.word ? s.word.word : s.form === 'iso' ? s.letter.ch : (s.form === 'ini' ? s.letter.ch + '\u200D' : s.form === 'med' ? '\u200D' + s.letter.ch + '\u200D' : '\u200D' + s.letter.ch);
   ctx.shell(`
     ${modePills(s.mode)}
     <h1 class="prompt">${title}</h1>
-    <p class="trace-what">${s.word ? `<b>${esc(s.word.item.it)}</b> ${trHtml(s.word.item.tr)}` : `forma ${esc(FORM_NAMES[s.form])}`}
+    <p class="trace-what">${s.word ? `<b>${esc(s.word.item.it)}</b> ${trHtml(s.word.item.tr)}` : t('forma {form}', { form: esc(FORM_NAMES[s.form]) })}
       ${s.mode === 'free' ? '' : `<span class="ar trace-model" lang="ar" dir="rtl">${esc(shown)}</span>`}</p>
     <div class="trace-box"></div>
     <p class="trace-hint" role="status"></p>
     <div class="trace-tools">
-      <button class="btn ghost" type="button" data-demo>${icon('play')}Guarda</button>
-      <button class="btn ghost" type="button" data-clear>${icon('x')}Cancella</button>
+      <button class="btn ghost" type="button" data-demo>${icon('play')}${t('Guarda')}</button>
+      <button class="btn ghost" type="button" data-clear>${icon('x')}${t('Cancella')}</button>
     </div>`,
-  `<div class="lesson-foot"><button class="btn block" type="button" data-check disabled>Controlla</button></div>`);
+  `<div class="lesson-foot"><button class="btn block" type="button" data-check disabled>${t('Controlla')}</button></div>`);
   const host = ctx.el.querySelector('.trace-box');
   const hint = ctx.el.querySelector('.trace-hint');
   const checkBtn = ctx.el.querySelector('[data-check]');
-  const pad = createPad(host, g, { mode: s.mode, word: Boolean(s.word), label: `Pagina per scrivere ${s.word ? s.word.word : s.letter.name}` });
+  const pad = createPad(host, g, { mode: s.mode, word: Boolean(s.word), label: t('Pagina per scrivere {what}', { what: s.word ? s.word.word : s.letter.name }) });
   host.addEventListener('trace:change', () => { checkBtn.disabled = !pad.strokes().length; });
   ctx.el.querySelector('[data-demo]').addEventListener('click', () => pad.demo());
   ctx.el.querySelector('[data-clear]').addEventListener('click', () => { pad.clear(); hint.textContent = ''; });
@@ -52,15 +53,15 @@ export async function traceStep(s, ctx) {
     if (tries >= 2) {
       ctx.answer();
       ctx.miss(s);
-      ctx.feedback(false, `${esc(res.msg)} Guarda di nuovo come si scrive: la ritrovi più avanti.`);
+      ctx.feedback(false, `${esc(res.msg)} ${t('Guarda di nuovo come si scrive: la ritrovi più avanti.')}`);
       return;
     }
-    hint.textContent = `${res.msg} Cancella e riprova.`;
+    hint.textContent = `${res.msg} ${t('Cancella e riprova.')}`;
   });
 }
 
 
-const FORM_LABELS = { 4: ['isolata', 'iniziale', 'centrale', 'finale'], 2: ['isolata', 'finale'] };
+const FORM_LABELS = { 4: Object.values(FORM_NAMES), 2: [FORM_NAMES.iso, FORM_NAMES.fin] };
 // Arabic exactly as written: vowel marks are the point here, so the
 // 'hide vowels' setting does not apply.
 const arSpan = (s, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl" translate="no">${esc(s)}</span>`;
@@ -77,12 +78,12 @@ function choices(ctx, s, { onDone }) {
 }
 
 const letterOptions = (s) => `
-  <div class="options abc-letter-options" role="radiogroup" aria-label="Risposte">
+  <div class="options abc-letter-options" role="radiogroup" aria-label="${t('Risposte')}">
     ${s.options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o.id)}" aria-label="${esc(o.name)}">${arSpan(o.ch)}</button>`).join('')}
   </div>`;
 
 const textOptions = (s) => `
-  <div class="options" role="radiogroup" aria-label="Risposte">
+  <div class="options" role="radiogroup" aria-label="${t('Risposte')}">
     ${s.options.map((o) => `<button class="option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}
   </div>`;
 
@@ -93,7 +94,7 @@ export const steps = {
     ctx.shell(`
       <h1 class="prompt">${esc(s.title)}</h1>
       <div class="card abc-info">${s.html}</div>`,
-    `<div class="lesson-foot"><button class="btn block" type="button" data-next>Avanti</button></div>`);
+    `<div class="lesson-foot"><button class="btn block" type="button" data-next>${t('Avanti')}</button></div>`);
     ctx.el.querySelector('[data-next]').addEventListener('click', ctx.next);
   },
 
@@ -107,24 +108,24 @@ export const steps = {
     const f = forms(l);
     const labels = FORM_LABELS[f.length] || [];
     ctx.shell(`
-      <h1 class="prompt">Nuova lettera: ${esc(l.name)}</h1>
+      <h1 class="prompt">${t('Nuova lettera: {name}', { name: esc(l.name) })}</h1>
       <div class="card">
         ${arHtml(l.ch, 'big')}
         <div class="it">${esc(l.sound)}</div>
-        <div class="audio-row"><button class="btn ghost" type="button" data-name>${icon('speaker')}Il nome</button></div>
+        <div class="audio-row"><button class="btn ghost" type="button" data-name>${icon('speaker')}${t('Il nome')}</button></div>
         ${f.length > 1 ? `<ul class="abc-forms abc-forms-mini" role="list">${f.map((x, k) => `<li>${arSpan(x)}<small>${labels[k]}</small></li>`).join('')}</ul>` : ''}
       </div>
-      ${l.joins ? '' : '<p class="note">Non si lega alla lettera che viene dopo.</p>'}
-      ${l.syr ? `<p class="abc-tip"><b>A Damasco.</b> ${esc(l.syr)}</p>` : ''}
-      ${l.tip ? `<p class="abc-tip"><b>Come si dice.</b> ${esc(l.tip)}</p>` : ''}`,
-    `<div class="lesson-foot"><button class="btn block" type="button" data-next>Avanti</button></div>`);
+      ${l.joins ? '' : `<p class="note">${t('Non si lega alla lettera che viene dopo.')}</p>`}
+      ${l.syr ? `<p class="abc-tip"><b>${t('A Damasco.')}</b> ${esc(l.syr)}</p>` : ''}
+      ${l.tip ? `<p class="abc-tip"><b>${t('Come si dice.')}</b> ${esc(l.tip)}</p>` : ''}`,
+    `<div class="lesson-foot"><button class="btn block" type="button" data-next>${t('Avanti')}</button></div>`);
     ctx.el.querySelector('[data-name]').addEventListener('click', () => nameAudio(l).catch(() => {}));
     ctx.el.querySelector('[data-next]').addEventListener('click', ctx.next);
   },
 
   'abc-sound'(s, ctx) {
     ctx.shell(`
-      <h1 class="prompt">Che suono fa questa lettera?</h1>
+      <h1 class="prompt">${t('Che suono fa questa lettera?')}</h1>
       <div class="card">${arHtml(s.letter.ch, 'big')}</div>
       ${textOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.letter.ch)} ${esc(s.letter.name)}: ${esc(s.letter.sound)}`) });
@@ -132,24 +133,24 @@ export const steps = {
 
   'abc-family'(s, ctx) {
     ctx.shell(`
-      <h1 class="prompt">Quale di queste fa «${esc(s.letter.key)}»?</h1>
-      <p class="note">Hanno lo stesso corpo: guarda i punti.</p>
+      <h1 class="prompt">${t('Quale di queste fa «{sound}»?', { sound: esc(s.letter.key) })}</h1>
+      <p class="note">${t('Hanno lo stesso corpo: guarda i punti.')}</p>
       ${letterOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.letter.ch)} ${esc(s.letter.name)}: ${esc(s.letter.sound)}`) });
   },
 
   'abc-form'(s, ctx) {
     ctx.shell(`
-      <h1 class="prompt">Quale lettera è questa?</h1>
-      <div class="card">${arHtml(s.form, 'big')}<span class="note">forma ${esc(s.formName)}</span></div>
+      <h1 class="prompt">${t('Quale lettera è questa?')}</h1>
+      <div class="card">${arHtml(s.form, 'big')}<span class="note">${t('forma {form}', { form: esc(s.formName) })}</span></div>
       ${letterOptions(s)}`);
-    choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `È ${arSpan(s.letter.ch)} ${esc(s.letter.name)}, nella forma ${esc(s.formName)}.`) });
+    choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, t('È {letter}, nella forma {form}.', { letter: `${arSpan(s.letter.ch)} ${esc(s.letter.name)}`, form: esc(s.formName) })) });
   },
 
   'abc-first'(s, ctx) {
     const { item } = s.word;
     ctx.shell(`
-      <h1 class="prompt">Ascolta: con quale lettera inizia?</h1>
+      <h1 class="prompt">${t('Ascolta: con quale lettera inizia?')}</h1>
       <div class="card"><span class="it">${esc(item.it)}</span>${ctx.audioButtons()}</div>
       ${letterOptions(s)}`);
     ctx.wireAudio((slow) => audio.play(s.unitId, item, { slow }));
@@ -160,7 +161,7 @@ export const steps = {
   'abc-read'(s, ctx) {
     const { item } = s.word;
     ctx.shell(`
-      <h1 class="prompt">Leggi la parola</h1>
+      <h1 class="prompt">${t('Leggi la parola')}</h1>
       <div class="card">${s.show ? arSpan(s.show, 'big') : arHtml(s.word.word, 'big')}</div>
       ${textOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => {
@@ -172,9 +173,9 @@ export const steps = {
   'abc-hear'(s, ctx) {
     const { item } = s.word;
     ctx.shell(`
-      <h1 class="prompt">Ascolta: quale parola è?</h1>
+      <h1 class="prompt">${t('Ascolta: quale parola è?')}</h1>
       <div class="card">${ctx.audioButtons()}</div>
-      <div class="options single" role="radiogroup" aria-label="Risposte">
+      <div class="options single" role="radiogroup" aria-label="${t('Risposte')}">
         ${s.options.map((o) => `<button class="option abc-word-option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${arSpan(o)}</button>`).join('')}
       </div>`);
     ctx.wireAudio((slow) => audio.play(s.unitId, item, { slow }));
@@ -186,9 +187,9 @@ export const steps = {
   'abc-vowels'(s, ctx) {
     const { item } = s.word;
     ctx.shell(`
-      <h1 class="prompt">${s.hear ? 'Ascolta e scegli le vocali giuste' : `Quale si legge «${esc(item.tr.replace(/[?؟]/g, ''))}»?`}</h1>
+      <h1 class="prompt">${s.hear ? t('Ascolta e scegli le vocali giuste') : t('Quale si legge «{tr}»?', { tr: esc(item.tr.replace(/[?؟]/g, '')) })}</h1>
       <div class="card">${s.hear ? ctx.audioButtons() : `<span class="it">${esc(item.it)}</span>`}</div>
-      <div class="options single" role="radiogroup" aria-label="Risposte">
+      <div class="options single" role="radiogroup" aria-label="${t('Risposte')}">
         ${s.options.map((o) => `<button class="option abc-word-option abc-vowel-option" type="button" role="radio" aria-checked="false" data-v="${esc(o)}">${arSpan(o)}</button>`).join('')}
       </div>`);
     if (s.hear) {
@@ -204,36 +205,36 @@ export const steps = {
   'abc-sun'(s, ctx) {
     const { item } = s.word;
     ctx.shell(`
-      <h1 class="prompt">Si sente la l dell'articolo?</h1>
+      <h1 class="prompt">${t('Si sente la l dell\'articolo?')}</h1>
       <div class="card">${arHtml(s.word.word, 'big')}<span class="it">${esc(item.it)}</span></div>
       ${textOptions(s)}`);
     choices(ctx, s, { onDone: (ok) => {
       audio.play(s.unitId, item).catch(() => {});
-      ctx.feedback(ok, `Si dice <i>${esc(item.tr)}</i>.`);
+      ctx.feedback(ok, t('Si dice <i>{tr}</i>.', { tr: esc(item.tr) }));
     } });
   },
 
   'abc-syllable'(s, ctx) {
     ctx.shell(`
-      <h1 class="prompt">Come si legge?</h1>
+      <h1 class="prompt">${t('Come si legge?')}</h1>
       <div class="card">${arSpan(s.text, 'big abc-syl')}</div>
       ${textOptions(s)}`);
-    choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.text)} = <i>${esc(s.answer)}</i>: ${esc(s.letter.name)} con la ${esc(s.sign.name)}.`) });
+    choices(ctx, s, { onDone: (ok) => ctx.feedback(ok, `${arSpan(s.text)} = <i>${esc(s.answer)}</i>: ${t('{letter} con la {sign}.', { letter: esc(s.letter.name), sign: esc(s.sign.name) })}`) });
   },
 
   'abc-sign'({ sign, letters }, ctx) {
     const ex = letters.filter((l) => l.joins);
     ctx.shell(`
-      <h1 class="prompt">Nuovo segno: ${esc(sign.name)}</h1>
+      <h1 class="prompt">${t('Nuovo segno: {name}', { name: esc(sign.name) })}</h1>
       <div class="card">
         ${arSpan(ex[0].ch + sign.ch, 'big abc-syl')}
         <div class="it">${esc(sign.sound)}</div>
-        <p class="note">Si scrive con ${esc(sign.where)}.</p>
+        <p class="note">${t('Si scrive con {where}.', { where: esc(sign.where) })}</p>
         <ul class="abc-syl-row" role="list">
           ${ex.map((l) => `<li>${arSpan(l.ch + sign.ch)}<i>${esc(l.key.split(/[ ,(]/)[0] + sign.tr)}</i></li>`).join('')}
         </ul>
       </div>`,
-    `<div class="lesson-foot"><button class="btn block" type="button" data-next>Avanti</button></div>`);
+    `<div class="lesson-foot"><button class="btn block" type="button" data-next>${t('Avanti')}</button></div>`);
     ctx.el.querySelector('[data-next]').addEventListener('click', ctx.next);
   },
 
@@ -242,13 +243,13 @@ export const steps = {
     const { item } = s.word;
     const picked = [];
     ctx.shell(`
-      <h1 class="prompt">Scrivi la parola</h1>
-      <div class="panel abc-build-q"><b>${esc(item.it)}</b>${trHtml(item.tr)}<button class="icon-btn" type="button" data-play aria-label="Ascolta">${icon('speaker')}</button></div>
-      <div class="abc-word-line" aria-live="polite"><span class="ar" lang="ar" dir="rtl"></span><button class="icon-btn" type="button" data-undo aria-label="Cancella l'ultima lettera">${icon('back')}</button></div>
+      <h1 class="prompt">${t('Scrivi la parola')}</h1>
+      <div class="panel abc-build-q"><b>${esc(item.it)}</b>${trHtml(item.tr)}<button class="icon-btn" type="button" data-play aria-label="${t('Ascolta')}">${icon('speaker')}</button></div>
+      <div class="abc-word-line" aria-live="polite"><span class="ar" lang="ar" dir="rtl"></span><button class="icon-btn" type="button" data-undo aria-label="${t('Cancella l\'ultima lettera')}">${icon('back')}</button></div>
       <div class="tiles abc-tiles" lang="ar">
         ${s.tiles.map((t) => `<button class="tile" type="button" data-i="${t.i}">${esc(t.c)}</button>`).join('')}
       </div>`,
-    `<div class="lesson-foot"><button class="btn block" type="button" data-check disabled>Controlla</button></div>`);
+    `<div class="lesson-foot"><button class="btn block" type="button" data-check disabled>${t('Controlla')}</button></div>`);
     const line = ctx.el.querySelector('.abc-word-line .ar');
     const check = ctx.el.querySelector('[data-check]');
     const redraw = () => { line.textContent = picked.map((t) => t.c).join(''); check.disabled = !picked.length; };

@@ -3,12 +3,15 @@
   {
    "id": "m0",
    "title": "Come funziona",
+   "title_nl": "Hoe werkt het",
    "ar": "",
    "sub": "Destra a sinistra, forme, vocali",
+   "sub_nl": "Rechts naar links, vormen, klinkers",
    "letters": [],
    "lessons": [
     {
      "title": "Da destra a sinistra",
+     "title_nl": "Van rechts naar links",
      "kind": "intro"
     }
    ]
@@ -16,7 +19,9 @@
   {
    "id": "m1",
    "title": "La famiglia dei punti",
+   "title_nl": "De puntenfamilie",
    "sub": "Stesso corpo, punti diversi",
+   "sub_nl": "Zelfde basis, andere punten",
    "letters": [
     "ba",
     "ta",
@@ -42,6 +47,7 @@
     },
     {
      "title": "Le vocali brevi",
+     "title_nl": "De korte klinkers",
      "signs": [
       "fatha",
       "kasra",
@@ -50,6 +56,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -57,7 +64,9 @@
   {
    "id": "m2",
    "title": "Le vocali lunghe",
+   "title_nl": "De lange klinkers",
    "sub": "a, u e i lunghe",
+   "sub_nl": "Lange a, oe en ie",
    "letters": [
     "alif",
     "waw"
@@ -72,6 +81,7 @@
     },
     {
      "title": "Sukun e vocali lunghe",
+     "title_nl": "Sukun en lange klinkers",
      "signs": [
       "sukun"
      ]
@@ -81,7 +91,9 @@
   {
    "id": "m3",
    "title": "Le lettere che non si legano",
+   "title_nl": "Letters die niet vastzitten",
    "sub": "Non si attaccano alla lettera dopo",
+   "sub_nl": "Ze zitten niet vast aan de volgende letter",
    "letters": [
     "dal",
     "dhal",
@@ -105,6 +117,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -112,7 +125,9 @@
   {
    "id": "m4",
    "title": "La famiglia di ج",
+   "title_nl": "De familie van ج",
    "sub": "Una coppa aperta, con o senza punto",
+   "sub_nl": "Een open kom, met of zonder punt",
    "letters": [
     "jim",
     "7a",
@@ -134,6 +149,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -141,7 +157,9 @@
   {
    "id": "m5",
    "title": "Denti e code",
+   "title_nl": "Tanden en staarten",
    "sub": "Tre dentini o un occhiello",
+   "sub_nl": "Drie tandjes of een lus",
    "letters": [
     "sin",
     "shin",
@@ -165,6 +183,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -172,7 +191,9 @@
   {
    "id": "m6",
    "title": "Lettere alte e occhi",
+   "title_nl": "Hoge letters en ogen",
    "sub": "Un'asta alta, un occhio aperto",
+   "sub_nl": "Een hoge stok, een open oog",
    "letters": [
     "tta",
     "zza",
@@ -196,6 +217,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -203,7 +225,9 @@
   {
    "id": "m7",
    "title": "Le ultime lettere",
+   "title_nl": "De laatste letters",
    "sub": "Le sei lettere che mancano",
+   "sub_nl": "De zes letters die nog ontbreken",
    "letters": [
     "fa",
     "qaf",
@@ -236,6 +260,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -243,7 +268,9 @@
   {
    "id": "m8",
    "title": "Segni speciali",
+   "title_nl": "Speciale tekens",
    "sub": "Fine parola, hamza, lam-alif, articolo",
+   "sub_nl": "Woordeinde, hamza, lam-alif, lidwoord",
    "letters": [
     "ta-marbuta",
     "alif-maqsura",
@@ -276,6 +303,7 @@
     },
     {
      "title": "Shadda e tanwin",
+     "title_nl": "Shadda en tanwin",
      "signs": [
       "shadda",
       "tanwin"
@@ -283,6 +311,7 @@
     },
     {
      "title": "Ripasso",
+     "title_nl": "Herhaling",
      "kind": "review"
     }
    ]
@@ -290,11 +319,14 @@
   {
    "id": "m9",
    "title": "Leggi le prime parole",
+   "title_nl": "Lees je eerste woorden",
    "sub": "Parole vere dell'A1",
+   "sub_nl": "Echte woorden uit A1",
    "letters": [],
    "lessons": [
     {
      "title": "Saluti e famiglia",
+     "title_nl": "Begroeten en familie",
      "kind": "reading",
      "units": [
       "a1-u01",
@@ -305,6 +337,7 @@
     },
     {
      "title": "Caffè, città e numeri",
+     "title_nl": "Café, stad en getallen",
      "kind": "reading",
      "units": [
       "a1-u05",
@@ -315,6 +348,7 @@
     },
     {
      "title": "Casa, giornate e colori",
+     "title_nl": "Huis, dagen en kleuren",
      "kind": "reading",
      "units": [
       "a1-u09",
@@ -328,23 +362,29 @@
   {
    "id": "m10",
    "title": "Leggi con le vocali",
+   "title_nl": "Lees met klinkertekens",
    "sub": "Pratica le حَرَكات: a, i, u e sukun",
+   "sub_nl": "Oefen de حَرَكات: a, i, u en sukun",
    "letters": [],
    "lessons": [
     {
      "title": "Sillabe con le vocali",
+     "title_nl": "Lettergrepen met klinkers",
      "kind": "harakat-syl"
     },
     {
      "title": "Leggi le vocali",
+     "title_nl": "Lees de klinkers",
      "kind": "harakat-read"
     },
     {
      "title": "Ascolta e scegli",
+     "title_nl": "Luister en kies",
      "kind": "harakat-hear"
     },
     {
      "title": "Ripasso delle vocali",
+     "title_nl": "Herhaling van de klinkers",
      "kind": "harakat-mix"
     }
    ]
@@ -357,6 +397,7 @@
    "name": "alif",
    "nameAr": "ألف",
    "sound": "a lunga",
+   "sound_nl": "lange a",
    "joins": false,
    "examples": [
     {
@@ -369,7 +410,9 @@
     }
    ],
    "note": "All'inizio della parola porta quasi sempre una hamza: أ (a, u) oppure إ (i).",
-   "key": "a lunga"
+   "note_nl": "Aan het begin van een woord draagt hij bijna altijd een hamza: أ (a, u) of إ (i).",
+   "key": "a lunga",
+   "key_nl": "lange a"
   },
   {
    "id": "ba",
@@ -377,6 +420,7 @@
    "name": "ba",
    "nameAr": "باء",
    "sound": "b, come in «bello»",
+   "sound_nl": "b, zoals in «boek»",
    "joins": true,
    "examples": [
     {
@@ -396,6 +440,7 @@
    "name": "ta",
    "nameAr": "تاء",
    "sound": "t, come in «tavolo»",
+   "sound_nl": "t, zoals in «tafel»",
    "joins": true,
    "examples": [
     {
@@ -415,13 +460,16 @@
    "name": "tha",
    "nameAr": "ثاء",
    "sound": "th, come in inglese «think»",
+   "sound_nl": "th, zoals in het Engelse «think»",
    "joins": true,
    "syr": "A Damasco di solito si dice t, a volte s: ثلج (neve) = talj.",
+   "syr_nl": "In Damascus zeg je meestal t, soms s: ثلج (sneeuw) = talj.",
    "examples": [
     {
      "ar": "ثلج",
      "tr": "talj",
-     "it": "neve"
+     "it": "neve",
+     "nl": "sneeuw"
     }
    ],
    "key": "th"
@@ -432,8 +480,10 @@
    "name": "jim",
    "nameAr": "جيم",
    "sound": "j, come la g di «garage»",
+   "sound_nl": "j, zoals de g in «garage»",
    "joins": true,
    "syr": "In arabo standard si dice spesso come la g di «gelato»; a Damasco è morbida, come in «garage».",
+   "syr_nl": "In het standaard-Arabisch klinkt hij vaak als de dj in «djembé»; in Damascus is hij zacht, zoals in «garage».",
    "examples": [
     {
      "unit": "a1-u04",
@@ -452,8 +502,10 @@
    "name": "7a",
    "nameAr": "حاء",
    "sound": "7: una h forte, soffiata dalla gola",
+   "sound_nl": "7: een sterke h, diep uit de keel",
    "joins": true,
    "tip": "Come quando appanni un vetro con il fiato, ma più stretto in gola.",
+   "tip_nl": "Alsof je een ruit laat beslaan met je adem, maar strakker in de keel.",
    "examples": [
     {
      "unit": "a1-u05",
@@ -472,6 +524,7 @@
    "name": "kha",
    "nameAr": "خاء",
    "sound": "kh, come la j spagnola",
+   "sound_nl": "kh, de harde ch van «lachen»",
    "joins": true,
    "examples": [
     {
@@ -491,6 +544,7 @@
    "name": "dal",
    "nameAr": "دال",
    "sound": "d, come in «dado»",
+   "sound_nl": "d, zoals in «dag»",
    "joins": false,
    "examples": [
     {
@@ -510,13 +564,16 @@
    "name": "dhal",
    "nameAr": "ذال",
    "sound": "th, come in inglese «this»",
+   "sound_nl": "th, zoals in het Engelse «this»",
    "joins": false,
    "syr": "A Damasco di solito si dice d, a volte z: ذهب (oro) = dahab.",
+   "syr_nl": "In Damascus zeg je meestal d, soms z: ذهب (goud) = dahab.",
    "examples": [
     {
      "ar": "ذهب",
      "tr": "dahab",
-     "it": "oro"
+     "it": "oro",
+     "nl": "goud"
     }
    ],
    "key": "dh"
@@ -527,6 +584,7 @@
    "name": "ra",
    "nameAr": "راء",
    "sound": "r arrotata, come in italiano",
+   "sound_nl": "r, rollend met de tongpunt",
    "joins": false,
    "examples": [
     {
@@ -546,6 +604,7 @@
    "name": "zay",
    "nameAr": "زاي",
    "sound": "z, come la s di «rosa»",
+   "sound_nl": "z, zoals in «zon»",
    "joins": false,
    "examples": [
     {
@@ -565,6 +624,7 @@
    "name": "sin",
    "nameAr": "سين",
    "sound": "s, come in «sole»",
+   "sound_nl": "s, zoals in «soep»",
    "joins": true,
    "examples": [
     {
@@ -584,6 +644,7 @@
    "name": "shin",
    "nameAr": "شين",
    "sound": "sh, come «sc» in «scena»",
+   "sound_nl": "sh, zoals sj in «sjaal»",
    "joins": true,
    "examples": [
     {
@@ -603,8 +664,10 @@
    "name": "sad",
    "nameAr": "صاد",
    "sound": "s enfatica, più profonda",
+   "sound_nl": "s (emfatisch), voller en dieper",
    "joins": true,
    "tip": "Si dice come s, ma con la lingua bassa e la bocca più piena: le vocali vicine diventano più scure.",
+   "tip_nl": "Zeg een s, maar met een lage tong en een vollere mond: de klinkers ernaast worden donkerder.",
    "examples": [
     {
      "unit": "a1-u05",
@@ -615,7 +678,8 @@
      "id": "asfar"
     }
    ],
-   "key": "s enfatica"
+   "key": "s enfatica",
+   "key_nl": "s (emfatisch)"
   },
   {
    "id": "dad",
@@ -623,8 +687,10 @@
    "name": "dad",
    "nameAr": "ضاد",
    "sound": "d enfatica, più profonda",
+   "sound_nl": "d (emfatisch), voller en dieper",
    "joins": true,
    "syr": "A Damasco ض e ظ spesso si confondono: ضهر (mezzogiorno) si dice duhr.",
+   "syr_nl": "In Damascus lopen ض en ظ vaak door elkaar: ضهر (middag) klinkt als duhr.",
    "examples": [
     {
      "unit": "a1-u11",
@@ -635,14 +701,17 @@
      "id": "akhdar"
     }
    ],
-   "key": "d enfatica"
+   "key": "d enfatica",
+   "key_nl": "d (emfatisch)"
   },
   {
    "id": "tta",
    "ch": "ط",
    "name": "ta enfatica",
+   "name_nl": "emfatische ta",
    "nameAr": "طاء",
    "sound": "t enfatica, più profonda",
+   "sound_nl": "t (emfatisch), voller en dieper",
    "joins": true,
    "examples": [
     {
@@ -654,24 +723,30 @@
      "id": "tawle"
     }
    ],
-   "key": "t enfatica"
+   "key": "t enfatica",
+   "key_nl": "t (emfatisch)"
   },
   {
    "id": "zza",
    "ch": "ظ",
    "name": "za enfatica",
+   "name_nl": "emfatische za",
    "nameAr": "ظاء",
    "sound": "th enfatica, come ذ ma più profonda",
+   "sound_nl": "th (emfatisch), zoals ذ maar dieper",
    "joins": true,
    "syr": "A Damasco di solito si dice z enfatica, a volte d: ظرف (busta) = zarf.",
+   "syr_nl": "In Damascus zeg je meestal een emfatische z, soms d: ظرف (envelop) = zarf.",
    "examples": [
     {
      "ar": "ظرف",
      "tr": "zarf",
-     "it": "busta"
+     "it": "busta",
+     "nl": "envelop"
     }
    ],
-   "key": "z enfatica"
+   "key": "z enfatica",
+   "key_nl": "z (emfatisch)"
   },
   {
    "id": "3ayn",
@@ -679,8 +754,10 @@
    "name": "3ayn",
    "nameAr": "عين",
    "sound": "3: un suono di gola, senza equivalente in italiano",
+   "sound_nl": "3: een geknepen keelklank, bestaat niet in het Nederlands",
    "joins": true,
    "tip": "Stringi la gola come per trattenere un colpo di tosse e lascia uscire una a.",
+   "tip_nl": "Knijp je keel samen alsof je een hoest tegenhoudt, en laat er een a uit komen.",
    "examples": [
     {
      "unit": "a1-u05",
@@ -699,6 +776,7 @@
    "name": "ghayn",
    "nameAr": "غين",
    "sound": "gh, come una r francese",
+   "sound_nl": "gh, zoals een Franse r",
    "joins": true,
    "examples": [
     {
@@ -718,6 +796,7 @@
    "name": "fa",
    "nameAr": "فاء",
    "sound": "f, come in «fiore»",
+   "sound_nl": "f, zoals in «fiets»",
    "joins": true,
    "examples": [
     {
@@ -737,8 +816,10 @@
    "name": "qaf",
    "nameAr": "قاف",
    "sound": "2: a Damasco quasi sempre un colpo di glottide",
+   "sound_nl": "2: in Damascus bijna altijd een korte stop in de keel",
    "joins": true,
    "syr": "In arabo standard è una q profonda, in gola. A Damasco si dice come un piccolo colpo di gola, scritto 2: قهوة = 2ahwe.",
+   "syr_nl": "In het standaard-Arabisch is het een diepe q, achter in de keel. In Damascus is het een korte stop in de keel, geschreven als 2: قهوة = 2ahwe.",
    "examples": [
     {
      "unit": "a1-u05",
@@ -757,6 +838,7 @@
    "name": "kaf",
    "nameAr": "كاف",
    "sound": "k, come in «casa»",
+   "sound_nl": "k, zoals in «kat»",
    "joins": true,
    "examples": [
     {
@@ -776,6 +858,7 @@
    "name": "lam",
    "nameAr": "لام",
    "sound": "l, come in «luna»",
+   "sound_nl": "l, zoals in «lamp»",
    "joins": true,
    "examples": [
     {
@@ -795,6 +878,7 @@
    "name": "mim",
    "nameAr": "ميم",
    "sound": "m, come in «mare»",
+   "sound_nl": "m, zoals in «maan»",
    "joins": true,
    "examples": [
     {
@@ -814,6 +898,7 @@
    "name": "nun",
    "nameAr": "نون",
    "sound": "n, come in «nave»",
+   "sound_nl": "n, zoals in «neus»",
    "joins": true,
    "examples": [
     {
@@ -833,8 +918,10 @@
    "name": "ha",
    "nameAr": "هاء",
    "sound": "h leggera, aspirata",
+   "sound_nl": "gewone h",
    "joins": true,
    "tip": "L'italiano non la pronuncia mai: soffia piano, come in inglese «house».",
+   "tip_nl": "Dezelfde h als in «huis». Spreek hem altijd uit, ook midden in een woord.",
    "examples": [
     {
      "unit": "a1-u07",
@@ -853,6 +940,7 @@
    "name": "waw",
    "nameAr": "واو",
    "sound": "w oppure u lunga",
+   "sound_nl": "w of lange oe",
    "joins": false,
    "examples": [
     {
@@ -864,7 +952,8 @@
      "id": "su2"
     }
    ],
-   "key": "w, u lunga"
+   "key": "w, u lunga",
+   "key_nl": "w, lange oe"
   },
   {
    "id": "ya",
@@ -872,6 +961,7 @@
    "name": "ya",
    "nameAr": "ياء",
    "sound": "y oppure i lunga",
+   "sound_nl": "y (Nederlandse j) of lange ie",
    "joins": true,
    "examples": [
     {
@@ -883,7 +973,8 @@
      "id": "bet"
     }
    ],
-   "key": "y, i lunga"
+   "key": "y, i lunga",
+   "key_nl": "y, lange ie"
   },
   {
    "id": "ta-marbuta",
@@ -891,12 +982,14 @@
    "name": "ta marbuta",
    "nameAr": "تاء مربوطة",
    "sound": "a oppure e alla fine della parola (spesso femminile)",
+   "sound_nl": "a of e aan het eind van een woord (vaak vrouwelijk)",
    "joins": false,
    "forms": [
     "ة",
     "ـة"
    ],
    "note": "Si trova solo alla fine della parola. Ha i due punti di ت ma la forma chiusa di ه.",
+   "note_nl": "Staat alleen aan het eind van een woord. Hij heeft de twee punten van ت maar de gesloten vorm van ه.",
    "examples": [
     {
      "unit": "a1-u05",
@@ -907,7 +1000,8 @@
      "id": "n5"
     }
    ],
-   "key": "a, e finale"
+   "key": "a, e finale",
+   "key_nl": "a, e aan het eind"
   },
   {
    "id": "alif-maqsura",
@@ -915,12 +1009,14 @@
    "name": "alif maqsura",
    "nameAr": "ألف مقصورة",
    "sound": "a lunga, alla fine della parola",
+   "sound_nl": "lange a, aan het eind van een woord",
    "joins": false,
    "forms": [
     "ى",
     "ـى"
    ],
    "note": "È una ي senza punti. Si legge come ا e si trova solo alla fine della parola.",
+   "note_nl": "Een ي zonder punten. Je leest hem als ا en hij staat alleen aan het eind van een woord.",
    "examples": [
     {
      "unit": "a1-u07",
@@ -931,7 +1027,8 @@
      "id": "emta"
     }
    ],
-   "key": "a lunga finale"
+   "key": "a lunga finale",
+   "key_nl": "lange a aan het eind"
   },
   {
    "id": "hamza",
@@ -939,11 +1036,13 @@
    "name": "hamza",
    "nameAr": "همزة",
    "sound": "2: un piccolo colpo di glottide",
+   "sound_nl": "2: een korte stop in de keel, zoals in «be-amen»",
    "joins": false,
    "forms": [
     "ء"
    ],
    "note": "Spesso sta sopra o sotto un'altra lettera: أ إ ؤ ئ. Da sola si trova di solito alla fine della parola.",
+   "note_nl": "Staat vaak boven of onder een andere letter: أ إ ؤ ئ. Los staat hij meestal aan het eind van een woord.",
    "examples": [
     {
      "unit": "a1-u02",
@@ -968,6 +1067,7 @@
    "name": "lam-alif",
    "nameAr": "لام ألف",
    "sound": "la: quando ل è seguita da ا si scrivono così, insieme",
+   "sound_nl": "la: als ا op ل volgt, schrijf je ze zo, samen",
    "joins": false,
    "forms": [
     "لا",
@@ -985,13 +1085,16 @@
    "id": "al",
    "ch": "ال",
    "name": "l'articolo",
+   "name_nl": "het lidwoord",
    "nameAr": "أل",
    "sound": "el: «il, la, lo»",
+   "sound_nl": "el: «de» of «het»",
    "joins": false,
    "forms": [
     "ال"
    ],
    "note": "Si attacca alla parola: البيت = el bet (la casa). Davanti a lettere come ش س ت د ر ز la l non si sente e la lettera raddoppia: السوق = es su2 (il mercato).",
+   "note_nl": "Zit vast aan het woord: البيت = el bet (het huis). Voor letters als ش س ت د ر ز hoor je de l niet en wordt de letter dubbel: السوق = es su2 (de markt).",
    "examples": [
     {
      "unit": "a1-u08",
@@ -1091,48 +1194,60 @@
    "ch": "َ",
    "name": "fatha",
    "sound": "a breve",
+   "sound_nl": "korte a",
    "tr": "a",
-   "where": "un trattino sopra la lettera"
+   "where": "un trattino sopra la lettera",
+   "where_nl": "een streepje boven de letter"
   },
   {
    "id": "kasra",
    "ch": "ِ",
    "name": "kasra",
    "sound": "i breve",
+   "sound_nl": "korte ie, soms bijna de i van «pit»",
    "tr": "i",
-   "where": "un trattino sotto la lettera"
+   "where": "un trattino sotto la lettera",
+   "where_nl": "een streepje onder de letter"
   },
   {
    "id": "damma",
    "ch": "ُ",
    "name": "damma",
    "sound": "u breve",
+   "sound_nl": "korte oe, zoals in «boek»",
    "tr": "u",
-   "where": "un piccolo و sopra la lettera"
+   "where": "un piccolo و sopra la lettera",
+   "where_nl": "een kleine و boven de letter"
   },
   {
    "id": "sukun",
    "ch": "ْ",
    "name": "sukun",
    "sound": "nessuna vocale: la consonante si ferma",
+   "sound_nl": "geen klinker: de medeklinker staat alleen",
    "tr": "",
-   "where": "un cerchietto sopra la lettera"
+   "where": "un cerchietto sopra la lettera",
+   "where_nl": "een rondje boven de letter"
   },
   {
    "id": "shadda",
    "ch": "ّ",
    "name": "shadda",
    "sound": "la consonante si raddoppia",
+   "sound_nl": "de medeklinker wordt dubbel",
    "tr": "",
-   "where": "un piccolo w sopra la lettera"
+   "where": "un piccolo w sopra la lettera",
+   "where_nl": "een kleine w boven de letter"
   },
   {
    "id": "tanwin",
    "ch": "ً",
    "name": "tanwin",
    "sound": "-an alla fine della parola",
+   "sound_nl": "-an aan het eind van een woord",
    "tr": "an",
-   "where": "due trattini sopra, di solito su una ا finale"
+   "where": "due trattini sopra, di solito su una ا finale",
+   "where_nl": "twee streepjes erboven, meestal op een ا aan het eind"
   }
  ]
 }
