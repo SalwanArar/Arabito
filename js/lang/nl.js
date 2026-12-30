@@ -300,4 +300,12 @@ export default {
   'Arabo siriano<br>per italiani': 'Syrisch Arabisch<br>in het Nederlands',
   'Gratuito e open source.<br>Dialetto di Damasco.': 'Gratis en open source.<br>Dialect van Damascus.',
   'Percorso': 'Route',
+  'Come si usa Arabito': 'Zo gebruik je Arabito',
+  'Chiudi la guida': 'Sluit de uitleg',
+  'Salta la guida': 'Sla over',
+  'Una breve guida da provare': 'Een korte uitleg om zelf te proberen',
+  'Prova ogni esercizio una volta, senza cambiare i tuoi progressi.': 'Probeer elke oefening één keer, zonder dat je voortgang verandert.',
+  'Apri la guida': 'Open de uitleg',
+  'Comincia dall\'alfabeto': 'Begin met het alfabet',
+  'Vai alla prima lezione': 'Naar de eerste les',
 };

@@ -1,6 +1,6 @@
 // Profile: display settings and the backup code that moves progress between devices.
 import * as store from '../store.js';
-import { setShowVowels, esc } from '../util.js';
+import { setShowVowels, esc, icon } from '../util.js';
 import { t, lang, langSwitch, wireLangSwitch } from '../i18n.js';
 import { readingGuide } from '../reading-guide.js';
 
@@ -19,6 +19,12 @@ export function render(el) {
         <h2 id="h-lang">${t('Lingua')}</h2>
         <p class="note">${t('Menu, spiegazioni e significati. I progressi restano gli stessi.')}</p>
         ${langSwitch()}
+      </section>
+
+      <section class="panel" aria-labelledby="h-guide">
+        <h2 id="h-guide">${t('Come si usa Arabito')}</h2>
+        <p>${t('Prova ogni esercizio una volta, senza cambiare i tuoi progressi.')}</p>
+        <a class="btn ghost" style="justify-self:start" href="#/guida">${t('Apri la guida')} ${icon('arrow')}</a>
       </section>
 
       <section class="panel" aria-labelledby="h-show">

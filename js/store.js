@@ -20,6 +20,7 @@ const blank = () => ({
   settings: { showTr: true, lang: browserLang(), t: 0 },
   tests: {},     // level -> { best: percent, passed: bool, t }
   abc: { letters: {}, lessons: {}, quiz: {} }, // Alfabeto: letterId -> { seen, t }; moduleId -> { done, t }; moduleId -> { best, passed, t }
+  guide: { seen: false, t: 0 }, // the how-to-use guide; outside settings so opening it never makes them look newer than a backup's
   updatedAt: 0,
 });
 
@@ -146,6 +147,15 @@ export function recordAbcQuiz(m, pct, passed) {
   save();
 }
 
+// ---- Guide (how to use the app) ----
+export const guideSeen = () => !!state.guide?.seen;
+export function markGuideSeen() {
+  if (guideSeen()) return;
+  state.guide = { seen: true, t: Date.now() };
+  save({ silent: true });
+}
+export const hasProgress = () => [state.units, state.cards, state.abc?.letters, state.abc?.lessons].some((x) => Object.keys(x || {}).length > 0);
+
 // ---- Settings ----
 export const settings = () => state.settings;
 export function setSetting(name, value) {
@@ -183,6 +193,7 @@ export function merge(remote) {
     const a = qa[k], b = qb[k];
     out.abc.quiz[k] = a && b ? { best: Math.max(a.best, b.best), passed: a.passed || b.passed, t: Math.max(a.t, b.t) } : a || b;
   }
+  out.guide = state.guide?.seen ? state.guide : remote.guide || state.guide;
   out.streak = newer(state.streak, remote.streak);
   // Codes made before the app had languages carry none: keep this device's.
   out.settings = { lang: state.settings.lang, ...newer(state.settings, remote.settings) };

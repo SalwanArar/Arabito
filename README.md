@@ -22,7 +22,7 @@ Then open http://localhost:8000. (Opening `index.html` directly from disk won't 
 index.html            App shell and icon set
 css/tokens.css        Colours, type and spacing (see DESIGN.md)
 css/app.css           Layout and components
-js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/alfabeto, #/alfabeto/modulo/<m>, #/alfabeto/lezione/<m>/<n>, #/alfabeto/quiz/<m>, #/alfabeto/test, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/parla, #/profilo)
+js/main.js            Router (#/, #/lezione/<unit>/<n>, #/test/<level>, #/alfabeto, #/alfabeto/modulo/<m>, #/alfabeto/lezione/<m>/<n>, #/alfabeto/quiz/<m>, #/alfabeto/test, #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/parla, #/profilo, #/guida)
 js/store.js           Progress saved on the device, merge logic for backup codes
 js/i18n.js            Interface language: t(), pick(), localize() and the language switch
 js/lang/nl.js         Dutch interface texts, keyed by the Italian text
@@ -65,6 +65,10 @@ Learners trace letters and words with a finger, pen or mouse (`js/trace.js`). Ea
 Stroke order comes from the font's shapes, so some forms may start or turn the wrong way. The hidden page `#/tratti` shows every form writing itself; fix wrong ones in `tools/strokes/overrides.json` and rebuild. An override can set `start`, `reverse`, `order`, `merge` or `noretrace`, or give hand-drawn `strokes` in em units (as done for the hamza).
 
 Tracing appears in Alfabeto lessons, on every letter page (Esercitati a scrivere, any form, any help level), and as one "Traccia la parola" step in each A1 lesson. That step can be turned off in Profilo.
+
+## How-to-use guide
+
+`js/views/guide.js` (#/guida) teaches the app itself in 8 steps: the learner hears a word, answers, records, traces a letter and turns a card, using the real controls on example content. Nothing in it counts as progress. It opens by itself on a first visit, with a skip button; learners who already have progress see a hint on the home page once. It can be reopened from the bottom of the home page and from the profile. When an exercise changes, update its step here too.
 
 ## Adding content
 

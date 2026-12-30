@@ -34,7 +34,14 @@ export async function render(el) {
 
   // Until the first alphabet module is seen, suggest starting there.
   let hint = '';
-  if (!store.settings().abcHintOff) {
+  if (!store.guideSeen()) {
+    // Learners who started before the guide existed; new ones see it first.
+    hint = `<aside class="abc-hint" aria-label="${t('Come si usa Arabito')}">
+      ${icon('help')}
+      <a href="#/guida"><b>${t('Come si usa Arabito')}</b><span>${t('Una breve guida da provare')}</span></a>
+      <button class="icon-btn" type="button" data-guide-off aria-label="${t('Nascondi questo suggerimento')}">${icon('close')}</button>
+    </aside>`;
+  } else if (!store.settings().abcHintOff) {
     const abc = await getAlphabet().catch(() => null);
     const first = abc?.modules.find((m) => m.letters.length);
     if (first && !first.letters.every((id) => store.letterSeen(id))) {
@@ -82,11 +89,17 @@ export async function render(el) {
       ${rows.map(unitRow).join('')}
     </ol>
     ${testRow(course.level, unitsDone === rows.length)}
+    <p class="guide-link"><a href="#/guida">${icon('help')}${t('Come si usa Arabito')}</a></p>
     </section>
     </div>
   `;
 
   wireLangSwitch(el);
+
+  el.querySelector('[data-guide-off]')?.addEventListener('click', (e) => {
+    store.markGuideSeen();
+    e.currentTarget.closest('.abc-hint').remove();
+  });
 
   el.querySelector('[data-hint-off]')?.addEventListener('click', (e) => {
     store.setSetting('abcHintOff', true);

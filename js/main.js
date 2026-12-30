@@ -1,4 +1,4 @@
-// Hash router: #/ home, #/lezione/<unit>/<lesson>, #/alfabeto, #/alfabeto/modulo|lezione|quiz/..., #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/profilo
+// Hash router: #/ home, #/lezione/<unit>/<lesson>, #/alfabeto, #/alfabeto/modulo|lezione|quiz/..., #/alfabeto/lettera/<id>, #/carte, #/ascolto, #/profilo, #/guida
 import * as home from './views/home.js';
 import * as lesson from './views/lesson.js';
 import * as cards from './views/cards.js';
@@ -6,6 +6,7 @@ import * as listen from './views/listen.js';
 import * as profile from './views/profile.js';
 import * as practice from './views/practice.js';
 import * as calibrate from './views/calibrate.js';
+import * as guide from './views/guide.js';
 import * as store from './store.js';
 import { setShowVowels } from './util.js';
 
@@ -41,6 +42,7 @@ const routes = [
   [/^#\/parla$/, () => practice.render(view), 'listen'],
   [/^#\/carte$/, () => cards.render(view), 'cards'],
   [/^#\/ascolto$/, () => listen.render(view), 'listen'],
+  [/^#\/guida$/, () => guide.render(view), null],
   [/^#\/profilo$/, () => profile.render(view), 'profile'],
   [/^(#\/?)?$/, () => home.render(view), 'home'],
 ];
@@ -68,6 +70,9 @@ async function route() {
   }
   if (id === rendering) { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }
+
+// The very first visit starts with the guide on how to use the app.
+if (/^(#\/?)?$/.test(location.hash) && !store.guideSeen() && !store.hasProgress()) history.replaceState(null, '', '#/guida');
 
 window.addEventListener('hashchange', route);
 route();
