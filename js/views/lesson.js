@@ -71,7 +71,7 @@ export async function renderTest(el, level) {
   });
 }
 
-export function run(el, { queue, kicker, test = false, finish: onFinish, closeHref = '#/', custom = {} }) {
+export function run(el, { queue, kicker, test = false, finish: onFinish, closeHref = '#/', closeLabel = test ? t('Chiudi il test') : t('Chiudi la lezione'), custom = {} }) {
   let pos = 0;
   let answered = false;
   let deviceVoiceNoted = false;
@@ -86,7 +86,7 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
     const done = Math.min(pos, total);
     el.innerHTML = `
       <div class="lesson-top">
-        <a class="icon-btn" href="${closeHref}" aria-label="${test ? t('Chiudi il test') : t('Chiudi la lezione')}">${icon('close')}</a>
+        <a class="icon-btn" href="${closeHref}" aria-label="${closeLabel}">${icon('close')}</a>
         <div class="progress" role="progressbar" aria-label="${t('Avanzamento')}" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${(done / total) * 100}%"></span></div>
         <div class="progress-count">${done}/${total}</div>
       </div>
@@ -349,6 +349,7 @@ export function run(el, { queue, kicker, test = false, finish: onFinish, closeHr
   // Helpers handed to step renderers that live in other modules (Alfabeto).
   const ctx = {
     el, shell, feedback, miss, mark, next, audioButtons, wireAudio,
+    onLeave: (fn) => { cleanup = fn; }, // runs when the learner goes to the next step
     answer: () => { if (answered) return false; answered = true; return true; },
     get answered() { return answered; },
   };

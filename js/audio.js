@@ -25,7 +25,11 @@ export async function play(unitId, item, { slow = false } = {}) {
     a.playbackRate = slow ? 0.7 : 1;
     a.preservesPitch = true;
     current = a;
-    try { await a.play(); return 'clip'; } catch { missing.add(src); }
+    try { await a.play(); return 'clip'; } catch (e) {
+      // Stopped by a newer play, or autoplay blocked until the first tap: the clip exists.
+      if (e.name === 'AbortError' || e.name === 'NotAllowedError') return 'stopped';
+      missing.add(src);
+    }
   }
   await speakFallback(item.ar.replace(/[؟?،,]/g, ' '), slow);
   return 'device';
